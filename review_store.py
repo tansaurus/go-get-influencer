@@ -44,8 +44,15 @@ class SheetReviewStore:
     def __init__(self, worksheet, header: list[str] = HEADER):
         self.ws = worksheet
         self.header = header
-        if not self.ws.get_all_values():
-            self.ws.update([header], "A1", raw=True)
+        self._ensure_header()
+
+    def _ensure_header(self) -> list[list[str]]:
+        """An empty sheet comes back as [] or [[]] depending on gspread; write the header in both cases."""
+        rows = self.ws.get_all_values()
+        if not rows or not any(rows[0]):
+            self.ws.update([self.header], "A1", raw=True)
+            rows = [list(self.header)] + rows[1:]
+        return rows
 
     @classmethod
     def connect(cls, service_account_info: dict, sheet: str, tab: str = TAB,
@@ -73,10 +80,11 @@ class SheetReviewStore:
 
     def save(self, cid: str, channel: str, status: str, memo: str, updated_by: str, updated_at: str) -> None:
         # Re-read right before writing so two marketers saving at once don't overwrite each other's rows.
-        rows = self.ws.get_all_values()
+        rows = self._ensure_header()
         values = [[cid, channel, status, memo, updated_by, updated_at]]
         for i, row in enumerate(rows[1:], start=2):
             if row and row[0] == cid:
                 self.ws.update(values, f"A{i}:F{i}", raw=True)  # raw: memo text is never run as a formula
                 return
-        self.ws.append_row(values[0], value_input_option="RAW")
+        # append under the table that starts at A1 (atomic on Google's side, so simultaneous saves don't collide)
+        self.ws.append_row(values[0], value_input_option="RAW", table_range="A1")
