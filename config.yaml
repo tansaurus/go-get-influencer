@@ -7,27 +7,26 @@ ai:
 
 search:
   published_within_days: 7  # 최근 N일 안에 올라온 영상 기준으로 채널 탐색
-  # [2026-12-08 데이터 수집용으로 넓힘] 평소 값: max_results_per_query 25, 검색어 위 5개만
   # 검색 1회 = 할당량 100 (하루 10,000 무료). 결과 수를 50으로 늘려도 할당량은 같음
-  # 지금 설정은 실행 1회에 약 1,500~1,800 → 하루 1~2회까지만
-  max_results_per_query: 50
+  # 평소 설정: 실행 1회에 약 500~600
+  max_results_per_query: 25
   queries:
     - {keyword: "k-beauty skincare routine", language: en, region: US}
     - {keyword: "korean skincare review", language: en, region: US}
     - {keyword: "toner pad review", language: en, region: US}
     - {keyword: "韓国コスメ レビュー", language: ja, region: JP}
     - {keyword: "韓国スキンケア", language: ja, region: JP}
-    # 추가: 한국어 + 세 브랜드 제품과 맞는 주제 (모공·탄력·PDRN·패드·선케어·올리브영)
-    - {keyword: "스킨케어 루틴", language: ko, region: KR}
-    - {keyword: "모공 관리 루틴", language: ko, region: KR}
-    - {keyword: "올리브영 추천템", language: ko, region: KR}
-    - {keyword: "토너패드 추천", language: ko, region: KR}
-    - {keyword: "PDRN 앰플 후기", language: ko, region: KR}
-    - {keyword: "pore care routine", language: en, region: US}
-    - {keyword: "korean sunscreen review", language: en, region: US}
-    - {keyword: "olive young haul", language: en, region: US}
-    - {keyword: "毛穴ケア 韓国コスメ", language: ja, region: JP}
-    - {keyword: "オリーブヤング 購入品", language: ja, region: JP}
+    # 데이터를 많이 모을 때만 아래 주석을 풀고 max_results_per_query를 50으로 (실행 1회 약 1,500~1,800)
+    # - {keyword: "스킨케어 루틴", language: ko, region: KR}
+    # - {keyword: "모공 관리 루틴", language: ko, region: KR}
+    # - {keyword: "올리브영 추천템", language: ko, region: KR}
+    # - {keyword: "토너패드 추천", language: ko, region: KR}
+    # - {keyword: "PDRN 앰플 후기", language: ko, region: KR}
+    # - {keyword: "pore care routine", language: en, region: US}
+    # - {keyword: "korean sunscreen review", language: en, region: US}
+    # - {keyword: "olive young haul", language: en, region: US}
+    # - {keyword: "毛穴ケア 韓国コスメ", language: ja, region: JP}
+    # - {keyword: "オリーブヤング 購入品", language: ja, region: JP}
 
 filters:                     # AI를 부르기 전 무료 필터
   min_subscribers: 5000
