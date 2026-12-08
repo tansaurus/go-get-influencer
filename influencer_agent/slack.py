@@ -5,6 +5,8 @@ import json
 
 import requests
 
+from . import textfmt as tf
+
 
 def _trunc(text: str, n: int = 2900) -> str:  # Slack section text limit is 3000
     return text if len(text) <= n else text[: n - 1] + "…"
@@ -31,9 +33,11 @@ class Slack:
         for i, r in enumerate(records):
             header = f"🆕 신규 인플루언서 후보 {i + 1}/{len(records)}: {r['title']}"
             picks = "\n".join(
-                f"• *{products_by_id.get(p['product_id'], {}).get('name', p['product_id'])}* — {p['reason']}"
+                f"• *{products_by_id.get(p['product_id'], {}).get('name', p['product_id'])}*\n"
+                + tf.md(tf.pick_reasons(p), "     ◦ ")
                 for p in r["match"]["picks"]
             ) or "• 적합한 제품 없음"
+            verdict, cautions = tf.fit(r["match"])
             products = ", ".join(f"{p['brand']} {p['product']}" + (" (협찬)" if p["sponsored"] else "")
                                  for p in r["reviewed_products"][:6]) or "확인된 제품 없음"
             contact = ", ".join(r["public_emails"]) or "채널 소개에 공개 이메일 없음 → 담당자 확인 필요"
@@ -44,14 +48,15 @@ class Slack:
                 {"type": "section", "text": {"type": "mrkdwn", "text": _trunc(
                     f"<https://www.youtube.com/channel/{r['id']}|채널 열기>  ·  {r['tier']} "
                     f"({r['subscribers']:,}명)  ·  추세 *{r['trend']}*  ·  참여율 {r['engagement_rate']:.1%}\n"
-                    f"*분위기:* {r['vibe_label']}{vibe_conf}{review_flag}\n{r['vibe_description']}\n"
+                    f"*분위기:* {r['vibe_label']}{vibe_conf}{review_flag}\n{tf.md(tf.vibe_points(r), '• ')}\n"
                     f"*키워드:* {' '.join('#' + k for k in r.get('keywords', []))}\n"
-                    f"*시청자 반응:* {r['audience_reaction']}\n"
+                    f"*시청자 반응*\n{tf.md(tf.audience_points(r), '• ')}\n"
                     f"*최근 리뷰 제품:* {products}\n"
                     f"*협찬 표시 비율:* {r['sponsored_ratio']:.0%}  ·  *연락처:* {contact}"
                 )}},
                 {"type": "section", "text": {"type": "mrkdwn", "text": _trunc(
-                    f"*추천 제품*\n{picks}\n*적합도:* {r['match']['fit_summary']}")}},
+                    f"*추천 제품*\n{picks}\n*적합도:* {verdict}"
+                    + ("\n" + tf.md(cautions, "⚠️ ") if cautions else ""))}},
                 {"type": "section", "text": {"type": "mrkdwn", "text": _trunc(
                     f"*제안 메일 초안 ({r['match']['email']['language']})* — 검토 후 직접 발송하세요\n"
                     f"*제목:* {r['match']['email']['subject']}\n```{r['match']['email']['body']}```")}},
@@ -89,7 +94,7 @@ class Slack:
                 line += f"\n{ai.get('sentiment', '')} · {ai.get('mention_type', '')}"
                 if prods:
                     line += f" · 제품: {', '.join(prods[:4])}"
-                line += f"\n{ai.get('summary', '')}"
+                line += "\n" + tf.md(tf.mention_points(ai), "• ")
             else:
                 line += "\n(AI 확인 안 함: 실행당 한도 초과 또는 거절)"
             blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": _trunc(line)}})

@@ -16,6 +16,7 @@ import pandas as pd
 import streamlit as st
 import yaml
 
+from influencer_agent import textfmt as tf
 from review_store import MENTION_HEADER, MENTION_TAB, TAB, LocalReviewStore, SheetReviewStore
 
 ROOT = Path(__file__).parent
@@ -238,13 +239,13 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
         flag = "  ⚠️ 사람 확인 필요" if rec.get("needs_review") else ""
         st.markdown(f"**분위기: {rec.get('vibe_label', '미분류')}**"
                     + (f" (확신도 {conf:.0%})" if conf is not None else "") + flag)
-        st.write(rec.get("vibe_description", ""))
+        st.markdown(tf.md(tf.vibe_points(rec)))
         with st.expander("AI가 판단한 근거 보기"):
             for e in rec.get("vibe_evidence", []):
                 st.markdown(f"- {e}")
             if rec.get("vibe_reason"):
                 st.caption(f"분류 이유: {rec['vibe_reason']}")
-        st.markdown(f"**시청자 반응:** {rec.get('audience_reaction', '')}")
+        st.markdown("**시청자 반응**\n" + tf.md(tf.audience_points(rec)))
         st.markdown("**시청자 고민:** " + (", ".join(rec.get("audience_concerns", [])) or "-"))
 
         prods = rec.get("reviewed_products", [])
@@ -264,10 +265,11 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
             prod = products.get(p["product_id"], {})
             st.markdown(f"- **{prod.get('brand', '')} {prod.get('name', p['product_id'])}**"
                         + ("  _(제품 정보 확인 필요)_" if prod.get("needs_check") else "")
-                        + f"\n  \n  {p['reason']}")
+                        + "\n" + tf.md(tf.pick_reasons(p), prefix="    - "))
         if not match.get("picks"):
             st.caption("맞는 제품 없음")
-        st.info(match.get("fit_summary", ""), icon="💡")
+        verdict, cautions = tf.fit(match)
+        st.info(f"**적합도:** {verdict}" + ("\n\n" + tf.md(cautions) if cautions else ""), icon="💡")
 
         email = match.get("email", {})
         st.markdown(f"**제안 메일 초안** ({email.get('language', '?')}) — 검토 후 직접 발송하세요")
@@ -369,7 +371,7 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
                        "영상 속 음성 고지는 확인할 수 없으니 필요하면 직접 확인하세요.")
         if ai:
             st.markdown(f"**AI 요약** ({ai.get('sentiment', '')} · {ai.get('mention_type', '')})")
-            st.write(ai.get("summary", ""))
+            st.markdown(tf.md(tf.mention_points(ai)))
             st.markdown(f"**시청자 반응:** {ai.get('audience_reaction', '')}")
             prods = [products.get(p, {}).get("name", p) for p in ai.get("product_ids", [])] + ai.get("other_products", [])
             st.markdown("**언급된 제품:** " + (", ".join(prods) or "특정 안 됨"))
@@ -687,7 +689,7 @@ with tab_kw:
         with cols[i % 3].container(border=True):
             st.markdown(f"**{r['채널']}**  \n{r['규모']} · {r['구독자']:,}명 · {TREND_TEXT.get(r['추세'], r['추세'])}")
             st.markdown(" ".join(f"`#{k}`" for k in r["키워드"]))
-            st.caption(rec.get("vibe_description", "")[:140])
+            st.caption(tf.md(tf.vibe_points(rec)[:2], prefix="· "))
             if r["추천 제품"]:
                 st.markdown("추천: " + ", ".join(r["추천 제품"]))
 

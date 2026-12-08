@@ -15,6 +15,8 @@ import json
 import os
 from pathlib import Path
 
+from . import textfmt as tf
+
 INFLUENCER_TAB = "인플루언서 목록"
 MENTION_TAB = "브랜드 언급 목록"
 
@@ -56,7 +58,9 @@ def influencer_rows(state: dict, products: dict, reviews: dict) -> list[list]:
             ", ".join(f"{p['brand']} {p['product']}" + (" (협찬)" if p.get("sponsored") else "")
                       for p in r.get("reviewed_products", [])),
             ", ".join(products.get(p["product_id"], {}).get("name", p["product_id"]) for p in picks),
-            " / ".join(p["reason"] for p in picks), m.get("fit_summary", ""),
+            "\n".join(f"[{products.get(p['product_id'], {}).get('name', p['product_id'])}]\n"
+                      + tf.md(tf.pick_reasons(p), "• ") for p in picks),
+            "\n".join([tf.fit(m)[0]] + ["• " + c for c in tf.fit(m)[1]]),
             ", ".join(r.get("public_emails", [])), r.get("organic_mentions", 0) or "",
             m.get("email", {}).get("subject", ""), m.get("email", {}).get("body", ""),
             rv[0] or "신규", rv[1], rv[2], rv[3], r["id"],
@@ -79,7 +83,7 @@ def mention_rows(state: dict, products: dict, reviews: dict) -> list[list]:
             m.get("subscribers") if m.get("subscribers") is not None else "", m.get("views", 0),
             m["sponsorship"], ", ".join(m.get("disclosure", [])),
             ai.get("sentiment", "AI 확인 안 함"), ai.get("mention_type", ""), ", ".join(prods),
-            ai.get("summary", ""), ai.get("audience_reaction", ""), (m.get("found_at") or "")[:10],
+            tf.md(tf.mention_points(ai), "• "), ai.get("audience_reaction", ""), (m.get("found_at") or "")[:10],
             rv[0] or "신규", rv[1], rv[2], rv[3], m["video_id"], m["channel_id"],
         ])
     return rows

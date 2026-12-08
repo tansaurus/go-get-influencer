@@ -35,12 +35,17 @@ class ReviewedProduct(BaseModel):
     sponsored: bool = Field(description="영상에 광고/협찬 표시가 있으면 true")
 
 
+POINT = "각 항목은 25자 안팎의 한 줄, 명사형으로 끝내기 (예: '아이돌 팬덤 중심 시청층', '스킨케어 루틴 영상 비중 높음')"
+
+
 class InfluencerAnalysis(BaseModel):
-    vibe_description: str = Field(description="채널 분위기·톤·타깃을 2~4문장으로 자유 서술")
-    vibe_evidence: list[str] = Field(description="서술의 근거: 영상 제목이나 댓글 인용 3~5개")
+    vibe_description: str = Field(
+        description="채널 분위기·톤·타깃 자유 서술 2~3문장 (분위기 그룹 분류에만 쓰이고 화면에는 안 보임)")
+    vibe_points: list[str] = Field(description=f"마케터가 훑어볼 채널 요약 3~4개. {POINT}")
+    vibe_evidence: list[str] = Field(description="요약의 근거: 영상 제목이나 댓글 짧은 인용 3~5개")
     keywords: list[str] = Field(
         description="마케터가 한눈에 볼 수 있는 짧은 한국어 키워드 4~6개 (각 2~6글자, 예: 차분함, 성분분석, 데일리메이크업, 20대타깃, 가성비)")
-    audience_reaction: str = Field(description="시청자 댓글 반응 요약 1~2문장")
+    audience_points: list[str] = Field(description=f"시청자 댓글 반응 2~3개. {POINT}")
     audience_concerns: list[str] = Field(description="댓글에 드러난 피부·생활 고민 키워드 (예: 건성, 모공, 육아)")
     reviewed_products: list[ReviewedProduct]
     content_language: str = Field(description="주 사용 언어, ISO 코드 (en, ja, ko 등)")
@@ -66,7 +71,7 @@ class VibeLabel(BaseModel):
 
 class ProductPick(BaseModel):
     product_id: str
-    reason: str = Field(description="댓글 고민·채널 분위기와 제품 특성을 연결한 근거")
+    reasons: list[str] = Field(description=f"댓글 고민·채널 분위기와 제품 특성을 연결한 근거 2~3개. {POINT}")
 
 
 class EmailDraft(BaseModel):
@@ -77,7 +82,8 @@ class EmailDraft(BaseModel):
 
 class MatchResult(BaseModel):
     picks: list[ProductPick] = Field(description="추천 제품 1~2개, 적합한 제품이 없으면 빈 목록")
-    fit_summary: str = Field(description="협업 적합도 한 줄 요약 (주의할 점 포함)")
+    fit_summary: str = Field(description="협업 적합도 판정 한 줄, 30자 이내 (예: '보통 · 보습 고민은 맞지만 팬덤 성격 강함')")
+    cautions: list[str] = Field(description=f"협업 전 확인할 점 0~3개 (경쟁사 협찬, 국가·유통, 콘텐츠 성격 등). {POINT}")
     email: EmailDraft
 
 
@@ -87,10 +93,29 @@ class MentionCheck(BaseModel):
     other_products: list[str] = Field(description="목록에 없지만 언급된 우리 브랜드 제품명")
     mention_type: str = Field(description="단독 리뷰 / 여러 제품 비교 / 하울·구매품 / 루틴 속 사용 / 짧은 언급 / 기타 중 하나")
     sentiment: str = Field(description="우리 제품에 대한 태도: 긍정 / 중립 / 부정 / 혼합 중 하나")
-    summary: str = Field(description="우리 제품을 어떻게 이야기하는지 1~2문장")
-    audience_reaction: str = Field(description="댓글에서 우리 제품에 대한 반응 1문장, 관련 댓글이 없으면 '관련 댓글 없음'")
+    summary_points: list[str] = Field(description=f"우리 제품을 어떻게 이야기하는지 1~3개. {POINT}")
+    audience_reaction: str = Field(description="댓글에서 우리 제품에 대한 반응 한 줄 25자 이내, 관련 댓글이 없으면 '관련 댓글 없음'")
     sponsorship_evidence: str = Field(
         description="제목·설명에 광고·협찬·제품 제공 표시가 있으면 그 문구를 인용, 없으면 '표시 없음'")
+
+
+class PickPoints(BaseModel):
+    product_id: str
+    reasons: list[str] = Field(description=f"추천 근거 2~3개. {POINT}")
+
+
+class Shortened(BaseModel):
+    """Existing long-paragraph results rewritten as short points (no new analysis)."""
+    vibe_points: list[str] = Field(description=f"채널 요약 3~4개. {POINT}")
+    audience_points: list[str] = Field(description=f"시청자 반응 2~3개. {POINT}")
+    picks: list[PickPoints]
+    fit_summary: str = Field(description="협업 적합도 판정 한 줄, 30자 이내")
+    cautions: list[str] = Field(description=f"협업 전 확인할 점 0~3개. {POINT}")
+
+
+class MentionShortened(BaseModel):
+    summary_points: list[str] = Field(description=f"우리 제품을 어떻게 이야기하는지 1~3개. {POINT}")
+    audience_reaction: str = Field(description="시청자 반응 한 줄 25자 이내")
 
 
 # ---- client -----------------------------------------------------------------
@@ -197,11 +222,35 @@ class Analyzer:
 - 제품은 our_products의 id로만 고르고, 근거는 댓글 고민·분위기와 제품 특성을 연결하세요.
 - 제품의 효능·특징은 key_points에 적힌 공식 문구 범위 안에서만 말하고, 새 효능을 지어내지 마세요.
   needs_check: true 인 제품은 정보가 제한적이니 메일에서 효능을 구체적으로 주장하지 마세요.
-- 경쟁 브랜드 협찬이 잦거나 분위기가 맞지 않으면 fit_summary에 분명히 적으세요.
+- 경쟁 브랜드 협찬이 잦거나 분위기가 맞지 않으면 fit_summary와 cautions에 분명히 적으세요.
+- 마케터가 훑어보는 화면이라 근거·주의점은 짧은 항목으로만 쓰고 긴 문장은 피하세요.
 - 메일은 인플루언서의 주 사용 언어로, 최근 영상 하나를 구체적으로 언급하고, 정중하고 짧게 쓰세요.
 - 보상 조건·금액은 약속하지 말고 '[조건 협의]'로 남기세요.
 - 이 메일은 담당자가 검토 후 직접 발송합니다."""
         return self._parse(prompt, MatchResult)
+
+    # one-off: rewrite results saved before the bullet-point format (no new facts)
+    def shorten(self, record: dict) -> Shortened:
+        m = record.get("match", {})
+        src = {"vibe_description": record.get("vibe_description", ""),
+               "audience_reaction": record.get("audience_reaction", ""),
+               "picks": [{"product_id": p["product_id"], "reason": p.get("reason", "")} for p in m.get("picks", [])],
+               "fit_summary": m.get("fit_summary", "")}
+        prompt = f"""아래는 이미 작성된 인플루언서 분석 문단입니다. 마케터가 훑어볼 수 있게 짧은 항목으로 다시 쓰세요.
+새 사실을 더하거나 판단을 바꾸지 말고, 원문에 있는 내용만 줄여 쓰세요. picks의 product_id는 그대로 두세요.
+
+<original>
+{json.dumps(src, ensure_ascii=False, indent=1)}
+</original>"""
+        return self._parse(prompt, Shortened, max_tokens=3000)
+
+    def shorten_mention(self, ai: dict) -> MentionShortened:
+        prompt = f"""아래 브랜드 언급 영상 요약을 짧은 항목으로 다시 쓰세요. 새 사실을 더하지 마세요.
+
+<original>
+{json.dumps({k: ai.get(k, '') for k in ('summary', 'audience_reaction')}, ensure_ascii=False)}
+</original>"""
+        return self._parse(prompt, MentionShortened, max_tokens=1500)
 
     # brand-mention check (one cheap call per new mention video)
     def check_mention(self, video: dict, brand_terms: list[str], products: list[dict],

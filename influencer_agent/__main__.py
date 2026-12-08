@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from .pipeline import Context, discover, group, mentions, morning_check, reclassify, sync_sheet
+from .pipeline import Context, discover, group, mentions, morning_check, reclassify, shorten, sync_sheet
 
 COMMANDS = {
     "discover": discover,          # 06:00: search -> filter -> AI -> report if found
@@ -11,6 +11,7 @@ COMMANDS = {
     "group": group,                # vibe step 2 -> taxonomy_draft.yaml
     "reclassify": reclassify,      # vibe step 4 with taxonomy.yaml
     "sync-sheet": sync_sheet,      # copy all results to the Google Sheet (also done after each run)
+    "shorten": shorten,            # one-off: rewrite old long-paragraph results as short points
 }
 
 

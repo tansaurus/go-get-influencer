@@ -69,8 +69,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-28T20:32:51+09:00",
+   "analyzed_at": "2026-11-28T21:25:22+09:00",
    "vibe_description": "(데모) 차분한 정보형 성향의 채널. 차분함, 성분분석, 스킨케어루틴 콘텐츠가 중심이고 시청자는 건성·모공 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 차분한 정보형 성향의 채널",
+    "(데모) 차분함·성분분석·스킨케어루틴 콘텐츠 중심",
+    "(데모) 시청자 고민: 건성·모공"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -81,7 +86,10 @@
     "스킨케어루틴",
     "20대타깃"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "건성",
     "모공"
@@ -104,10 +112,16 @@
     "picks": [
      {
       "product_id": "mt_bakuchiol_pore_blur_primer",
-      "reason": "(데모) 시청자 고민 '건성'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건성'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -136,8 +150,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-21T20:32:51+09:00",
+   "analyzed_at": "2026-11-21T21:25:22+09:00",
    "vibe_description": "(데모) 트렌디 글램 성향의 채널. 글램, 파티메이크업, 펄립 콘텐츠가 중심이고 시청자는 지속력·번들거림 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 트렌디 글램 성향의 채널",
+    "(데모) 글램·파티메이크업·펄립 콘텐츠 중심",
+    "(데모) 시청자 고민: 지속력·번들거림"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -148,7 +167,10 @@
     "펄립",
     "숏폼강세"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "지속력",
     "번들거림"
@@ -171,10 +193,16 @@
     "picks": [
      {
       "product_id": "mt_ornament_prism_shine_pearl_gloss",
-      "reason": "(데모) 시청자 고민 '지속력'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '지속력'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -203,8 +231,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-12-06T20:32:51+09:00",
+   "analyzed_at": "2026-12-06T21:25:22+09:00",
    "vibe_description": "(데모) 청순 내추럴 성향의 채널. 청순, 내추럴, 데일리메이크업 콘텐츠가 중심이고 시청자는 건조함·자연스러운혈색 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 청순 내추럴 성향의 채널",
+    "(데모) 청순·내추럴·데일리메이크업 콘텐츠 중심",
+    "(데모) 시청자 고민: 건조함·자연스러운혈색"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -215,7 +248,10 @@
     "데일리메이크업",
     "학생타깃"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "건조함",
     "자연스러운혈색"
@@ -238,14 +274,23 @@
     "picks": [
      {
       "product_id": "mt_dew_satin_sheer_lip_gloss",
-      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건조함'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      },
      {
       "product_id": "mt_dewy_fit_glow_serum_blush",
-      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건조함'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "ja",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -272,8 +317,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-12-07T20:32:51+09:00",
+   "analyzed_at": "2026-12-07T21:25:22+09:00",
    "vibe_description": "(데모) 차분한 정보형 성향의 채널. 성분분석, 피부과학, 리뷰신뢰 콘텐츠가 중심이고 시청자는 트러블·민감성 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 차분한 정보형 성향의 채널",
+    "(데모) 성분분석·피부과학·리뷰신뢰 콘텐츠 중심",
+    "(데모) 시청자 고민: 트러블·민감성"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -284,7 +334,10 @@
     "리뷰신뢰",
     "30대타깃"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "트러블",
     "민감성"
@@ -307,10 +360,16 @@
     "picks": [
      {
       "product_id": "mt_white_tea_tree_laha_trouble_serum",
-      "reason": "(데모) 시청자 고민 '트러블'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '트러블'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -339,8 +398,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-20T20:32:51+09:00",
+   "analyzed_at": "2026-11-20T21:25:22+09:00",
    "vibe_description": "(데모) 트렌디 글램 성향의 채널. 립덕후, 스와치, 숏폼강세 콘텐츠가 중심이고 시청자는 립지속력·묻어남 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 트렌디 글램 성향의 채널",
+    "(데모) 립덕후·스와치·숏폼강세 콘텐츠 중심",
+    "(데모) 시청자 고민: 립지속력·묻어남"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -351,7 +415,10 @@
     "숏폼강세",
     "컬러추천"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "립지속력",
     "묻어남"
@@ -374,10 +441,16 @@
     "picks": [
      {
       "product_id": "mt_silver_veil_tissue_off_lip_tattoo",
-      "reason": "(데모) 시청자 고민 '립지속력'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '립지속력'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -406,8 +479,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-12-01T20:32:51+09:00",
+   "analyzed_at": "2026-12-01T21:25:22+09:00",
    "vibe_description": "(데모) 청순 내추럴 성향의 채널. 모닝루틴, 청순, 브이로그 콘텐츠가 중심이고 시청자는 피지·톤업 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 청순 내추럴 성향의 채널",
+    "(데모) 모닝루틴·청순·브이로그 콘텐츠 중심",
+    "(데모) 시청자 고민: 피지·톤업"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -418,7 +496,10 @@
     "브이로그",
     "직장인"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "피지",
     "톤업"
@@ -441,10 +522,16 @@
     "picks": [
      {
       "product_id": "mt_allday_pore_cover_cc_uv_cushion_base",
-      "reason": "(데모) 시청자 고민 '피지'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '피지'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "ja",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -471,8 +558,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-21T20:32:51+09:00",
+   "analyzed_at": "2026-11-21T21:25:22+09:00",
    "vibe_description": "(데모) 가성비 리뷰어 성향의 채널. 가성비, 솔직리뷰, 대학생 콘텐츠가 중심이고 시청자는 트러블·모공 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 가성비 리뷰어 성향의 채널",
+    "(데모) 가성비·솔직리뷰·대학생 콘텐츠 중심",
+    "(데모) 시청자 고민: 트러블·모공"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -483,7 +575,10 @@
     "대학생",
     "드럭스토어"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "트러블",
     "모공"
@@ -506,10 +601,16 @@
     "picks": [
      {
       "product_id": "mt_white_tea_tree_laha_trouble_serum",
-      "reason": "(데모) 시청자 고민 '트러블'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '트러블'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -538,8 +639,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-20T20:32:51+09:00",
+   "analyzed_at": "2026-11-20T21:25:22+09:00",
    "vibe_description": "(데모) 힐링 루틴 성향의 채널. ASMR, 힐링, 스킨케어루틴 콘텐츠가 중심이고 시청자는 건조함·진정 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 힐링 루틴 성향의 채널",
+    "(데모) ASMR·힐링·스킨케어루틴 콘텐츠 중심",
+    "(데모) 시청자 고민: 건조함·진정"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -550,7 +656,10 @@
     "스킨케어루틴",
     "수면전루틴"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "건조함",
     "진정"
@@ -573,10 +682,16 @@
     "picks": [
      {
       "product_id": "mt_hedera_green_hyaluron_calming_cream",
-      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건조함'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -605,8 +720,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-20T20:32:51+09:00",
+   "analyzed_at": "2026-11-20T21:25:22+09:00",
    "vibe_description": "(데모) 트렌디 글램 성향의 채널. 아이돌메이크업, K팝, 화려함 콘텐츠가 중심이고 시청자는 지속력 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 트렌디 글램 성향의 채널",
+    "(데모) 아이돌메이크업·K팝·화려함 콘텐츠 중심",
+    "(데모) 시청자 고민: 지속력"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -617,7 +737,10 @@
     "화려함",
     "10대타깃"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "지속력"
    ],
@@ -639,10 +762,16 @@
     "picks": [
      {
       "product_id": "mt_black_peel_off_lip_tattoo",
-      "reason": "(데모) 시청자 고민 '지속력'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '지속력'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "ja",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -669,8 +798,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-28T20:32:51+09:00",
+   "analyzed_at": "2026-11-28T21:25:22+09:00",
    "vibe_description": "(데모) 육아맘 일상 성향의 채널. 육아맘, 간편루틴, 솔직리뷰 콘텐츠가 중심이고 시청자는 건조함·간편함 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 육아맘 일상 성향의 채널",
+    "(데모) 육아맘·간편루틴·솔직리뷰 콘텐츠 중심",
+    "(데모) 시청자 고민: 건조함·간편함"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -681,7 +815,10 @@
     "솔직리뷰",
     "시간절약"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "건조함",
     "간편함"
@@ -704,10 +841,16 @@
     "picks": [
      {
       "product_id": "mt_soft_edge_dual_eyebrow",
-      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건조함'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -736,8 +879,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-13T20:32:51+09:00",
+   "analyzed_at": "2026-11-13T21:25:22+09:00",
    "vibe_description": "(데모) 청순 내추럴 성향의 채널. 물광, 글래스스킨, 청순 콘텐츠가 중심이고 시청자는 건조한베이스·광채 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 청순 내추럴 성향의 채널",
+    "(데모) 물광·글래스스킨·청순 콘텐츠 중심",
+    "(데모) 시청자 고민: 건조한베이스·광채"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -748,7 +896,10 @@
     "청순",
     "베이스맛집"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "건조한베이스",
     "광채"
@@ -771,14 +922,23 @@
     "picks": [
      {
       "product_id": "mt_glutathione_aurora_illuminating_primer",
-      "reason": "(데모) 시청자 고민 '건조한베이스'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건조한베이스'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      },
      {
       "product_id": "mt_dewy_glass_skin_foundation",
-      "reason": "(데모) 시청자 고민 '건조한베이스'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '건조한베이스'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -807,8 +967,13 @@
     "(데모) 영상 제목 4",
     "(데모) 영상 제목 5"
    ],
-   "analyzed_at": "2026-11-22T20:32:51+09:00",
+   "analyzed_at": "2026-11-22T21:25:22+09:00",
    "vibe_description": "(데모) 가성비 리뷰어 성향의 채널. 눈썹, 튜토리얼, 초보메이크업 콘텐츠가 중심이고 시청자는 눈썹메이크업 고민을 자주 이야기한다.",
+   "vibe_points": [
+    "(데모) 가성비 리뷰어 성향의 채널",
+    "(데모) 눈썹·튜토리얼·초보메이크업 콘텐츠 중심",
+    "(데모) 시청자 고민: 눈썹메이크업"
+   ],
    "vibe_evidence": [
     "(데모) 근거 영상 제목",
     "(데모) 근거 댓글 인용"
@@ -819,7 +984,10 @@
     "초보메이크업",
     "가성비"
    ],
-   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_points": [
+    "(데모) 사용법 질문 많음",
+    "(데모) 구매 의향 댓글 다수"
+   ],
    "audience_concerns": [
     "눈썹메이크업"
    ],
@@ -841,10 +1009,16 @@
     "picks": [
      {
       "product_id": "mt_soft_edge_dual_eyebrow",
-      "reason": "(데모) 시청자 고민 '눈썹메이크업'과 제품 특징이 맞음"
+      "reasons": [
+       "(데모) 시청자 고민 '눈썹메이크업'과 맞음",
+       "(데모) 채널 분위기와 제품 톤 일치"
+      ]
      }
     ],
-    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "fit_summary": "(데모) 적합",
+    "cautions": [
+     "(데모) 경쟁 브랜드 협찬 이력 낮음"
+    ],
     "email": {
      "language": "en",
      "subject": "(Demo) Collaboration proposal from milktouch",
@@ -1457,7 +1631,7 @@
    "subscribers": 5538,
    "tier": "나노",
    "country": "US",
-   "published_at": "2026-11-17T14:32:51Z",
+   "published_at": "2026-11-17T15:25:22Z",
    "views": 60653,
    "likes": 3714,
    "comments": 288,
@@ -1467,7 +1641,7 @@
    "sponsorship": "우리 협찬 채널",
    "disclosure": [],
    "paid_placement": true,
-   "found_at": "2026-11-17T23:32:51+09:00",
+   "found_at": "2026-11-18T00:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1476,7 +1650,10 @@
     "other_products": [],
     "mention_type": "여러 제품 비교",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1490,7 +1667,7 @@
    "subscribers": 230000,
    "tier": "매크로",
    "country": "US",
-   "published_at": "2026-11-26T10:32:51Z",
+   "published_at": "2026-11-26T11:25:22Z",
    "views": 25783,
    "likes": 305,
    "comments": 108,
@@ -1500,7 +1677,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-26T19:32:51+09:00",
+   "found_at": "2026-11-26T20:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1509,7 +1686,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1523,7 +1703,7 @@
    "subscribers": 15000,
    "tier": "마이크로",
    "country": "JP",
-   "published_at": "2026-12-07T17:32:51Z",
+   "published_at": "2026-12-07T18:25:22Z",
    "views": 20626,
    "likes": 2227,
    "comments": 53,
@@ -1533,7 +1713,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-12-08T02:32:51+09:00",
+   "found_at": "2026-12-08T03:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1542,7 +1722,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1556,7 +1739,7 @@
    "subscribers": 18531,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-26T07:32:51Z",
+   "published_at": "2026-11-26T08:25:22Z",
    "views": 46333,
    "likes": 2496,
    "comments": 188,
@@ -1566,7 +1749,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-26T16:32:51+09:00",
+   "found_at": "2026-11-26T17:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1575,7 +1758,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1589,7 +1775,7 @@
    "subscribers": 31000,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-23T20:32:51Z",
+   "published_at": "2026-11-23T21:25:22Z",
    "views": 64217,
    "likes": 1307,
    "comments": 45,
@@ -1599,7 +1785,7 @@
    "sponsorship": "우리 협찬 채널",
    "disclosure": [],
    "paid_placement": true,
-   "found_at": "2026-11-24T05:32:51+09:00",
+   "found_at": "2026-11-24T06:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1608,7 +1794,10 @@
     "other_products": [],
     "mention_type": "루틴 속 사용",
     "sentiment": "중립",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1622,7 +1811,7 @@
    "subscribers": 64000,
    "tier": "마이크로",
    "country": "JP",
-   "published_at": "2026-11-16T06:32:51Z",
+   "published_at": "2026-11-16T07:25:22Z",
    "views": 68476,
    "likes": 124,
    "comments": 107,
@@ -1632,7 +1821,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-16T15:32:51+09:00",
+   "found_at": "2026-11-16T16:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1642,7 +1831,10 @@
     "other_products": [],
     "mention_type": "짧은 언급",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1656,7 +1848,7 @@
    "subscribers": 7964,
    "tier": "나노",
    "country": "US",
-   "published_at": "2026-11-28T15:32:51Z",
+   "published_at": "2026-11-28T16:25:22Z",
    "views": 92051,
    "likes": 3492,
    "comments": 135,
@@ -1668,7 +1860,7 @@
     "#광고"
    ],
    "paid_placement": true,
-   "found_at": "2026-11-29T00:32:51+09:00",
+   "found_at": "2026-11-29T01:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1678,7 +1870,10 @@
     "other_products": [],
     "mention_type": "루틴 속 사용",
     "sentiment": "중립",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "#광고"
    }
@@ -1692,7 +1887,7 @@
    "subscribers": 150000,
    "tier": "매크로",
    "country": "US",
-   "published_at": "2026-11-13T19:32:51Z",
+   "published_at": "2026-11-13T20:25:22Z",
    "views": 44009,
    "likes": 2636,
    "comments": 116,
@@ -1702,7 +1897,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-14T04:32:51+09:00",
+   "found_at": "2026-11-14T05:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1712,7 +1907,10 @@
     "other_products": [],
     "mention_type": "하울·구매품",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1726,7 +1924,7 @@
    "subscribers": 410000,
    "tier": "매크로",
    "country": "JP",
-   "published_at": "2026-11-15T04:32:51Z",
+   "published_at": "2026-11-15T05:25:22Z",
    "views": 27003,
    "likes": 2150,
    "comments": 254,
@@ -1738,7 +1936,7 @@
     "#광고"
    ],
    "paid_placement": true,
-   "found_at": "2026-11-15T13:32:51+09:00",
+   "found_at": "2026-11-15T14:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1747,7 +1945,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "부정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "#광고"
    }
@@ -1761,7 +1962,7 @@
    "subscribers": 14690,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-23T03:32:51Z",
+   "published_at": "2026-11-23T04:25:22Z",
    "views": 91570,
    "likes": 2508,
    "comments": 178,
@@ -1773,7 +1974,7 @@
     "#광고"
    ],
    "paid_placement": true,
-   "found_at": "2026-11-23T12:32:51+09:00",
+   "found_at": "2026-11-23T13:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1782,7 +1983,10 @@
     "other_products": [],
     "mention_type": "루틴 속 사용",
     "sentiment": "부정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "#광고"
    }
@@ -1796,7 +2000,7 @@
    "subscribers": 57000,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-12-01T08:32:51Z",
+   "published_at": "2026-12-01T09:25:22Z",
    "views": 30533,
    "likes": 1955,
    "comments": 102,
@@ -1806,7 +2010,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-12-01T17:32:51+09:00",
+   "found_at": "2026-12-01T18:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1815,7 +2019,10 @@
     "other_products": [],
     "mention_type": "여러 제품 비교",
     "sentiment": "중립",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1829,7 +2036,7 @@
    "subscribers": 12500,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-12T11:32:51Z",
+   "published_at": "2026-11-12T12:25:22Z",
    "views": 63645,
    "likes": 3754,
    "comments": 178,
@@ -1839,7 +2046,7 @@
    "sponsorship": "우리 협찬 채널",
    "disclosure": [],
    "paid_placement": true,
-   "found_at": "2026-11-12T20:32:51+09:00",
+   "found_at": "2026-11-12T21:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1849,7 +2056,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -1863,7 +2073,7 @@
    "subscribers": 33328,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-14T05:32:51Z",
+   "published_at": "2026-11-14T06:25:22Z",
    "views": 117324,
    "likes": 761,
    "comments": 224,
@@ -1875,7 +2085,7 @@
     "#광고"
    ],
    "paid_placement": true,
-   "found_at": "2026-11-14T14:32:51+09:00",
+   "found_at": "2026-11-14T15:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1885,7 +2095,10 @@
     "other_products": [],
     "mention_type": "여러 제품 비교",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "#광고"
    }
@@ -1899,7 +2112,7 @@
    "subscribers": 230000,
    "tier": "매크로",
    "country": "US",
-   "published_at": "2026-12-05T12:32:51Z",
+   "published_at": "2026-12-05T13:25:22Z",
    "views": 21621,
    "likes": 726,
    "comments": 67,
@@ -1911,7 +2124,7 @@
     "#광고"
    ],
    "paid_placement": true,
-   "found_at": "2026-12-05T21:32:51+09:00",
+   "found_at": "2026-12-05T22:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1920,7 +2133,10 @@
     "other_products": [],
     "mention_type": "짧은 언급",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "#광고"
    }
@@ -1934,7 +2150,7 @@
    "subscribers": 15000,
    "tier": "마이크로",
    "country": "JP",
-   "published_at": "2026-12-03T16:32:51Z",
+   "published_at": "2026-12-03T17:25:22Z",
    "views": 109132,
    "likes": 2470,
    "comments": 244,
@@ -1946,7 +2162,7 @@
     "#광고"
    ],
    "paid_placement": true,
-   "found_at": "2026-12-04T01:32:51+09:00",
+   "found_at": "2026-12-04T02:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1956,7 +2172,10 @@
     "other_products": [],
     "mention_type": "짧은 언급",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "#광고"
    }
@@ -1970,7 +2189,7 @@
    "subscribers": 8735,
    "tier": "나노",
    "country": "US",
-   "published_at": "2026-11-12T12:32:51Z",
+   "published_at": "2026-11-12T13:25:22Z",
    "views": 69820,
    "likes": 3099,
    "comments": 73,
@@ -1980,7 +2199,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-12T21:32:51+09:00",
+   "found_at": "2026-11-12T22:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -1989,7 +2208,10 @@
     "other_products": [],
     "mention_type": "하울·구매품",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -2003,7 +2225,7 @@
    "subscribers": 31000,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-30T05:32:51Z",
+   "published_at": "2026-11-30T06:25:22Z",
    "views": 39199,
    "likes": 2082,
    "comments": 125,
@@ -2013,7 +2235,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-30T14:32:51+09:00",
+   "found_at": "2026-11-30T15:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -2023,7 +2245,10 @@
     "other_products": [],
     "mention_type": "짧은 언급",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -2037,7 +2262,7 @@
    "subscribers": 64000,
    "tier": "마이크로",
    "country": "JP",
-   "published_at": "2026-11-15T00:32:51Z",
+   "published_at": "2026-11-15T01:25:22Z",
    "views": 118463,
    "likes": 1906,
    "comments": 300,
@@ -2047,7 +2272,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-11-15T09:32:51+09:00",
+   "found_at": "2026-11-15T10:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -2057,7 +2282,10 @@
     "other_products": [],
     "mention_type": "하울·구매품",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -2071,7 +2299,7 @@
    "subscribers": 14000,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-12-07T21:32:51Z",
+   "published_at": "2026-12-07T22:25:22Z",
    "views": 80564,
    "likes": 46,
    "comments": 78,
@@ -2081,7 +2309,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-12-08T06:32:51+09:00",
+   "found_at": "2026-12-08T07:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -2090,7 +2318,10 @@
     "other_products": [],
     "mention_type": "여러 제품 비교",
     "sentiment": "중립",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -2104,7 +2335,7 @@
    "subscribers": 150000,
    "tier": "매크로",
    "country": "US",
-   "published_at": "2026-12-07T01:32:51Z",
+   "published_at": "2026-12-07T02:25:22Z",
    "views": 90234,
    "likes": 2153,
    "comments": 273,
@@ -2114,7 +2345,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-12-07T10:32:51+09:00",
+   "found_at": "2026-12-07T11:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -2124,7 +2355,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "혼합",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -2138,7 +2372,7 @@
    "subscribers": 410000,
    "tier": "매크로",
    "country": "JP",
-   "published_at": "2026-12-02T03:32:51Z",
+   "published_at": "2026-12-02T04:25:22Z",
    "views": 6331,
    "likes": 3193,
    "comments": 52,
@@ -2148,7 +2382,7 @@
    "sponsorship": "자발적 언급 (추정)",
    "disclosure": [],
    "paid_placement": false,
-   "found_at": "2026-12-02T12:32:51+09:00",
+   "found_at": "2026-12-02T13:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -2158,7 +2392,10 @@
     "other_products": [],
     "mention_type": "단독 리뷰",
     "sentiment": "중립",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }
@@ -2172,7 +2409,7 @@
    "subscribers": 35131,
    "tier": "마이크로",
    "country": "US",
-   "published_at": "2026-11-24T01:32:51Z",
+   "published_at": "2026-11-24T02:25:22Z",
    "views": 80247,
    "likes": 2127,
    "comments": 104,
@@ -2182,7 +2419,7 @@
    "sponsorship": "우리 협찬 채널",
    "disclosure": [],
    "paid_placement": true,
-   "found_at": "2026-11-24T10:32:51+09:00",
+   "found_at": "2026-11-24T11:25:22+09:00",
    "ai": {
     "about_brand": true,
     "product_ids": [
@@ -2192,7 +2429,10 @@
     "other_products": [],
     "mention_type": "짧은 언급",
     "sentiment": "긍정",
-    "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+    "summary_points": [
+     "(데모) 발림성·촉촉함 칭찬",
+     "(데모) 가격 대비 만족"
+    ],
     "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
     "sponsorship_evidence": "표시 없음"
    }

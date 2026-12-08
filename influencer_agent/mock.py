@@ -97,9 +97,10 @@ class MockAnalyzer:
         self._count()
         return InfluencerAnalysis(
             vibe_description=f"(mock) {channel['title']}: 차분한 톤으로 루틴을 설명하는 정보형 채널.",
+            vibe_points=["(mock) 차분한 톤의 정보형 채널", "(mock) 스킨케어 루틴 영상 중심"],
             vibe_evidence=[videos[0]["title"], comments[0]],
             keywords=["차분함", "정보형", "스킨케어루틴", "건성고민"],
-            audience_reaction="(mock) 건조함·모공 질문이 많음",
+            audience_points=["(mock) 건조함·모공 질문 많음"],
             audience_concerns=["건성", "모공"],
             reviewed_products=[ReviewedProduct(brand="BrandX", product="Toner", video_title=videos[1]["title"],
                                                sponsored=True)],
@@ -123,14 +124,27 @@ class MockAnalyzer:
         return MentionCheck(
             about_brand=not bread, product_ids=[] if bread else [products[0]["id"], "not_a_real_id"],
             other_products=[], mention_type="단독 리뷰", sentiment="긍정",
-            summary=f"(mock) {video['channel']}이(가) 제품 사용감을 소개함", audience_reaction="(mock) 구매 문의 댓글",
+            summary_points=[f"(mock) {video['channel']}이(가) 사용감 소개", "(mock) 촉촉함 칭찬"], audience_reaction="(mock) 구매 문의 댓글",
             sponsorship_evidence="표시 없음")
+
+    def shorten(self, record):
+        from .ai import PickPoints, Shortened
+        self._count()
+        return Shortened(vibe_points=["(mock) 요약 1", "(mock) 요약 2"], audience_points=["(mock) 반응"],
+                         picks=[PickPoints(product_id=p["product_id"], reasons=["(mock) 근거"])
+                                for p in record.get("match", {}).get("picks", [])],
+                         fit_summary="(mock) 보통", cautions=["(mock) 확인할 점"])
+
+    def shorten_mention(self, ai):
+        from .ai import MentionShortened
+        self._count()
+        return MentionShortened(summary_points=["(mock) 요약"], audience_reaction="(mock) 반응")
 
     def match_and_draft(self, record, products, sender):
         self._count()
         return MatchResult(
-            picks=[ProductPick(product_id=products[0]["id"], reason="(mock) 건성 고민 댓글이 많음")],
-            fit_summary="(mock) 적합. 경쟁사 협찬 1건 있음.",
+            picks=[ProductPick(product_id=products[0]["id"], reasons=["(mock) 건성 고민 댓글 많음", "(mock) 보습 루틴 영상"])],
+            fit_summary="(mock) 적합", cautions=["(mock) 경쟁사 협찬 1건"],
             email=EmailDraft(language="en", subject="(mock) Collaboration proposal",
                              body=f"Hi {record['title']},\n(mock body)\n[조건 협의]"),
         )

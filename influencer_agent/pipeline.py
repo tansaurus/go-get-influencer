@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from . import metrics
+from . import textfmt as tf
 from .ai import AIRefusal, Analyzer
 from .slack import Slack
 from .store import Store, now_kst_iso, today_kst
@@ -445,3 +446,44 @@ def reclassify(ctx: Context) -> int:
     ctx.store.save()
     print(f"Reclassified with taxonomy {tax['version']}: {dict(counts)}; needs review: {review}")
     return 0
+
+
+# ---- one-off: long paragraphs -> short points -------------------------------
+
+def shorten(ctx: Context) -> int:
+    """Rewrite results saved before the bullet-point format. Only touches old records."""
+    done, failed = 0, 0
+    for rec in ctx.store.data["influencers"].values():
+        if "vibe_points" in rec:
+            continue
+        try:
+            s = ctx.ai.shorten(rec)
+        except AIRefusal as e:
+            failed += 1
+            print(f"skip {rec['title']}: {e}")
+            continue
+        m = rec.setdefault("match", {})
+        reasons = {p.product_id: p.reasons for p in s.picks}
+        for p in m.get("picks", []):
+            p["reasons"] = reasons.get(p["product_id"]) or tf.points(p.get("reason"))
+        m["fit_summary"], m["cautions"] = s.fit_summary, s.cautions
+        rec["vibe_points"], rec["audience_points"] = s.vibe_points, s.audience_points
+        done += 1
+    for m in ctx.store.data.get("mentions", {}).values():
+        ai = m.get("ai")
+        if not ai or "summary_points" in ai or not ai.get("summary"):
+            continue
+        try:
+            s = ctx.ai.shorten_mention(ai)
+        except AIRefusal:
+            failed += 1
+            continue
+        ai["summary_points"], ai["audience_reaction"] = s.summary_points, s.audience_reaction
+        done += 1
+    ctx.store.save()
+    u = ctx.ai.usage
+    print(f"shorten: rewrote {done} records, failed {failed} | AI calls {u['calls']}, "
+          f"tokens in {u['input_tokens']:,} / out {u['output_tokens']:,}")
+    _sync_sheet(ctx, None, "influencers")
+    _sync_sheet(ctx, None, "mentions")
+    return 0 if not failed else 1

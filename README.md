@@ -104,6 +104,7 @@ $env:YOUTUBE_API_KEY="..."; $env:ANTHROPIC_API_KEY="..."; $env:SLACK_WEBHOOK_URL
    - **지금(테스트 단계)은 수동 실행만 합니다.** Actions 탭 → influencer-agent → **Run workflow**에서 작업(discover, mentions 등)을 골라 실행하세요.
    - 운영으로 바꿀 때는 `daily.yml`의 `schedule:` 네 줄 주석을 지우면 매일 05:30 언급 확인 / 06:00 탐색 / 09:00 점검(KST)이 켜집니다.
 4. Actions 탭에서 `group`, `reclassify` 같은 명령을 직접 실행할 수도 있습니다.
+   `shorten`은 요약을 짧은 항목으로 바꾸기 전에 분석된 결과를 한 번 다시 쓰는 명령입니다 (새 분석 없이 기존 문단만 줄임, 이미 바뀐 항목은 건너뜀).
 
 GitHub 예약 실행은 몇 분에서 수십 분 늦게 시작될 수 있습니다.
 
