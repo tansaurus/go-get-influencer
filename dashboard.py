@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,6 +17,7 @@ import pandas as pd
 import streamlit as st
 import yaml
 
+from influencer_agent import productnames as pn
 from influencer_agent import textfmt as tf
 from review_store import MENTION_HEADER, MENTION_TAB, TAB, LocalReviewStore, SheetReviewStore
 
@@ -116,10 +118,8 @@ def load_reviews(_store, cache_key: str) -> dict:
 # ---- run the agent from here (GitHub Actions) -------------------------------
 
 RUN_BUTTONS = [  # (command, button label, what it costs)
-    ("discover", "🔎 인플루언서 탐색 실행", "YouTube 할당량 약 1,500~1,800 · AI 분석 최대 20명"),
+    ("discover", "🔎 인플루언서 탐색 실행", "YouTube 할당량 약 1,500~2,000 · AI 분석 최대 5명"),
     ("mentions", "📣 브랜드 언급 실행", "YouTube 할당량 약 850 · AI 확인 최대 20건"),
-    ("check-mentions", "🤖 'AI 확인 안 함' 언급 확인",
-     "검색 없이 이미 찾은 언급 중 AI 확인이 빠진 것만 확인 · YouTube 할당량 거의 안 씀 · AI 확인 최대 50건"),
 ]
 RUN_STATUS = {"queued": "⏳ 대기 중", "in_progress": "🏃 실행 중", "success": "✅ 완료",
               "failure": "❌ 실패", "cancelled": "⏹️ 취소됨"}
@@ -166,6 +166,49 @@ def recent_runs(_client, key: int) -> list:
     return _client.recent_runs(5)
 
 
+EXPECTED_SECONDS = {"discover": 420, "mentions": 240}  # typical length of the search + AI step
+
+
+def _ago(iso: str) -> float:
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds()
+
+
+@st.fragment(run_every=4)
+def live_progress(client) -> None:
+    """Progress bar for the running job; refreshes itself every few seconds, full rerun when it ends."""
+    from actions_runner import progress
+    try:
+        runs = client.recent_runs(3)
+    except Exception as e:
+        st.warning(f"진행 상황을 불러오지 못했습니다: {_github_hint(e)}")
+        return
+    run = next((r for r in runs if r.active), None)
+    if run is None:
+        if time.time() - st.session_state.get("dispatched_at", 0) < 90:
+            st.progress(0.0, text="GitHub에서 실행을 시작하는 중…")
+            return
+        # finished: show the result once, then reload everything so new data and unlocked buttons appear
+        last = runs[0] if runs else None
+        st.session_state["dispatched_at"] = 0
+        st.session_state["runs_key"] = st.session_state.get("runs_key", 0) + 1
+        if last is not None:
+            st.session_state["finished_msg"] = (last.conclusion, last.command, last.url)
+        st.cache_data.clear()
+        st.rerun()
+    try:
+        steps = client.steps(run.id)
+    except Exception:
+        steps = []
+    current = next((s for s in steps if s.status == "in_progress"), None)
+    in_step = _ago(current.started_at) if current and current.started_at else 0
+    value, label = progress(steps, in_step, EXPECTED_SECONDS.get(run.command, 120))
+    if run.status == "queued":
+        value, label = 0.0, "대기열에서 기다리는 중"
+    total = int(_ago(run.created_at))
+    st.progress(value, text=f"**{run.command}** · {label} · {int(value * 100)}% · {total // 60}분 {total % 60:02d}초 경과")
+    st.caption(f"[GitHub에서 자세히 보기]({run.url}) · 끝나면 화면이 자동으로 새로고침됩니다")
+
+
 def run_panel() -> None:
     st.caption("실행 (GitHub Actions)")
     client = actions_client()
@@ -177,12 +220,20 @@ def run_panel() -> None:
     except Exception as e:  # still show the buttons; the dispatch error will say what is wrong
         runs = []
         st.warning(f"실행 기록을 불러오지 못했습니다: {_github_hint(e)}")
+    done = st.session_state.pop("finished_msg", None)
+    if done:
+        concl, cmd, url = done
+        if concl == "success":
+            st.success(f"**{cmd}** 실행이 끝났습니다. 결과는 Slack에 왔고, 이 화면에는 1~2분 안에 반영됩니다 "
+                       "(안 보이면 '새로고침').", icon="✅")
+        else:
+            st.error(f"**{cmd}** 실행이 {RUN_STATUS.get(concl, concl)} 상태로 끝났습니다. [로그 보기]({url})")
     busy = next((r for r in runs if r.active), None)
-    if busy:
-        st.info(f"{RUN_STATUS.get(busy.status, busy.status)}: **{busy.command}**  \n"
-                "끝날 때까지 새 실행은 막아 둡니다 (보통 3~10분).", icon="⏳")
+    starting = time.time() - st.session_state.get("dispatched_at", 0) < 90  # GitHub lists a new run after a few s
+    if busy or starting:
+        live_progress(client)
     for cmd, label, cost in RUN_BUTTONS:
-        with st.popover(label, disabled=busy is not None, width="stretch"):
+        with st.popover(label, disabled=bool(busy or starting), width="stretch"):
             st.caption(cost)
             st.caption("결과는 Slack으로 오고, 끝난 뒤 '새로고침'을 누르면 이 화면에도 반영됩니다.")
             if st.button("실행", key=f"run_{cmd}", type="primary"):
@@ -192,6 +243,7 @@ def run_panel() -> None:
                     st.error(f"실행하지 못했습니다: {_github_hint(e)}")
                 else:
                     st.session_state["runs_key"] = st.session_state.get("runs_key", 0) + 1
+                    st.session_state["dispatched_at"] = time.time()
                     st.toast(f"{label.split(' ', 1)[1]}을 시작했습니다.", icon="🚀")
                     st.rerun()
     if runs:
@@ -419,7 +471,7 @@ def mention_frame(state: dict, review: dict, products: dict) -> pd.DataFrame:
     rows = []
     for vid, m in state.get("mentions", {}).items():
         ai = m.get("ai") or {}
-        prods = [products.get(p, {}).get("name", p) for p in ai.get("product_ids", [])] + ai.get("other_products", [])
+        prods, _ = pn.mention_products(ai, products, pn.mention_brand(m))
         rows.append({
             "id": vid,
             "영상": m["title"],
@@ -463,8 +515,10 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
             st.markdown(f"**AI 요약** ({ai.get('sentiment', '')} · {ai.get('mention_type', '')})")
             st.markdown(tf.md(tf.mention_points(ai)))
             st.markdown(f"**시청자 반응:** {ai.get('audience_reaction', '')}")
-            prods = [products.get(p, {}).get("name", p) for p in ai.get("product_ids", [])] + ai.get("other_products", [])
+            prods, originals = pn.mention_products(ai, products, pn.mention_brand(m))
             st.markdown("**언급된 제품:** " + (", ".join(prods) or "특정 안 됨"))
+            if originals:
+                st.caption("제품표에 없는 제품 (영상 속 표기): " + ", ".join(originals))
             if ai.get("sponsorship_evidence") and ai["sponsorship_evidence"] != "표시 없음":
                 st.caption(f"AI가 찾은 협찬 관련 문구: {ai['sponsorship_evidence']}")
         else:

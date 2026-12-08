@@ -46,7 +46,7 @@ analysis:
   recent_videos: 15
   videos_for_comments: 5     # 댓글을 가져올 최근 영상 수
   comments_per_video: 40
-  max_ai_analyses_per_run: 20 # 실행 1회당 AI 분석 상한 (비용 상한). [2026-12-08 수집용] 평소 값 5
+  max_ai_analyses_per_run: 5 # 실행 1회당 AI 분석 상한 (비용 상한). 2026-12-08 대량 수집 때만 20으로 올렸음
 
 mentions:                    # 브랜드 언급 모니터링 (python -m influencer_agent mentions)
   lookback_days: 3           # 최근 N일 영상 검색 (며칠 걸러 실행해도 놓치지 않게 겹치게 둠)

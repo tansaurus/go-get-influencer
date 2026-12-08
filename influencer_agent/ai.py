@@ -89,8 +89,10 @@ class MatchResult(BaseModel):
 
 class MentionCheck(BaseModel):
     about_brand: bool = Field(description="영상이 실제로 우리 브랜드(제품)를 다루면 true. 이름만 겹치는 다른 것이면 false")
-    product_ids: list[str] = Field(description="언급된 우리 제품의 id (our_products 목록에 있는 것만, 확실한 것만)")
-    other_products: list[str] = Field(description="목록에 없지만 언급된 우리 브랜드 제품명")
+    product_ids: list[str] = Field(
+        description="언급된 우리 제품의 id. 영상에서 영어·일본어 이름으로 불려도 our_products의 제품이면 반드시 id로 적기 (확실한 것만)")
+    other_products: list[str] = Field(
+        description="our_products에 없는 우리 브랜드 제품만. '브랜드 제품명' 형식의 한국어로 (예: '성분에디터 EGF 글레이징 토너')")
     mention_type: str = Field(description="단독 리뷰 / 여러 제품 비교 / 하울·구매품 / 루틴 속 사용 / 짧은 언급 / 기타 중 하나")
     sentiment: str = Field(description="우리 제품에 대한 태도: 긍정 / 중립 / 부정 / 혼합 중 하나")
     summary_points: list[str] = Field(description=f"우리 제품을 어떻게 이야기하는지 1~3개. {POINT}")

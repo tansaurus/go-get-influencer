@@ -5,6 +5,7 @@ import json
 
 import requests
 
+from . import productnames as pn
 from . import textfmt as tf
 
 
@@ -83,8 +84,7 @@ class Slack:
         ordered = sorted(records, key=lambda r: (not r["sponsorship"].startswith("자발적"), -r["views"]))
         for r in ordered[:40]:
             ai = r.get("ai") or {}
-            prods = [products_by_id.get(p, {}).get("name", p) for p in ai.get("product_ids", [])]
-            prods += ai.get("other_products", [])
+            prods, _ = pn.mention_products(ai, products_by_id, pn.mention_brand(r))
             subs = f"{r['subscribers']:,}명" if r.get("subscribers") is not None else "구독자 비공개"
             line = (f"{icon.get(r['sponsorship'], '•')} *<{r['url']}|{r['title'][:80]}>*\n"
                     f"{r['channel']} ({r['tier']}, {subs}) · 조회수 {r['views']:,} · *{r['sponsorship']}*")

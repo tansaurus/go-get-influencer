@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path
 
+from . import productnames as pn
 from . import textfmt as tf
 
 INFLUENCER_TAB = "인플루언서 목록"
@@ -70,19 +71,19 @@ def influencer_rows(state: dict, products: dict, reviews: dict) -> list[list]:
 
 def mention_rows(state: dict, products: dict, reviews: dict) -> list[list]:
     header = ["게시일", "영상", "영상 링크", "채널", "규모", "구독자", "조회수", "협찬 구분", "협찬 근거",
-              "태도", "언급 방식", "언급된 제품", "AI 요약", "시청자 반응", "찾은 날",
+              "태도", "언급 방식", "언급된 제품", "제품표에 없는 제품 (영상 속 표기)", "AI 요약", "시청자 반응", "찾은 날",
               "대응 상태", "메모", "수정자", "수정일", "video_id", "channel_id"]
     rows = [header]
     recs = sorted(state.get("mentions", {}).values(), key=lambda m: m.get("published_at") or "", reverse=True)
     for m in recs:
         ai = m.get("ai") or {}
-        prods = [products.get(p, {}).get("name", p) for p in ai.get("product_ids", [])] + ai.get("other_products", [])
+        prods, originals = pn.mention_products(ai, products, pn.mention_brand(m))
         rv = reviews.get(m["video_id"], ["신규", "", "", ""])
         rows.append([
             (m.get("published_at") or "")[:10], m["title"], m["url"], m["channel"], m.get("tier", ""),
             m.get("subscribers") if m.get("subscribers") is not None else "", m.get("views", 0),
             m["sponsorship"], ", ".join(m.get("disclosure", [])),
-            ai.get("sentiment", "AI 확인 안 함"), ai.get("mention_type", ""), ", ".join(prods),
+            ai.get("sentiment", "AI 확인 안 함"), ai.get("mention_type", ""), ", ".join(prods), ", ".join(originals),
             tf.md(tf.mention_points(ai), "• "), ai.get("audience_reaction", ""), (m.get("found_at") or "")[:10],
             rv[0] or "신규", rv[1], rv[2], rv[3], m["video_id"], m["channel_id"],
         ])
