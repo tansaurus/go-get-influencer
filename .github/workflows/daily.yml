@@ -58,4 +58,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/ || true
           [ -f taxonomy_draft.yaml ] && git add taxonomy_draft.yaml || true
-          git diff --cached --quiet || (git commit -m "state: ${{ steps.cmd.outputs.name }} $(date -u +%F)" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "state: ${{ steps.cmd.outputs.name }} $(date -u +%F)"
+          # 실행 중에 다른 커밋(코드 수정 등)이 올라왔으면 그 위에 얹어서 다시 푸시
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
