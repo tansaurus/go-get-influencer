@@ -1,13 +1,17 @@
 name: influencer-agent
 
 on:
-  schedule:
-    - cron: "0 21 * * *"   # 06:00 KST  -> discover
-    - cron: "0 0 * * *"    # 09:00 KST  -> morning-check
+  # 테스트 단계: 자동 실행 꺼 둠. Actions 탭 → Run workflow 버튼으로만 실행.
+  # 운영으로 바꿀 때 아래 세 줄의 주석(#)을 지우면 매일 06:00 탐색 / 09:00 점검이 다시 켜짐.
+  # schedule:
+  #   - cron: "0 21 * * *"   # 06:00 KST  -> discover
+  #   - cron: "0 0 * * *"    # 09:00 KST  -> morning-check
   workflow_dispatch:
     inputs:
       command:
-        description: "discover | morning-check | group | reclassify"
+        description: "실행할 작업"
+        type: choice
+        options: [discover, morning-check, group, reclassify]
         default: discover
 
 permissions:

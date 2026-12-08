@@ -73,7 +73,9 @@ $env:YOUTUBE_API_KEY="..."; $env:ANTHROPIC_API_KEY="..."; $env:SLACK_WEBHOOK_URL
 ## 자동 실행 (GitHub Actions)
 1. 이 폴더를 **비공개** GitHub 저장소로 올립니다.
 2. Settings → Secrets and variables → Actions에 위 세 값을 등록합니다.
-3. `.github/workflows/daily.yml`이 06:00과 09:00(KST)에 실행되고, `data/state.json`을 저장소에 커밋해 상태를 이어 갑니다.
+3. `.github/workflows/daily.yml`은 `data/state.json`을 저장소에 커밋해 상태를 이어 갑니다.
+   - **지금(테스트 단계)은 수동 실행만 합니다.** Actions 탭 → influencer-agent → **Run workflow**에서 작업(discover 등)을 골라 실행하세요.
+   - 운영으로 바꿀 때는 `daily.yml`의 `schedule:` 세 줄 주석을 지우면 매일 06:00 탐색 / 09:00 점검(KST)이 켜집니다.
 4. Actions 탭에서 `group`, `reclassify` 같은 명령을 직접 실행할 수도 있습니다.
 
 GitHub 예약 실행은 몇 분에서 수십 분 늦게 시작될 수 있습니다.
