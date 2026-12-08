@@ -12,7 +12,7 @@ on:
       command:
         description: "실행할 작업 (mentions = 브랜드 언급 모니터링)"
         type: choice
-        options: [discover, mentions, morning-check, group, reclassify]
+        options: [discover, mentions, sync-sheet, morning-check, group, reclassify]
         default: discover
 
 permissions:
@@ -53,6 +53,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_MENTIONS_WEBHOOK_URL: ${{ secrets.SLACK_MENTIONS_WEBHOOK_URL }}  # 브랜드 언급 전용 채널 (없으면 위 채널로)
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}      # 구글시트에 결과 복사 (없으면 건너뜀)
+          REVIEW_SHEET: ${{ secrets.REVIEW_SHEET }}
         run: python -m influencer_agent ${{ steps.cmd.outputs.name }}
 
       - name: Save state

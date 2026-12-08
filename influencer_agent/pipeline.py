@@ -92,6 +92,27 @@ def _ai_stats(ctx: Context) -> dict:
     return {"ai_calls": u["calls"], "ai_input_tokens": u["input_tokens"], "ai_output_tokens": u["output_tokens"]}
 
 
+def _sync_sheet(ctx: Context, run: dict | None, which: str) -> str:
+    """Copy results to the Google Sheet. A sync problem never fails the run; it is logged on the run."""
+    from . import sheets
+    try:
+        status = sheets.sync(ctx.store.data, ctx.products, (which,))
+    except Exception as e:
+        status = f"failed: {type(e).__name__}: {e}"
+        traceback.print_exc()
+    print(f"sheet sync ({which}): {status}")
+    if run is not None:
+        run["sheet_sync"] = status
+        ctx.store.save()
+    return status
+
+
+def sync_sheet(ctx: Context) -> int:
+    """Manual full copy of influencers + mentions to the sheet."""
+    results = [_sync_sheet(ctx, None, w) for w in ("influencers", "mentions")]
+    return 1 if any(r.startswith("failed") for r in results) else 0
+
+
 # ---- discover ---------------------------------------------------------------
 
 def discover(ctx: Context) -> int:
@@ -196,6 +217,7 @@ def discover(ctx: Context) -> int:
             ctx.slack.new_candidates(found, stats, products_by_id)
             run["reported_at"] = now_kst_iso()
             store.save()
+        _sync_sheet(ctx, run, "influencers")
         print(f"discover: {run['status']} | {stats}")
         return 0
     except Exception as e:
@@ -360,6 +382,7 @@ def mentions(ctx: Context) -> int:
             ctx.mention_slack.no_mentions(run["date"], stats)
         run["reported_at"] = now_kst_iso()
         store.save()
+        _sync_sheet(ctx, run, "mentions")
         print(f"mentions: {run['status']} | {stats}")
         return 0
     except Exception as e:

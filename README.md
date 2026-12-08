@@ -55,6 +55,14 @@
 대시보드 왼쪽 **화면 → 브랜드 언급**에서 영상 목록, 언급한 채널, 대응 상태(감사 연락 등)를 관리합니다.
 대응 상태는 같은 구글시트의 `mention_reviews` 탭에 저장됩니다 (처음 열 때 자동 생성).
 
+## 구글시트로 결과 복사
+GitHub Secrets에 `GCP_SERVICE_ACCOUNT_JSON`과 `REVIEW_SHEET`를 넣으면, `discover`·`mentions`가 끝날 때마다
+결과가 같은 시트의 **`인플루언서 목록`**, **`브랜드 언급 목록`** 탭에 통째로 다시 쓰입니다.
+- 두 탭은 보기용입니다. 직접 고친 내용은 다음 실행 때 덮어써지니, 상태·메모는 대시보드에서 저장하세요
+  (대시보드에서 저장한 상태·메모가 두 탭의 오른쪽 열에 함께 표시됩니다).
+- 시트 복사가 실패해도 탐색 자체는 실패로 처리하지 않습니다. 실행 로그의 `sheet sync` 줄을 확인하세요.
+- 지금 있는 결과를 바로 옮기려면 Actions에서 `sync-sheet`를 실행하세요.
+
 ## 데이터와 약관
 - **YouTube Data API(공식)만 사용합니다.** 크롤링은 하지 않습니다.
 - 인스타그램은 공식 API로 타인 게시물 댓글을 가져올 수 없어 제외했습니다.
@@ -80,6 +88,8 @@ python -m venv .venv
 | `YOUTUBE_API_KEY` | Google Cloud Console → YouTube Data API v3 사용 설정 → API 키 |
 | `ANTHROPIC_API_KEY` | Claude Console (platform.claude.com) → API Keys |
 | `SLACK_WEBHOOK_URL` | Slack 앱 → Incoming Webhooks → 보고받을 채널 선택 |
+| `GCP_SERVICE_ACCOUNT_JSON` | (선택) 대시보드용 서비스 계정 JSON 키 파일의 **내용 전체**. 결과를 구글시트에 복사할 때 사용 |
+| `REVIEW_SHEET` | (선택) 구글시트 주소 (대시보드와 같은 시트) |
 | `SLACK_MENTIONS_WEBHOOK_URL` | (선택) 같은 Slack 앱에서 **Add New Webhook** → 브랜드 언급 전용 채널 선택. 없으면 위 채널로 보냄 |
 
 ```powershell
