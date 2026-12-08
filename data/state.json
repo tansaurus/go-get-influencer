@@ -10666,7 +10666,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [
+     "se_kojic_niacinamide_brightening_ampoule"
+    ],
+    "other_products": [],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "코직산 나이아신아마이드 앰플 소개",
+     "잡티 케어 브라이트닝 효능 강조",
+     "아마존 구매 링크 연결 영상"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "해시태그 '#ad', 태그 'ad', 설명 '🛒 Grab it on Amazon: https://scaledcreator.com/a/2245366?p=12' (제휴 링크)"
+   }
   },
   "QZ1CUUQPULc": {
    "video_id": "QZ1CUUQPULc",
@@ -10688,7 +10703,21 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [
+     "se_green_tomato_nmn_pore_hydro_soothing_toner"
+    ],
+    "other_products": [],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "성분에디터 토너 광채·윤기 효과 호평",
+     "개인 사용 후기 형식의 짧은 제목"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "표시 없음"
+   }
   },
   "FqlYt5MLygQ": {
    "video_id": "FqlYt5MLygQ",
@@ -10713,7 +10742,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon Editor Complete Firming Care Trio (레티놀·콜라겐·펩타이드 3종 세트)"
+    ],
+    "mention_type": "짧은 언급",
+    "sentiment": "긍정",
+    "summary_points": [
+     "레티놀·콜라겐·펩타이드 퍼밍 케어 3종",
+     "잔주름·탄력 개선 효과 강조",
+     "장바구니 확인 유도 판매형 홍보"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "설명 해시태그 '#Ad' 표시 있음 (\"Check the cart! 🛒 ... #Ad\")"
+   }
   },
   "tFLfmfMEOrk": {
    "video_id": "tFLfmfMEOrk",
@@ -10737,7 +10781,20 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [],
+    "mention_type": "하울·구매품",
+    "sentiment": "중립",
+    "summary_points": [
+     "스타일코리안 어드벤트 캘린더 4번 박스 언·박싱",
+     "설명에 #sungbooneditor 해시태그와 출처 표기",
+     "선크림·아이크림 관련 해시태그 포함"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "Disclaimer: This video is not sponsored."
+   }
   },
   "8uou8rtwu9E": {
    "video_id": "8uou8rtwu9E",
@@ -10760,7 +10817,23 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "SUNGBOON EDITOR Deep Collagen Silk Peptide Intensive Ampoule",
+     "SBEDT Deep Collagen Power Boosting Cream in Serum"
+    ],
+    "mention_type": "여러 제품 비교",
+    "sentiment": "긍정",
+    "summary_points": [
+     "콜라겐 앰플+크림 2종 조합 소개",
+     "수분·탄력·글래시 피부 목표 루틴",
+     "첫인상 긍정, 지속 사용 후기 예고"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "SUNGBOON EDITOR TikTok Shop Creator / Tap the yellow basket to check them out. #tiktokshop"
+   }
   },
   "EQw97WJaNYM": {
    "video_id": "EQw97WJaNYM",
@@ -10784,7 +10857,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "EGF 글레이징 토너 (EGF Glazing Toner)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "EGF 토너를 인생 토너로 극찬",
+     "40대 이상 여성 대상 이마 탄력 소구",
+     "토너 단독 소개 광고 영상"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "제목·설명의 '#ad' 및 '🛒 Shop this find from the clickable link in my channel bio! #ad' 표시 (태그에도 ad 포함)"
+   }
   },
   "4ogzOmG7HV8": {
    "video_id": "4ogzOmG7HV8",
@@ -10808,7 +10896,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon EGF Glazing Toner"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "EGF 글레이징 토너 이마 탄력 소구",
+     "실크펩타이드 EGF 성분 강조",
+     "bio 링크 구매 유도형 광고 영상"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "#ad, 🛒 Shop this find from the clickable link in my channel bio! #ad"
+   }
   },
   "_XZXx8gEo50": {
    "video_id": "_XZXx8gEo50",
@@ -10832,7 +10935,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "SUNGBOON EDITOR Silk Peptide EGF Toner 300ml (얼굴·바디용 토너)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "바디 전체 탄력 토너로 소개",
+     "아마존 어필리에이트 링크 중심",
+     "얼굴·바디 겸용 300ml 토너 강조"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "\"Some links may be affiliate links, which means I may earn a small commission at no extra cost to you 🌺 #ad As an Amazon Associate, I earn from qualifying purchases.\""
+   }
   },
   "Zqwn_zi8t5E": {
    "video_id": "Zqwn_zi8t5E",
@@ -10854,7 +10972,22 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "성분에디터 실크 펩타이드 골드 마스크"
+    ],
+    "mention_type": "여러 제품 비교",
+    "sentiment": "긍정",
+    "summary_points": [
+     "미국 한국 골드 마스크 TOP5 중 2위 선정",
+     "베스트셀러·에디터 추천 종합 순위",
+     "공식 판매 순위 없이 자체 종합 집계"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "표시 없음"
+   }
   },
   "MrI9lm_cZ_Q": {
    "video_id": "MrI9lm_cZ_Q",
@@ -10876,7 +11009,27 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [
+     "se_kojic_niacinamide_brightening_ampoule"
+    ],
+    "other_products": [
+     "성분에디터 레드어성초 트러블 좁쌀 여드름 진정 병풀 수딩 앰플",
+     "성분에디터 블랙헤드 멜팅 클리어 패드",
+     "성분에디터 데드씨솔트 LHA 블랙헤드 멜팅 아웃 패드",
+     "성분에디터 코직산 나이아신아마이드 비타민 콜라겐 겔 마스크팩"
+    ],
+    "mention_type": "여러 제품 비교",
+    "sentiment": "중립",
+    "summary_points": [
+     "쿠팡 파트너스 제품 링크 나열형",
+     "성분에디터 5개 상품 포함 코팩 모음",
+     "블랙헤드 케어 제품 중심 구성"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "\"파트너스 활동의 일환으로 소정의 수수료를 제공 받습니다.😊\""
+   }
   },
   "hBKDwDxvbZs": {
    "video_id": "hBKDwDxvbZs",
@@ -10900,7 +11053,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon Filler Serum (Deep Collagen, Peptide)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "중립",
+    "summary_points": [
+     "성분에디터 필러 세럼 단독 소개",
+     "딥콜라겐·펩타이드 성분 강조",
+     "아마존 구매 링크 연결"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "설명 해시태그 '#ad', 태그 'ad'; 'Grab it on Amazon:' 제휴 링크(scaledcreator.com) 포함"
+   }
   },
   "ZUtv1Ldqw24": {
    "video_id": "ZUtv1Ldqw24",
@@ -10924,7 +11092,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Glazed Skin Collagen Mask Kit (16pcs)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "콜라겐 마스크 키트 16매 구성 소개",
+     "아마존 구매 링크 중심 홍보",
+     "스킨케어 루틴 속 부스트 강조"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "제목 '[Sungboon]', 해시태그 '#ad', 태그 'ad', 설명 '🛒 Grab it on Amazon:' 및 제휴 추정 링크 'https://scaledcreator.com/a/2274810?p=12'"
+   }
   },
   "k_kuZmxirD8": {
    "video_id": "k_kuZmxirD8",
@@ -10948,7 +11131,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [
+     "se_kojic_niacinamide_brightening_ampoule"
+    ],
+    "other_products": [],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "코직산 브라이트닝 앰플 단독 소개",
+     "잡티 케어 효과 강조 제목",
+     "아마존 구매 링크 연결"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "설명 해시태그 '#ad', 태그 'ad', 구매 링크 '🛒 Grab it on Amazon: https://scaledcreator.com/a/2245366?p=12'"
+   }
   },
   "bhKCcMZS4Lw": {
    "video_id": "bhKCcMZS4Lw",
@@ -10971,7 +11169,22 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [
+     "mt_love_potion_shine_gloss"
+    ],
+    "other_products": [],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "하트 모양 보틀 디자인 강조",
+     "탱글한 광택과 도톰한 입술 연출",
+     "전 8색 중 일부 색상 비교"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "표시 없음"
+   }
   },
   "ib0ylqYC_Qo": {
    "video_id": "ib0ylqYC_Qo",
@@ -10995,7 +11208,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon Editor 콜라겐 글래스 스킨 기프트 세트(5종)"
+    ],
+    "mention_type": "짧은 언급",
+    "sentiment": "긍정",
+    "summary_points": [
+     "성분에디터 콜라겐 5종 세트 소개",
+     "글래스 스킨 효과 강조",
+     "틱톡 구매 링크 유도형 홍보"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "#ad (설명 해시태그), 태그: ad, 'Grab it on TikTok: https://scaledcreator.com/t/2252841?p=12'"
+   }
   },
   "OL_lEW_CHYs": {
    "video_id": "OL_lEW_CHYs",
@@ -11018,7 +11246,22 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "밀크터치 신상 립 2종 (구체적 제품명 미확인)"
+    ],
+    "mention_type": "여러 제품 비교",
+    "sentiment": "중립",
+    "summary_points": [
+     "신상 립 2종 발색 비교 쇼츠",
+     "블러 틴트·립 타투 키워드 활용",
+     "프치프라 한국 코스메 비교 콘텐츠"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "표시 없음"
+   }
   },
   "vqv_DKR_aVs": {
    "video_id": "vqv_DKR_aVs",
@@ -11041,7 +11284,22 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "아이코닉 롱 마스카라 블랙 (milktouch Iconic Long Mascara Black 8g)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "Wファイバー 롱 마스카라 착용 시연",
+     "가는 브러시로 뿌리부터 빗기 쉬움",
+     "눈 폭이 넓어 보이는 마무리 강조"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "표시 없음"
+   }
   },
   "UStf0NDFbqY": {
    "video_id": "UStf0NDFbqY",
@@ -11065,7 +11323,22 @@
    ],
    "paid_placement": true,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "SUNGBOON EDITOR Silk Peptide EGF Collagen Volume Shampoo"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "성분에디터 실크펩타이드 샴푸 단독 소개",
+     "탈모 케어·볼륨 효능 중심 홍보 문구",
+     "아마존 구매 링크 연결 제품 소개"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "\"Buy it here (affiliate link)\" / \"As an Amazon Associate, I earn commissions from qualifying purchases.\" (제휴 수수료 표시이며, 제품 제공·협찬 문구는 없음)"
+   }
   },
   "5DrumGJbKPY": {
    "video_id": "5DrumGJbKPY",
@@ -11089,7 +11362,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Glazed Skin Collagen Mask Kit (16pcs)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "콜라겐 마스크 키트 16매 소개",
+     "아마존 구매 링크 안내 중심",
+     "피부 루틴·콜라겐 부스트 강조"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "설명 해시태그 '#ad', 태그 'ad', 아마존 제휴형 링크 '🛒 Grab it on Amazon: https://scaledcreator.com/a/2274810?p=12'"
+   }
   },
   "xJisAwFyEdI": {
    "video_id": "xJisAwFyEdI",
@@ -11113,7 +11401,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon Editor Silk Peptide EGF Toner"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "실크 펩타이드 EGF 토너 단독 소개",
+     "건조·푸석 피부 보습·광채 강조",
+     "펩타이드·세라마이드 성분 부각"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "설명 해시태그 '#ad', 태그 'ad', 'Grab it on Amazon' 제휴 링크(scaledcreator.com/a/2272797?p=12)"
+   }
   },
   "OuXlU4tG6Ow": {
    "video_id": "OuXlU4tG6Ow",
@@ -11137,7 +11440,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon Editor Silk Peptide EGF Toner"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "실크 펩타이드 EGF 토너 단독 소개",
+     "보습·윤기·탄력 효과 강조",
+     "건성·주름 고민 타깃 홍보형 콘텐츠"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "해시태그 '#ad', 태그 'ad', 설명에 '🛒 Grab it on Amazon:' 제휴 링크(scaledcreator.com) 포함"
+   }
   },
   "oNXJMmtlTdk": {
    "video_id": "oNXJMmtlTdk",
@@ -11161,7 +11479,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon 4 Days Overnight Mask (Hydro-gel, 4ea)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "콜라겐 하이드로겔 오버나이트 마스크 소개",
+     "수분·스킨케어 루틴 해시태그 중심",
+     "아마존 구매 링크 제공형 광고 영상"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "#ad, 'Grab it on Amazon: https://scaledcreator.com/a/2274809?p=12' (어필리에이트 링크 추정)"
+   }
   },
   "mFS6ow102mM": {
    "video_id": "mFS6ow102mM",
@@ -11185,7 +11518,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "Sungboon 4 Days Overnight Mask (Hydro-gel)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "중립",
+    "summary_points": [
+     "콜라겐 하이드로겔 오버나이트 마스크 소개",
+     "스킨케어 루틴 속 수분 마스크 홍보",
+     "아마존 구매 링크 중심 설명"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "해시태그 '#ad', 설명란 '🛒 Grab it on Amazon:' 및 제휴 링크(https://scaledcreator.com/a/2274809?p=12)"
+   }
   },
   "1-KmhE9eS7w": {
    "video_id": "1-KmhE9eS7w",
@@ -11209,7 +11557,22 @@
    ],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "EGF 글레이징 토너 (EGF Glazing Toner)"
+    ],
+    "mention_type": "단독 리뷰",
+    "sentiment": "긍정",
+    "summary_points": [
+     "40대 이상 여성 대상 토너 추천",
+     "이마 탄력 강조 단독 제품 소개",
+     "세일 프로모션 연계 구매 유도"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "#ad, \"🛒 Shop this find from the clickable link in my channel bio! #ad\""
+   }
   },
   "xv06GJpWqEc": {
    "video_id": "xv06GJpWqEc",
@@ -11231,7 +11594,22 @@
    "disclosure": [],
    "paid_placement": false,
    "found_at": "2026-12-08T22:02:59+09:00",
-   "ai": null
+   "ai": {
+    "about_brand": true,
+    "product_ids": [],
+    "other_products": [
+     "SUNGBOON EDITOR 하이드로겔 아이패치(정확한 제품명 불명)"
+    ],
+    "mention_type": "짧은 언급",
+    "sentiment": "긍정",
+    "summary_points": [
+     "하이드로겔 아이패치 비밀 기능 강조",
+     "칙칙한 눈가·다크서클 고민 해결 제안",
+     "스킨케어 하울 저장 유도"
+    ],
+    "audience_reaction": "관련 댓글 없음",
+    "sponsorship_evidence": "표시 없음 (설명에 \"Some links are affiliate links and I may earn a commission.\" 제휴 링크 수익 문구만 있음, 협찬·제품 제공 표시는 없음)"
+   }
   }
  },
  "mention_seen": {
