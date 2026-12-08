@@ -42,8 +42,15 @@ mentions:                    # 브랜드 언급 모니터링 (python -m influenc
     - {keyword: "milktouch", language: en}
     - {keyword: "milk touch skincare"}
     - {keyword: "ミルクタッチ", language: ja, region: JP}
+    - {keyword: "성분에디터", language: ko, region: KR}
+    - {keyword: "sungboon editor", language: en}
+    - {keyword: "마미케어", language: ko, region: KR}
+    - {keyword: "mommy care 애사비", language: ko, region: KR}   # 'mommy care'만으로는 육아 영상이 섞임
   # 제목·설명·태그에 이 중 하나라도 있어야 언급으로 인정 (검색은 엉뚱한 영상도 섞여 나옴)
-  brand_terms: [밀크터치, milktouch, milk touch, ミルクタッチ]
+  # 'mommy care'처럼 흔한 말은 넣지 않음: 동명 영상은 AI 확인 단계에서도 걸러지지만 비용이 듦
+  brand_terms: [밀크터치, milktouch, milk touch, ミルクタッチ,
+                성분에디터, sungboon editor, sungbooneditor,
+                마미케어, mommycare]
   official_channel_ids: []          # 브랜드 공식 채널 (제외). 채널명에 브랜드명이 있으면 자동 제외
   known_sponsored_channel_ids: []   # 우리가 협찬한 채널 → '우리 협찬 채널'로 표시
   ai_check: true             # 새 언급 영상마다 AI가 진짜 우리 브랜드인지·제품·감정 확인 (저렴한 짧은 호출)

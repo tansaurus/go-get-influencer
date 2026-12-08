@@ -5,7 +5,8 @@
 #   - target_concerns: 공식 문구와 제품명에서 추론한 매칭용 키워드 (공식 효능 표현 아님).
 #   - 상세페이지는 이미지라 성분·효능 문구를 텍스트로 읽지 못함. 설명이 없는 제품은 needs_check: true.
 #   - 공식몰 상품은 모두 '해외배송 가능상품'으로 표시되어 있음.
-# 성분에디터·마미케어: 아직 비어 있음. 채우기 전까지는 주석 처리해 매칭에서 빠지게 함.
+# 성분에디터(sungboon.com)·마미케어(mommy-care.co.kr): 공식몰 메인 페이지의 공개 문구로 채움 (2026-12-08 확인).
+#   - 수치 문구(예: '세로 모공 28.77% 개선')는 공식몰 배너 표현을 그대로 옮긴 것. 메일에 쓸 땐 원문 확인 필요.
 
 products:
   # ---- 밀크터치 · 립 ----------------------------------------------------------
@@ -167,18 +168,187 @@ products:
     url: https://www.musinsa.com/products/7809746
     needs_check: true   # 메인 배너 문구만 확인
 
-  # ---- 성분에디터 (TODO) --------------------------------------------------------
-  # - id: ie_example
-  #   brand: 성분에디터
-  #   name: "TODO"
-  #   category: "TODO"
-  #   key_points: ["TODO"]
-  #   target_concerns: ["TODO"]
+  # ---- 성분에디터 (sungboon.com 메인 BEST·배너, 2026-12-08 확인) ------------------
+  # 상세페이지는 읽지 않음: 메인에 문구가 없는 제품은 라인명·제품명 기준 (needs_check)
+  - id: se_green_tomato_nmn_pore_lifting_ampoule
+    brand: 성분에디터
+    name: 그린토마토 NMN 포어 리프팅 앰플
+    category: 앰플
+    key_points: ["세로 모공 28.77% 개선", "모공 볼륨 25.26% 개선", "BEST 키워드 #그린토마토"]
+    target_concerns: [모공, 피부결, 탄력]
+    url: https://sungboon.com/product/그린토마토-nmn-포어-리프팅-앰플/1772/
 
-  # ---- 마미케어 (TODO) ----------------------------------------------------------
-  # - id: mc_example
-  #   brand: 마미케어
-  #   name: "TODO"
-  #   category: "TODO"
-  #   key_points: ["TODO"]
-  #   target_concerns: ["TODO"]
+  - id: se_green_tomato_nmn_pore_hydro_soothing_toner
+    brand: 성분에디터
+    name: 그린토마토 NMN 포어 하이드로 수딩 토너
+    category: 토너
+    key_points: ["제품명 기준: 그린토마토 NMN 모공 라인, 수딩"]
+    target_concerns: [모공, 진정, 수분]
+    url: https://sungboon.com/product/그린토마토-nmn-포어-하이드로-수딩-토너/1773/
+    needs_check: true
+
+  - id: se_green_tomato_nmn_pore_peeling_jumbo_pad
+    brand: 성분에디터
+    name: 그린토마토 NMN 포어 필링 점보 패드
+    category: 패드
+    key_points: ["제품명 기준: 그린토마토 NMN 모공 라인, 필링 패드"]
+    target_concerns: [모공, 각질, 피부결]
+    url: https://sungboon.com/product/그린토마토-nmn-포어-필링-점보-패드/1776/
+    needs_check: true
+
+  - id: se_green_tomato_nmn_pore_lifting_cream
+    brand: 성분에디터
+    name: 그린토마토 NMN 포어 리프팅 크림
+    category: 크림
+    key_points: ["제품명 기준: 그린토마토 NMN 모공 라인, 리프팅"]
+    target_concerns: [모공, 탄력]
+    url: https://sungboon.com/product/그린토마토-nmn-포어-리프팅-크림/1801/
+    needs_check: true
+
+  - id: se_silk_peptide_egf_volume_lifting_ampoule
+    brand: 성분에디터
+    name: 실크 펩타이드 EGF 하트핏 볼륨 리프팅 앰플
+    category: 앰플
+    key_points: ["#팔자리프팅", "#녹는실1cc", "올리브영탄력1위"]
+    target_concerns: [주름, 탄력, 리프팅, 팔자주름]
+    url: https://sungboon.com/product/실크-펩타이드-egf-하트핏-볼륨-리프팅-앰플/1774/
+
+  - id: se_silk_peptide_egf_daily_sunscreen
+    brand: 성분에디터
+    name: 실크펩타이드 EGF 데일리 선크림
+    category: 선크림
+    key_points: ["제품명 기준: 실크 펩타이드 라인, 데일리 선크림"]
+    target_concerns: [자외선, 탄력]
+    url: https://sungboon.com/product/실크펩타이드-egf-데일리-선크림/2178/
+    needs_check: true
+
+  - id: se_kojic_niacinamide_brightening_ampoule
+    brand: 성분에디터
+    name: 코직산 나이아신아마이드 브라이트닝 앰플
+    category: 앰플
+    key_points: ["제품명 기준: 코직산·나이아신아마이드, 브라이트닝"]
+    target_concerns: [기미·잡티, 칙칙함, 톤 개선]
+    url: https://sungboon.com/product/코직산-나이아신아마이드-브라이트닝-앰플/2133/
+    needs_check: true
+
+  - id: se_pink_pdrn_vitamin_glow_ampoule
+    brand: 성분에디터
+    name: 핑크 PDRN 비타민 글로우 부스팅 앰플
+    category: 앰플
+    key_points: ["제품명 기준: 핑크 PDRN·비타민, 글로우"]
+    target_concerns: [광채 피부, 칙칙함, 탄력]
+    url: https://sungboon.com/product/핑크-pdrn-비타민-글로우-부스팅-앰플/2132/
+    needs_check: true
+
+  - id: se_pink_pdrn_vitamin_glow_cream
+    brand: 성분에디터
+    name: 핑크 PDRN 비타민 글로우 부스팅 크림
+    category: 크림
+    key_points: ["제품명 기준: 핑크 PDRN·비타민, 글로우"]
+    target_concerns: [광채 피부, 보습, 탄력]
+    url: https://sungboon.com/product/핑크-pdrn-비타민-글로우-부스팅-크림/2134/
+    needs_check: true
+
+  - id: se_blue_agave_hyal_ion_moisture_pad
+    brand: 성분에디터
+    name: 블루아가베 히알이온 수분 패드
+    category: 패드
+    key_points: ["제품명 기준: 블루아가베·히알루론, 수분 패드"]
+    target_concerns: [건조함, 수분, 속건조]
+    url: https://sungboon.com/product/블루아가베-히알이온-수분-패드/2131/
+    needs_check: true
+
+  - id: se_deep_collagen_retinal_mask
+    brand: 성분에디터
+    name: 딥 콜라겐 레티날 부스트 업 마스크
+    category: 마스크
+    key_points: ["제품명 기준: 콜라겐·레티날, 4매"]
+    target_concerns: [탄력, 주름, 피부결]
+    url: https://sungboon.com/product/딥-콜라겐-레티날-부스트-업-마스크-4매/2390/
+    needs_check: true
+
+  - id: se_red_houttuynia_relief_cover_cushion
+    brand: 성분에디터
+    name: 레드어성초 릴리프 듀얼 레이어 커버 쿠션
+    category: 쿠션(메이크업)
+    key_points: ["NEW", "제품명 기준: 레드어성초 진정 라인, 커버 쿠션"]
+    target_concerns: [트러블·붉은기 커버, 민감성, 커버력]
+    url: https://sungboon.com/product/new-레드어성초-릴리프-듀얼-레이어-커버-쿠션/2462/
+    needs_check: true
+
+  # ---- 마미케어 (mommy-care.co.kr 메인 추천 상품, 2026-12-08 확인) ---------------
+  # 세트·1+1 기획은 빼고 단품만. 메인에 품절 이미지가 보여 판매 상태 확인 필요
+  - id: mc_apple_cider_vinegar_cleanser
+    brand: 마미케어
+    name: 애사비 클렌저
+    category: 클렌저
+    key_points: ["피부 누런끼 농도 122% 개선", "블랙헤드/노폐물/각질 개선 (세트 문구)", "홈쇼핑 완판 신화 (세트 문구)"]
+    target_concerns: [블랙헤드, 각질, 칙칙함, 모공]
+    url: https://mommy-care.co.kr/product/애사비-클렌저/1090/
+    needs_check: true   # 간략설명 일부는 요약에서 읽음
+
+  - id: mc_acv_madecana_body_wash
+    brand: 마미케어
+    name: 애사비 마데카나 바디워시
+    category: 바디워시
+    key_points: ["묵은 각질 95.6% 제거"]
+    target_concerns: [바디 각질, 등·몸 트러블, 바디케어]
+    url: https://mommy-care.co.kr/product/애사비-마데카나-바디워시/1447/
+
+  - id: mc_sea_grape_pore_cooling_mist
+    brand: 마미케어
+    name: 바다포도 포어 쿨링 미스트
+    category: 미스트
+    key_points: ["-9°C 열감 급속 쿨링"]
+    target_concerns: [모공, 열감, 수시 보습]
+    url: https://mommy-care.co.kr/product/바다포도-포어-쿨링-미스트/1489/
+
+  - id: mc_sea_grape_retinol_pore_ampoule
+    brand: 마미케어
+    name: 바다포도 레티놀 모공앰플
+    category: 앰플
+    key_points: ["순수 레티놀 500IU 함유"]
+    target_concerns: [모공, 피부결, 탄력]
+    url: https://mommy-care.co.kr/product/바다포도-레티놀-모공앰플/1130/
+
+  - id: mc_sea_grape_foundation_free_toneup_sunscreen
+    brand: 마미케어
+    name: 바다포도 파데프리 톤업 선크림
+    category: 톤업 선크림
+    key_points: ["24시간 지속 파데프리 선크림", "모공커버·모공케어를 한번에", "부드러운 로션제형"]
+    target_concerns: [자외선, 톤업, 모공 커버, 간편한 메이크업]
+    url: https://mommy-care.co.kr/product/바다포도-파데프리-톤업-선크림-세트/1596/
+    needs_check: true   # 세트 상품 페이지
+
+  - id: mc_orthotamin_vitamin_c_all_in_one_lotion
+    brand: 마미케어
+    name: 오쏘타민 비타민C 올인원 로션
+    category: 올인원 로션
+    key_points: ["제품명 기준: 비타민C, 올인원", "라인 대표 문구: 기미잡티 집중케어 (세트명)"]
+    target_concerns: [기미·잡티, 칙칙함, 간편한 스킨케어]
+    url: https://mommy-care.co.kr/product/오쏘타민-비타민c-올인원-로션/1618/
+    needs_check: true
+
+  - id: mc_orthotamin_vitamin_c_body_cream
+    brand: 마미케어
+    name: 오쏘타민 비타민C 바디크림
+    category: 바디크림
+    key_points: ["비타민계의 명품 바디크림"]
+    target_concerns: [바디 보습, 바디 톤]
+    url: https://mommy-care.co.kr/product/오쏘타민-비타민c-바디크림/1449/
+
+  - id: mc_ems_v_thera_pink
+    brand: 마미케어
+    name: EMS 브이쎄라 핑크에디션
+    category: 홈케어 디바이스(EMS)
+    key_points: ["경락 에스테틱 비법 그대로"]
+    target_concerns: [탄력, 페이스 라인, 홈케어]
+    url: https://mommy-care.co.kr/product/ems-브이쎄라-핑크에디션/1051/
+
+  - id: mc_pentaprime_pink
+    brand: 마미케어
+    name: 펜타프라임 핑크에디션
+    category: 홈케어 디바이스(올인원)
+    key_points: ["물광, 모공, 볼륨, 라인 올인원 디바이스"]
+    target_concerns: [물광 피부, 모공, 탄력, 홈케어]
+    url: https://mommy-care.co.kr/product/펜타프라임-핑크에디션/1218/
