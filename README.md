@@ -80,6 +80,7 @@ python -m venv .venv
 | `YOUTUBE_API_KEY` | Google Cloud Console → YouTube Data API v3 사용 설정 → API 키 |
 | `ANTHROPIC_API_KEY` | Claude Console (platform.claude.com) → API Keys |
 | `SLACK_WEBHOOK_URL` | Slack 앱 → Incoming Webhooks → 보고받을 채널 선택 |
+| `SLACK_MENTIONS_WEBHOOK_URL` | (선택) 같은 Slack 앱에서 **Add New Webhook** → 브랜드 언급 전용 채널 선택. 없으면 위 채널로 보냄 |
 
 ```powershell
 $env:YOUTUBE_API_KEY="..."; $env:ANTHROPIC_API_KEY="..."; $env:SLACK_WEBHOOK_URL="..."

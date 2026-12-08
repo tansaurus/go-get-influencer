@@ -28,6 +28,9 @@ class Context:
         self.taxonomy_draft_path = self.root / paths["taxonomy_draft"]
         self.products = yaml.safe_load((self.root / paths["products"]).read_text(encoding="utf-8"))["products"]
         self.slack = Slack(os.environ.get("SLACK_WEBHOOK_URL"), dry_run=dry_run)
+        # brand-mention reports go to their own Slack channel (falls back to the main one if unset)
+        self.mention_slack = Slack(os.environ.get("SLACK_MENTIONS_WEBHOOK_URL") or os.environ.get("SLACK_WEBHOOK_URL"),
+                                   dry_run=dry_run)
         self._yt = None
         self._ai = None
 
@@ -352,9 +355,9 @@ def mentions(ctx: Context) -> int:
                    found=[r["video_id"] for r in found], finished_at=now_kst_iso())
         store.save()
         if found:
-            ctx.slack.new_mentions(found, stats, {p["id"]: p for p in ctx.products})
+            ctx.mention_slack.new_mentions(found, stats, {p["id"]: p for p in ctx.products})
         else:
-            ctx.slack.no_mentions(run["date"], stats)
+            ctx.mention_slack.no_mentions(run["date"], stats)
         run["reported_at"] = now_kst_iso()
         store.save()
         print(f"mentions: {run['status']} | {stats}")
@@ -368,7 +371,7 @@ def mentions(ctx: Context) -> int:
         store.save()
         traceback.print_exc()
         try:  # no 09:00 check for this job, so say it right away
-            ctx.slack.mention_failure(run["date"], run["error"])
+            ctx.mention_slack.mention_failure(run["date"], run["error"])
         except Exception:
             traceback.print_exc()
         return 1

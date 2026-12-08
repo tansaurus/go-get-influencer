@@ -52,6 +52,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_MENTIONS_WEBHOOK_URL: ${{ secrets.SLACK_MENTIONS_WEBHOOK_URL }}  # 브랜드 언급 전용 채널 (없으면 위 채널로)
         run: python -m influencer_agent ${{ steps.cmd.outputs.name }}
 
       - name: Save state
