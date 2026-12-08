@@ -123,12 +123,40 @@ RUN_STATUS = {"queued": "⏳ 대기 중", "in_progress": "🏃 실행 중", "suc
               "failure": "❌ 실패", "cancelled": "⏹️ 취소됨"}
 
 
+def _find_secret(name: str):
+    """Top-level secret, or the same key pasted under a [section] by mistake.
+
+    In TOML every line after a header like [gcp_service_account] belongs to that section,
+    so a token appended at the bottom of the Secrets box ends up inside it.
+    """
+    val = _secret(name)
+    if val:
+        return val
+    try:
+        for section in st.secrets.values():
+            if hasattr(section, "get") and section.get(name):
+                return section.get(name)
+    except Exception:
+        pass
+    return None
+
+
 def actions_client():
     from actions_runner import DEFAULT_REPO, ActionsClient
-    token = _secret("github_token") or os.environ.get("GITHUB_DISPATCH_TOKEN")
+    token = _find_secret("github_token") or os.environ.get("GITHUB_DISPATCH_TOKEN")
     if not token:
         return None
-    return ActionsClient(str(token), str(_secret("github_repo") or DEFAULT_REPO))
+    return ActionsClient(str(token).strip(), str(_find_secret("github_repo") or DEFAULT_REPO))
+
+
+def _github_hint(err: Exception) -> str:
+    msg = str(err)
+    if "401" in msg:
+        return "토큰이 틀렸거나 만료됐습니다. 새 토큰을 만들어 Secrets를 바꿔 주세요."
+    if "403" in msg or "404" in msg:
+        return ("토큰에 이 저장소 권한이 없습니다. Fine-grained token의 Repository access에 이 저장소를 고르고 "
+                "Actions 권한을 Read and write로 주세요.")
+    return msg
 
 
 @st.cache_data(ttl=15, show_spinner=False)
@@ -144,9 +172,9 @@ def run_panel() -> None:
         return
     try:
         runs = recent_runs(client, st.session_state.get("runs_key", 0))
-    except Exception as e:
-        st.error(f"실행 기록을 불러오지 못했습니다: {e}")
-        return
+    except Exception as e:  # still show the buttons; the dispatch error will say what is wrong
+        runs = []
+        st.warning(f"실행 기록을 불러오지 못했습니다: {_github_hint(e)}")
     busy = next((r for r in runs if r.active), None)
     if busy:
         st.info(f"{RUN_STATUS.get(busy.status, busy.status)}: **{busy.command}**  \n"
@@ -159,7 +187,7 @@ def run_panel() -> None:
                 try:
                     client.dispatch(cmd)
                 except Exception as e:
-                    st.error(f"실행하지 못했습니다: {e}")
+                    st.error(f"실행하지 못했습니다: {_github_hint(e)}")
                 else:
                     st.session_state["runs_key"] = st.session_state.get("runs_key", 0) + 1
                     st.toast(f"{label.split(' ', 1)[1]}을 시작했습니다.", icon="🚀")
