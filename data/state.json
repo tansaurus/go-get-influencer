@@ -363,6 +363,62 @@
   "UCBDqNm2dSyewvr2BEn6fdxw": {
    "date": "2026-12-08",
    "result": "구독자 범위 밖"
+  },
+  "UC5_9ISLBSRpnq0zDPiNNq2Q": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCrSjC-YY5d3egIruXv3DB3w": {
+   "date": "2026-12-08",
+   "result": "참여율 미달"
+  },
+  "UCakWW5aV3JePDJ_xbjPZrEA": {
+   "date": "2026-12-08",
+   "result": "뷰티 콘텐츠 비중 낮음"
+  },
+  "UCco_570rSvLtC7AJ5HcgT8w": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCrKoQ7Tim8Gqps8134jxgqg": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCkQw0N47nIBjPeZRibBQCLQ": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCxBTP8H5-fHBXkV4oGlIAlQ": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCsPahTe7WNSyHtDdAWHeHSg": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCCnDGqX6gF5VIFzLcz4C-1Q": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCHGSBLt9hJq9fbT9tCqpBhg": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCGisDMQeNao0UONKkiVwTVw": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UCdoC9lRFOKf_L-C1xG-ou1Q": {
+   "date": "2026-12-08",
+   "result": "뷰티 콘텐츠 비중 낮음"
+  },
+  "UCjKdYhvh6DDzNnqIuUdgSlQ": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
+  },
+  "UC3mPyc3ozcogqMEm2SMStog": {
+   "date": "2026-12-08",
+   "result": "구독자 범위 밖"
   }
  },
  "influencers": {},
@@ -972,6 +1028,90 @@
     "2026-12-08",
     19
    ]
+  ],
+  "UC5_9ISLBSRpnq0zDPiNNq2Q": [
+   [
+    "2026-12-08",
+    11
+   ]
+  ],
+  "UCrSjC-YY5d3egIruXv3DB3w": [
+   [
+    "2026-12-08",
+    296000
+   ]
+  ],
+  "UCakWW5aV3JePDJ_xbjPZrEA": [
+   [
+    "2026-12-08",
+    20800
+   ]
+  ],
+  "UCco_570rSvLtC7AJ5HcgT8w": [
+   [
+    "2026-12-08",
+    437
+   ]
+  ],
+  "UCrKoQ7Tim8Gqps8134jxgqg": [
+   [
+    "2026-12-08",
+    2900
+   ]
+  ],
+  "UCkQw0N47nIBjPeZRibBQCLQ": [
+   [
+    "2026-12-08",
+    56
+   ]
+  ],
+  "UCxBTP8H5-fHBXkV4oGlIAlQ": [
+   [
+    "2026-12-08",
+    125
+   ]
+  ],
+  "UCsPahTe7WNSyHtDdAWHeHSg": [
+   [
+    "2026-12-08",
+    1340
+   ]
+  ],
+  "UCCnDGqX6gF5VIFzLcz4C-1Q": [
+   [
+    "2026-12-08",
+    3
+   ]
+  ],
+  "UCHGSBLt9hJq9fbT9tCqpBhg": [
+   [
+    "2026-12-08",
+    843
+   ]
+  ],
+  "UCGisDMQeNao0UONKkiVwTVw": [
+   [
+    "2026-12-08",
+    111
+   ]
+  ],
+  "UCdoC9lRFOKf_L-C1xG-ou1Q": [
+   [
+    "2026-12-08",
+    11400
+   ]
+  ],
+  "UCjKdYhvh6DDzNnqIuUdgSlQ": [
+   [
+    "2026-12-08",
+    22
+   ]
+  ],
+  "UC3mPyc3ozcogqMEm2SMStog": [
+   [
+    "2026-12-08",
+    130
+   ]
   ]
  },
  "runs": [
@@ -997,6 +1137,30 @@
    "found": [],
    "error": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Chp8Xa2kH91RtGUeYHvuF, path: /v1/messages, type: invalid_request_error)",
    "finished_at": "2026-12-08T19:50:58+09:00"
+  },
+  {
+   "date": "2026-12-08",
+   "started_at": "2026-12-08T20:03:35+09:00",
+   "status": "failed",
+   "stats": {
+    "channels_checked": 23,
+    "analyzed": 0,
+    "found": 0,
+    "rejected": {
+     "이미 검토함": 78,
+     "구독자 범위 밖": 11,
+     "참여율 미달": 1,
+     "뷰티 콘텐츠 비중 낮음": 2,
+     "AI 분석 한도 초과 (다음 실행에서 재검토)": 4
+    },
+    "ai_calls": 0,
+    "ai_input_tokens": 0,
+    "ai_output_tokens": 0,
+    "youtube_quota": 530
+   },
+   "found": [],
+   "error": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Chp9Vo96dRru8oDXJ85yg, path: /v1/messages, type: invalid_request_error)",
+   "finished_at": "2026-12-08T20:03:41+09:00"
   }
  ]
 }
