@@ -1,0 +1,47 @@
+# 인플루언서 탐색 에이전트 설정
+
+ai:
+  model: claude-sonnet-5-5     # 비용을 더 줄이려면 claude-sonnet-5-5 또는 claude-haiku-5-5
+  effort: low                # low | medium | high
+  review_confidence_below: 0.7   # 분위기 분류 확신도가 이보다 낮으면 '사람 확인 필요'
+
+search:
+  published_within_days: 7  # 최근 N일 안에 올라온 영상 기준으로 채널 탐색
+  max_results_per_query: 25
+  # 검색 1회 = 할당량 100 (하루 10,000 무료). 쿼리 수 x 1회 실행/일 기준으로 넉넉함
+  queries:
+    - {keyword: "k-beauty skincare routine", language: en, region: US}
+    - {keyword: "korean skincare review", language: en, region: US}
+    - {keyword: "toner pad review", language: en, region: US}
+    - {keyword: "韓国コスメ レビュー", language: ja, region: JP}
+    - {keyword: "韓国スキンケア", language: ja, region: JP}
+
+filters:                     # AI를 부르기 전 무료 필터
+  min_subscribers: 5000
+  max_subscribers: 1000000
+  min_recent_videos: 4
+  max_days_since_upload: 30
+  min_beauty_ratio: 0.5      # 최근 영상 중 뷰티 키워드가 들어간 비율
+  min_engagement_rate: 0.02  # (좋아요+댓글)/조회수 중앙값
+  recheck_after_days: 15     # 필터에서 떨어진 채널을 다시 볼 때까지 기다리는 기간
+  beauty_keywords: [skincare, skin care, makeup, beauty, serum, toner, cream, sunscreen,
+                    moisturizer, cleanser, k-beauty, kbeauty, スキンケア, コスメ, 化粧水, 美容液,
+                    스킨케어, 화장품, 토너, 세럼, 크림, 선크림]
+
+analysis:
+  recent_videos: 15
+  videos_for_comments: 5     # 댓글을 가져올 최근 영상 수
+  comments_per_video: 40
+  max_ai_analyses_per_run: 5 # 실행 1회당 AI 분석 상한 (비용 상한)
+
+sender:                      # 제안 메일 서명 (담당자가 채움)
+  company: 올리브인터내셔널
+  name: 오규리
+  title: AI 비즈니스 전략 인턴
+  email: kyuuri5o0@gmail.com
+
+paths:
+  state: data/state.json
+  products: products.yaml
+  taxonomy: taxonomy.yaml
+  taxonomy_draft: taxonomy_draft.yaml

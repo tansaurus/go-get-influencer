@@ -1,0 +1,57 @@
+name: influencer-agent
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 06:00 KST  -> discover
+    - cron: "0 0 * * *"    # 09:00 KST  -> morning-check
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "discover | morning-check | group | reclassify"
+        default: discover
+
+permissions:
+  contents: write          # data/state.json 을 저장소에 커밋하기 위해 필요
+
+concurrency:
+  group: influencer-agent  # 두 작업이 동시에 state.json 을 쓰지 않도록
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Pick command
+        id: cmd
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ inputs.command }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 21 * * *" ]; then
+            echo "name=discover" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=morning-check" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python -m influencer_agent ${{ steps.cmd.outputs.name }}
+
+      - name: Save state
+        if: always()       # 실패한 실행 기록도 저장해야 09:00 에 '실패'로 보고됨
+        run: |
+          git config user.name "influencer-agent-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ || true
+          [ -f taxonomy_draft.yaml ] && git add taxonomy_draft.yaml || true
+          git diff --cached --quiet || (git commit -m "state: ${{ steps.cmd.outputs.name }} $(date -u +%F)" && git push)

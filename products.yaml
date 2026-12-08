@@ -1,0 +1,184 @@
+# 매칭에 쓰는 제품표
+#
+# 밀크터치: 공식몰(milktouch.co.kr) 메인 배너와 BEST 상품의 공개 문구로 채움 (2026-12-08 확인).
+#   - key_points: 공식몰의 상품 간략설명·해시태그를 그대로 옮긴 것.
+#   - target_concerns: 공식 문구와 제품명에서 추론한 매칭용 키워드 (공식 효능 표현 아님).
+#   - 상세페이지는 이미지라 성분·효능 문구를 텍스트로 읽지 못함. 설명이 없는 제품은 needs_check: true.
+#   - 공식몰 상품은 모두 '해외배송 가능상품'으로 표시되어 있음.
+# 성분에디터·마미케어: 아직 비어 있음. 채우기 전까지는 주석 처리해 매칭에서 빠지게 함.
+
+products:
+  # ---- 밀크터치 · 립 ----------------------------------------------------------
+  - id: mt_dew_satin_sheer_lip_gloss
+    brand: 밀크터치
+    name: 듀 스테인 쉬어 립 글로스
+    name_en: Dew Satin Sheer Lip Gloss
+    category: 립 글로스
+    key_points: ["여리하고 청량한 컬러로 돌아온 #물먹광글로스", "#나겸쌤 공동개발", "#7colors", "#올영단독"]
+    target_concerns: [촉촉한 립, 물광 립, 청순·여리한 메이크업]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1199
+
+  - id: mt_silver_veil_tissue_off_lip_tattoo
+    brand: 밀크터치
+    name: 실버 베일 티슈 오프 립 타투
+    name_en: Silver Veil Tissue Off Lip Tattoo
+    category: 립 타투(착색 립)
+    key_points: ["닦아내는 순간 강력하게 물드는 맑은 생기", "#10초 립타투", "#6colors", "#올영런칭"]
+    target_concerns: [립 지속력, 묻어남, 자연스러운 생기]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1380
+
+  - id: mt_black_peel_off_lip_tattoo
+    brand: 밀크터치
+    name: 블랙 필 오프 립 타투
+    category: 립 타투(필오프)
+    key_points: ["화제의 틱톡 대란템! 무신사 뷰티 1위까지"]
+    target_concerns: [립 지속력, 묻어남, 바이럴·챌린지형 콘텐츠]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1277
+
+  - id: mt_glow_fit_color_stain_lip_tint
+    brand: 밀크터치
+    name: 글로우 핏 컬러 스테인 립 틴트
+    category: 립 틴트(착색)
+    key_points: ["스밈 핏 수채화 착색틴트"]
+    target_concerns: [자연스러운 혈색, 데일리 립]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1370
+
+  - id: mt_jelly_fit_tinted_glow_tint
+    brand: 밀크터치
+    name: 젤리 핏 틴티드 글로우 틴트
+    name_en: Jelly Fit Tinted Glow tint
+    category: 립 틴트
+    key_points: ["#머랭틴트", "#6colors", "#네이버 런칭"]
+    target_concerns: [글로우 립, 데일리 립]
+    url: https://brand.naver.com/milktouch/products/12262175729
+    needs_check: true   # 메인 배너 문구만 확인
+
+  - id: mt_love_potion_shine_gloss
+    brand: 밀크터치
+    name: 러브포션 샤인 글로스
+    category: 립 글로스(펄)
+    key_points: ["7가지 영롱한 펄과 달콤한 컬러"]
+    target_concerns: [펄·글리터 립, 화려한 메이크업]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1365
+
+  - id: mt_ornament_prism_shine_pearl_gloss
+    brand: 밀크터치
+    name: 오너먼트 프리즘 샤인 펄 글로스
+    category: 립 글로스(펄)
+    key_points: ["별빛이 입술 위에 내려앉은 듯 #프리즘글로스"]
+    target_concerns: [펄·글리터 립, 홀리데이·파티 메이크업]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1337
+
+  # ---- 밀크터치 · 베이스 -------------------------------------------------------
+  - id: mt_bakuchiol_pore_blur_primer
+    brand: 밀크터치
+    name: 바쿠치올 포어 블러 프라이머
+    category: 프라이머
+    key_points: ["#모공필터", "#매끈블러프라이밍", "#바쿠치올모공케어"]
+    target_concerns: [모공, 매끈한 베이스, 메이크업 들뜸]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1376
+
+  - id: mt_glutathione_aurora_illuminating_primer
+    brand: 밀크터치
+    name: 글루타치온 오로라 일루미네이팅 프라이머
+    category: 프라이머
+    key_points: ["#조명필터", "#촉촉글루프라이밍", "#글루타치온브라이트닝케어"]
+    target_concerns: [칙칙함, 광채 피부, 건조한 베이스]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1378
+    # 메인 배너의 '블러&글로우 필터 프라이머(#모공필터 #조명필터)'는 위 두 프라이머 조합으로 보임 (확인 필요)
+
+  - id: mt_allday_pore_cover_cc_uv_cushion_base
+    brand: 밀크터치
+    name: 올데이 포어 커버 컬러 코렉팅 UV 쿠션 베이스
+    category: 톤업 선쿠션 베이스
+    key_points: ["깔끔한 세범 케어로 하루 종일 유지되는 맑은 톤업", "#노세범톤업선쿠션"]
+    target_concerns: [피지·번들거림, 지성·복합성, 톤업, 모공, 자외선]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1374
+
+  - id: mt_dewy_glass_skin_foundation
+    brand: 밀크터치
+    name: 듀이 글래스 스킨 파운데이션
+    category: 파운데이션
+    key_points: ["제품명 기준: 듀이(촉촉), 글래스 스킨 표현"]
+    target_concerns: [물광·글래스 스킨 메이크업, 건조한 베이스]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1363
+    needs_check: true   # 공식 간략설명 없음, 제품명만 확인
+
+  # ---- 밀크터치 · 치크·아이 -----------------------------------------------------
+  - id: mt_dewy_fit_glow_serum_blush
+    brand: 밀크터치
+    name: 듀이 핏 글로우 세럼 블러쉬
+    category: 리퀴드 블러셔
+    key_points: ["워터 세럼처럼 가볍게 스며들어 맑은 생기를 더하는", "#세럼글로우치크"]
+    target_concerns: [자연스러운 혈색, 생기, 가벼운 메이크업]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1384
+
+  - id: mt_soft_edge_dual_eyebrow
+    brand: 밀크터치
+    name: 소프트 엣지 듀얼 아이브로우
+    category: 아이브로우
+    key_points: ["브로우 펜슬과 브로우 카라가 하나로!", "#듀얼 아이브로우"]
+    target_concerns: [눈썹 메이크업, 간편한 메이크업, 염색모·밝은 눈썹 톤]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1372
+
+  # ---- 밀크터치 · 스킨케어 ------------------------------------------------------
+  - id: mt_white_tea_tree_laha_trouble_serum
+    brand: 밀크터치
+    name: 화이트 티트리 라하 트러블 릴리프 세럼
+    category: 세럼
+    key_points: ["초기 트러블 케어가 가능한 #0단계트러블세럼", "메이크업 아티스트 공동개발"]
+    target_concerns: [트러블, 여드름성 피부, 민감성]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1331
+
+  - id: mt_hedera_green_hyaluron_calming_cream
+    brand: 밀크터치
+    name: 서양송악 그린 히알루론 올데이 보습 진정 크림
+    category: 크림
+    key_points: ["제품명 기준: 서양송악, 히알루론, 올데이 보습·진정", "공식몰 검색 태그 #송악크림"]
+    target_concerns: [건조함, 민감·붉은기 진정, 수부지]
+    url: https://milktouch.co.kr/product/detail.html?product_no=1357
+    needs_check: true   # 공식 간략설명 없음, 제품명만 확인
+
+  - id: mt_sansam_gold_pdrn_boosting_cream
+    brand: 밀크터치
+    name: 산삼 골드 PDRN 더블 부스팅 크림
+    category: 크림
+    key_points: ["제품명 기준: 산삼, 골드, PDRN"]
+    target_concerns: [탄력] 
+    url: https://milktouch.co.kr/product/detail.html?product_no=1343
+    needs_check: true
+
+  - id: mt_sansam_gold_pdrn_dual_toner_mist
+    brand: 밀크터치
+    name: 산삼 골드 PDRN 듀얼 토너 미스트
+    category: 토너 미스트
+    key_points: ["제품명 기준: 산삼, 골드, PDRN, 듀얼 토너 미스트"]
+    target_concerns: [수시 보습, 탄력]   # 미스트 제형 기준
+    url: https://milktouch.co.kr/product/detail.html?product_no=1341
+    needs_check: true
+
+  - id: mt_artist_secret_prep_skin_pack
+    brand: 밀크터치
+    name: 아티스트 시크릿 프렙 스킨팩
+    name_en: Artist Secret Prep Skin Pack
+    category: 스킨팩(메이크업 전 피부 준비)
+    key_points: ["#청담샵 아이돌광채", "#속보습 개선", "#무신사 런칭"]
+    target_concerns: [속건조, 메이크업 전 피부 준비, 광채 피부]
+    url: https://www.musinsa.com/products/7809746
+    needs_check: true   # 메인 배너 문구만 확인
+
+  # ---- 성분에디터 (TODO) --------------------------------------------------------
+  # - id: ie_example
+  #   brand: 성분에디터
+  #   name: "TODO"
+  #   category: "TODO"
+  #   key_points: ["TODO"]
+  #   target_concerns: ["TODO"]
+
+  # ---- 마미케어 (TODO) ----------------------------------------------------------
+  # - id: mc_example
+  #   brand: 마미케어
+  #   name: "TODO"
+  #   category: "TODO"
+  #   key_points: ["TODO"]
+  #   target_concerns: ["TODO"]

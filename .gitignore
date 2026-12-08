@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.tmp
+data/*.mock.json
+data/demo_review.json
+.env
+.streamlit/secrets.toml
+*service_account*.json
+data/review.json
+data/review.migrated.json

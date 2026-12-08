@@ -1,0 +1,1450 @@
+{
+ "seen": {
+  "UC_DEMO_00": {
+   "date": "2026-11-28",
+   "result": "analyzed"
+  },
+  "UC_DEMO_01": {
+   "date": "2026-11-21",
+   "result": "analyzed"
+  },
+  "UC_DEMO_02": {
+   "date": "2026-12-06",
+   "result": "analyzed"
+  },
+  "UC_DEMO_03": {
+   "date": "2026-12-07",
+   "result": "analyzed"
+  },
+  "UC_DEMO_04": {
+   "date": "2026-11-20",
+   "result": "analyzed"
+  },
+  "UC_DEMO_05": {
+   "date": "2026-12-01",
+   "result": "analyzed"
+  },
+  "UC_DEMO_06": {
+   "date": "2026-11-21",
+   "result": "analyzed"
+  },
+  "UC_DEMO_07": {
+   "date": "2026-11-20",
+   "result": "analyzed"
+  },
+  "UC_DEMO_08": {
+   "date": "2026-11-20",
+   "result": "analyzed"
+  },
+  "UC_DEMO_09": {
+   "date": "2026-11-28",
+   "result": "analyzed"
+  },
+  "UC_DEMO_10": {
+   "date": "2026-11-13",
+   "result": "analyzed"
+  },
+  "UC_DEMO_11": {
+   "date": "2026-11-22",
+   "result": "analyzed"
+  }
+ },
+ "influencers": {
+  "UC_DEMO_00": {
+   "id": "UC_DEMO_00",
+   "title": "Demo · Glow Diary",
+   "country": "US",
+   "subscribers": 48000,
+   "tier": "마이크로",
+   "engagement_rate": 0.0507,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.168,
+   "trend": "상승",
+   "sponsored_ratio": 0,
+   "public_emails": [],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-28T18:37:26+09:00",
+   "vibe_description": "(데모) 차분한 정보형 성향의 채널. 차분함, 성분분석, 스킨케어루틴 콘텐츠가 중심이고 시청자는 건성·모공 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "차분함",
+    "성분분석",
+    "스킨케어루틴",
+    "20대타깃"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "건성",
+    "모공"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": true
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "차분한 정보형",
+   "vibe_confidence": 0.58,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_bakuchiol_pore_blur_primer",
+      "reason": "(데모) 시청자 고민 '건성'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Glow Diary,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_01": {
+   "id": "UC_DEMO_01",
+   "title": "Demo · Seoul Mood",
+   "country": "US",
+   "subscribers": 230000,
+   "tier": "매크로",
+   "engagement_rate": 0.0629,
+   "view_trend_ratio": null,
+   "subscriber_growth": -0.112,
+   "trend": "하락",
+   "sponsored_ratio": 0.33,
+   "public_emails": [
+    "demo1@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-21T18:37:26+09:00",
+   "vibe_description": "(데모) 트렌디 글램 성향의 채널. 글램, 파티메이크업, 펄립 콘텐츠가 중심이고 시청자는 지속력·번들거림 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "글램",
+    "파티메이크업",
+    "펄립",
+    "숏폼강세"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "지속력",
+    "번들거림"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": false
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "트렌디 글램",
+   "vibe_confidence": 0.64,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": true,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_ornament_prism_shine_pearl_gloss",
+      "reason": "(데모) 시청자 고민 '지속력'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Seoul Mood,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_02": {
+   "id": "UC_DEMO_02",
+   "title": "Demo · Hana Beauty",
+   "country": "JP",
+   "subscribers": 15000,
+   "tier": "마이크로",
+   "engagement_rate": 0.0295,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.168,
+   "trend": "상승",
+   "sponsored_ratio": 0,
+   "public_emails": [
+    "demo2@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-12-06T18:37:26+09:00",
+   "vibe_description": "(데모) 청순 내추럴 성향의 채널. 청순, 내추럴, 데일리메이크업 콘텐츠가 중심이고 시청자는 건조함·자연스러운혈색 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "청순",
+    "내추럴",
+    "데일리메이크업",
+    "학생타깃"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "건조함",
+    "자연스러운혈색"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": true
+    }
+   ],
+   "content_language": "ja",
+   "vibe_label": "청순 내추럴",
+   "vibe_confidence": 0.77,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_dew_satin_sheer_lip_gloss",
+      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+     },
+     {
+      "product_id": "mt_dewy_fit_glow_serum_blush",
+      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "ja",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Hana Beauty,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_03": {
+   "id": "UC_DEMO_03",
+   "title": "Demo · Skin Lab Notes",
+   "country": "US",
+   "subscribers": 92000,
+   "tier": "마이크로",
+   "engagement_rate": 0.033,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.0,
+   "trend": "정체",
+   "sponsored_ratio": 0.07,
+   "public_emails": [],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-12-07T18:37:26+09:00",
+   "vibe_description": "(데모) 차분한 정보형 성향의 채널. 성분분석, 피부과학, 리뷰신뢰 콘텐츠가 중심이고 시청자는 트러블·민감성 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "성분분석",
+    "피부과학",
+    "리뷰신뢰",
+    "30대타깃"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "트러블",
+    "민감성"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": false
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "차분한 정보형",
+   "vibe_confidence": 0.8,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_white_tea_tree_laha_trouble_serum",
+      "reason": "(데모) 시청자 고민 '트러블'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Skin Lab Notes,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_04": {
+   "id": "UC_DEMO_04",
+   "title": "Demo · Lip Lover Mia",
+   "country": "US",
+   "subscribers": 31000,
+   "tier": "마이크로",
+   "engagement_rate": 0.0625,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.168,
+   "trend": "상승",
+   "sponsored_ratio": 0.2,
+   "public_emails": [
+    "demo4@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-20T18:37:26+09:00",
+   "vibe_description": "(데모) 트렌디 글램 성향의 채널. 립덕후, 스와치, 숏폼강세 콘텐츠가 중심이고 시청자는 립지속력·묻어남 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "립덕후",
+    "스와치",
+    "숏폼강세",
+    "컬러추천"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "립지속력",
+    "묻어남"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": true
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "트렌디 글램",
+   "vibe_confidence": 0.57,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_silver_veil_tissue_off_lip_tattoo",
+      "reason": "(데모) 시청자 고민 '립지속력'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Lip Lover Mia,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_05": {
+   "id": "UC_DEMO_05",
+   "title": "Demo · Tokyo Morning",
+   "country": "JP",
+   "subscribers": 64000,
+   "tier": "마이크로",
+   "engagement_rate": 0.0808,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.0,
+   "trend": "정체",
+   "sponsored_ratio": 0.13,
+   "public_emails": [
+    "demo5@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-12-01T18:37:26+09:00",
+   "vibe_description": "(데모) 청순 내추럴 성향의 채널. 모닝루틴, 청순, 브이로그 콘텐츠가 중심이고 시청자는 피지·톤업 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "모닝루틴",
+    "청순",
+    "브이로그",
+    "직장인"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "피지",
+    "톤업"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": false
+    }
+   ],
+   "content_language": "ja",
+   "vibe_label": "청순 내추럴",
+   "vibe_confidence": 0.72,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": true,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_allday_pore_cover_cc_uv_cushion_base",
+      "reason": "(데모) 시청자 고민 '피지'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "ja",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Tokyo Morning,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_06": {
+   "id": "UC_DEMO_06",
+   "title": "Demo · Bare Face Club",
+   "country": "US",
+   "subscribers": 8000,
+   "tier": "나노",
+   "engagement_rate": 0.0451,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.168,
+   "trend": "상승",
+   "sponsored_ratio": 0.07,
+   "public_emails": [],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-21T18:37:26+09:00",
+   "vibe_description": "(데모) 가성비 리뷰어 성향의 채널. 가성비, 솔직리뷰, 대학생 콘텐츠가 중심이고 시청자는 트러블·모공 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "가성비",
+    "솔직리뷰",
+    "대학생",
+    "드럭스토어"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "트러블",
+    "모공"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": true
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "가성비 리뷰어",
+   "vibe_confidence": 0.59,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": true,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_white_tea_tree_laha_trouble_serum",
+      "reason": "(데모) 시청자 고민 '트러블'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Bare Face Club,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_07": {
+   "id": "UC_DEMO_07",
+   "title": "Demo · Calm Skin Room",
+   "country": "US",
+   "subscribers": 150000,
+   "tier": "매크로",
+   "engagement_rate": 0.0492,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.168,
+   "trend": "상승",
+   "sponsored_ratio": 0.33,
+   "public_emails": [
+    "demo7@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-20T18:37:26+09:00",
+   "vibe_description": "(데모) 힐링 루틴 성향의 채널. ASMR, 힐링, 스킨케어루틴 콘텐츠가 중심이고 시청자는 건조함·진정 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "ASMR",
+    "힐링",
+    "스킨케어루틴",
+    "수면전루틴"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "건조함",
+    "진정"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": false
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "힐링 루틴",
+   "vibe_confidence": 0.83,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_hedera_green_hyaluron_calming_cream",
+      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Calm Skin Room,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_08": {
+   "id": "UC_DEMO_08",
+   "title": "Demo · Kawaii Makeup",
+   "country": "JP",
+   "subscribers": 410000,
+   "tier": "매크로",
+   "engagement_rate": 0.0384,
+   "view_trend_ratio": null,
+   "subscriber_growth": -0.112,
+   "trend": "하락",
+   "sponsored_ratio": 0.33,
+   "public_emails": [
+    "demo8@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-20T18:37:26+09:00",
+   "vibe_description": "(데모) 트렌디 글램 성향의 채널. 아이돌메이크업, K팝, 화려함 콘텐츠가 중심이고 시청자는 지속력 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "아이돌메이크업",
+    "K팝",
+    "화려함",
+    "10대타깃"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "지속력"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": true
+    }
+   ],
+   "content_language": "ja",
+   "vibe_label": "트렌디 글램",
+   "vibe_confidence": 0.72,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": true,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_black_peel_off_lip_tattoo",
+      "reason": "(데모) 시청자 고민 '지속력'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "ja",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Kawaii Makeup,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_09": {
+   "id": "UC_DEMO_09",
+   "title": "Demo · Mama Glow",
+   "country": "US",
+   "subscribers": 22000,
+   "tier": "마이크로",
+   "engagement_rate": 0.085,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.0,
+   "trend": "정체",
+   "sponsored_ratio": 0.13,
+   "public_emails": [],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-28T18:37:26+09:00",
+   "vibe_description": "(데모) 육아맘 일상 성향의 채널. 육아맘, 간편루틴, 솔직리뷰 콘텐츠가 중심이고 시청자는 건조함·간편함 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "육아맘",
+    "간편루틴",
+    "솔직리뷰",
+    "시간절약"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "건조함",
+    "간편함"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": false
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "육아맘 일상",
+   "vibe_confidence": 0.67,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_soft_edge_dual_eyebrow",
+      "reason": "(데모) 시청자 고민 '건조함'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Mama Glow,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_10": {
+   "id": "UC_DEMO_10",
+   "title": "Demo · Dewy Days",
+   "country": "US",
+   "subscribers": 57000,
+   "tier": "마이크로",
+   "engagement_rate": 0.0757,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.168,
+   "trend": "상승",
+   "sponsored_ratio": 0,
+   "public_emails": [
+    "demo10@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-13T18:37:26+09:00",
+   "vibe_description": "(데모) 청순 내추럴 성향의 채널. 물광, 글래스스킨, 청순 콘텐츠가 중심이고 시청자는 건조한베이스·광채 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "물광",
+    "글래스스킨",
+    "청순",
+    "베이스맛집"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "건조한베이스",
+    "광채"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": true
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "청순 내추럴",
+   "vibe_confidence": 0.78,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": true,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_glutathione_aurora_illuminating_primer",
+      "reason": "(데모) 시청자 고민 '건조한베이스'과 제품 특징이 맞음"
+     },
+     {
+      "product_id": "mt_dewy_glass_skin_foundation",
+      "reason": "(데모) 시청자 고민 '건조한베이스'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Dewy Days,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  },
+  "UC_DEMO_11": {
+   "id": "UC_DEMO_11",
+   "title": "Demo · Brow Studio",
+   "country": "US",
+   "subscribers": 12500,
+   "tier": "마이크로",
+   "engagement_rate": 0.0473,
+   "view_trend_ratio": null,
+   "subscriber_growth": 0.0,
+   "trend": "판단 불가",
+   "sponsored_ratio": 0.2,
+   "public_emails": [
+    "demo11@example.com"
+   ],
+   "recent_titles": [
+    "(데모) 영상 제목 1",
+    "(데모) 영상 제목 2",
+    "(데모) 영상 제목 3",
+    "(데모) 영상 제목 4",
+    "(데모) 영상 제목 5"
+   ],
+   "analyzed_at": "2026-11-22T18:37:26+09:00",
+   "vibe_description": "(데모) 가성비 리뷰어 성향의 채널. 눈썹, 튜토리얼, 초보메이크업 콘텐츠가 중심이고 시청자는 눈썹메이크업 고민을 자주 이야기한다.",
+   "vibe_evidence": [
+    "(데모) 근거 영상 제목",
+    "(데모) 근거 댓글 인용"
+   ],
+   "keywords": [
+    "눈썹",
+    "튜토리얼",
+    "초보메이크업",
+    "가성비"
+   ],
+   "audience_reaction": "(데모) 사용법 질문과 구매 의향 댓글이 많음",
+   "audience_concerns": [
+    "눈썹메이크업"
+   ],
+   "reviewed_products": [
+    {
+     "brand": "BrandX",
+     "product": "Cushion",
+     "video_title": "(데모) 쿠션 비교",
+     "sponsored": false
+    }
+   ],
+   "content_language": "en",
+   "vibe_label": "가성비 리뷰어",
+   "vibe_confidence": 0.67,
+   "vibe_reason": "(데모)",
+   "taxonomy_version": "v1",
+   "needs_review": false,
+   "match": {
+    "picks": [
+     {
+      "product_id": "mt_soft_edge_dual_eyebrow",
+      "reason": "(데모) 시청자 고민 '눈썹메이크업'과 제품 특징이 맞음"
+     }
+    ],
+    "fit_summary": "(데모) 적합. 경쟁 브랜드 협찬 이력은 낮은 편.",
+    "email": {
+     "language": "en",
+     "subject": "(Demo) Collaboration proposal from milktouch",
+     "body": "Hi Demo · Brow Studio,\n\n(데모 메일 본문)\n\n[조건 협의]\n\n[담당자 이름]"
+    }
+   }
+  }
+ },
+ "subscriber_history": {
+  "UC_DEMO_00": [
+   [
+    "2026-11-24",
+    40617
+   ],
+   [
+    "2026-11-26",
+    41598
+   ],
+   [
+    "2026-11-28",
+    42602
+   ],
+   [
+    "2026-11-30",
+    43631
+   ],
+   [
+    "2026-12-02",
+    44684
+   ],
+   [
+    "2026-12-04",
+    45763
+   ],
+   [
+    "2026-12-06",
+    46868
+   ],
+   [
+    "2026-12-08",
+    48000
+   ]
+  ],
+  "UC_DEMO_01": [
+   [
+    "2026-11-24",
+    257373
+   ],
+   [
+    "2026-11-26",
+    253272
+   ],
+   [
+    "2026-11-28",
+    249236
+   ],
+   [
+    "2026-11-30",
+    245264
+   ],
+   [
+    "2026-12-02",
+    241355
+   ],
+   [
+    "2026-12-04",
+    237509
+   ],
+   [
+    "2026-12-06",
+    233724
+   ],
+   [
+    "2026-12-08",
+    230000
+   ]
+  ],
+  "UC_DEMO_02": [
+   [
+    "2026-11-24",
+    12692
+   ],
+   [
+    "2026-11-26",
+    12999
+   ],
+   [
+    "2026-11-28",
+    13313
+   ],
+   [
+    "2026-11-30",
+    13634
+   ],
+   [
+    "2026-12-02",
+    13963
+   ],
+   [
+    "2026-12-04",
+    14301
+   ],
+   [
+    "2026-12-06",
+    14646
+   ],
+   [
+    "2026-12-08",
+    15000
+   ]
+  ],
+  "UC_DEMO_03": [
+   [
+    "2026-11-24",
+    92000
+   ],
+   [
+    "2026-11-26",
+    92000
+   ],
+   [
+    "2026-11-28",
+    92000
+   ],
+   [
+    "2026-11-30",
+    92000
+   ],
+   [
+    "2026-12-02",
+    92000
+   ],
+   [
+    "2026-12-04",
+    92000
+   ],
+   [
+    "2026-12-06",
+    92000
+   ],
+   [
+    "2026-12-08",
+    92000
+   ]
+  ],
+  "UC_DEMO_04": [
+   [
+    "2026-11-24",
+    26232
+   ],
+   [
+    "2026-11-26",
+    26865
+   ],
+   [
+    "2026-11-28",
+    27514
+   ],
+   [
+    "2026-11-30",
+    28178
+   ],
+   [
+    "2026-12-02",
+    28858
+   ],
+   [
+    "2026-12-04",
+    29555
+   ],
+   [
+    "2026-12-06",
+    30269
+   ],
+   [
+    "2026-12-08",
+    31000
+   ]
+  ],
+  "UC_DEMO_05": [
+   [
+    "2026-11-24",
+    64000
+   ],
+   [
+    "2026-11-26",
+    64000
+   ],
+   [
+    "2026-11-28",
+    64000
+   ],
+   [
+    "2026-11-30",
+    64000
+   ],
+   [
+    "2026-12-02",
+    64000
+   ],
+   [
+    "2026-12-04",
+    64000
+   ],
+   [
+    "2026-12-06",
+    64000
+   ],
+   [
+    "2026-12-08",
+    64000
+   ]
+  ],
+  "UC_DEMO_06": [
+   [
+    "2026-11-24",
+    6769
+   ],
+   [
+    "2026-11-26",
+    6933
+   ],
+   [
+    "2026-11-28",
+    7100
+   ],
+   [
+    "2026-11-30",
+    7271
+   ],
+   [
+    "2026-12-02",
+    7447
+   ],
+   [
+    "2026-12-04",
+    7627
+   ],
+   [
+    "2026-12-06",
+    7811
+   ],
+   [
+    "2026-12-08",
+    8000
+   ]
+  ],
+  "UC_DEMO_07": [
+   [
+    "2026-11-24",
+    126929
+   ],
+   [
+    "2026-11-26",
+    129994
+   ],
+   [
+    "2026-11-28",
+    133133
+   ],
+   [
+    "2026-11-30",
+    136347
+   ],
+   [
+    "2026-12-02",
+    139639
+   ],
+   [
+    "2026-12-04",
+    143010
+   ],
+   [
+    "2026-12-06",
+    146463
+   ],
+   [
+    "2026-12-08",
+    150000
+   ]
+  ],
+  "UC_DEMO_08": [
+   [
+    "2026-11-24",
+    458796
+   ],
+   [
+    "2026-11-26",
+    451485
+   ],
+   [
+    "2026-11-28",
+    444290
+   ],
+   [
+    "2026-11-30",
+    437210
+   ],
+   [
+    "2026-12-02",
+    430243
+   ],
+   [
+    "2026-12-04",
+    423386
+   ],
+   [
+    "2026-12-06",
+    416639
+   ],
+   [
+    "2026-12-08",
+    410000
+   ]
+  ],
+  "UC_DEMO_09": [
+   [
+    "2026-11-24",
+    22000
+   ],
+   [
+    "2026-11-26",
+    22000
+   ],
+   [
+    "2026-11-28",
+    22000
+   ],
+   [
+    "2026-11-30",
+    22000
+   ],
+   [
+    "2026-12-02",
+    22000
+   ],
+   [
+    "2026-12-04",
+    22000
+   ],
+   [
+    "2026-12-06",
+    22000
+   ],
+   [
+    "2026-12-08",
+    22000
+   ]
+  ],
+  "UC_DEMO_10": [
+   [
+    "2026-11-24",
+    48233
+   ],
+   [
+    "2026-11-26",
+    49397
+   ],
+   [
+    "2026-11-28",
+    50590
+   ],
+   [
+    "2026-11-30",
+    51812
+   ],
+   [
+    "2026-12-02",
+    53062
+   ],
+   [
+    "2026-12-04",
+    54344
+   ],
+   [
+    "2026-12-06",
+    55656
+   ],
+   [
+    "2026-12-08",
+    57000
+   ]
+  ],
+  "UC_DEMO_11": [
+   [
+    "2026-12-08",
+    12500
+   ]
+  ]
+ },
+ "runs": [
+  {
+   "date": "2026-11-24",
+   "started_at": "2026-11-24T06:01:00+09:00",
+   "status": "failed",
+   "stats": {
+    "channels_checked": 125,
+    "analyzed": 1,
+    "found": 0,
+    "youtube_quota": 562,
+    "ai_calls": 0
+   },
+   "found": [],
+   "error": "YouTubeError: search HTTP 403: quotaExceeded"
+  },
+  {
+   "date": "2026-11-25",
+   "started_at": "2026-11-25T06:02:00+09:00",
+   "status": "no_candidates",
+   "stats": {
+    "channels_checked": 122,
+    "analyzed": 1,
+    "found": 0,
+    "youtube_quota": 530,
+    "ai_calls": 3
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-11-26",
+   "started_at": "2026-11-26T06:01:00+09:00",
+   "status": "failed",
+   "stats": {
+    "channels_checked": 131,
+    "analyzed": 2,
+    "found": 0,
+    "youtube_quota": 600,
+    "ai_calls": 0
+   },
+   "found": [],
+   "error": "YouTubeError: search HTTP 403: quotaExceeded"
+  },
+  {
+   "date": "2026-11-27",
+   "started_at": "2026-11-27T06:09:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 123,
+    "analyzed": 4,
+    "found": 2,
+    "youtube_quota": 636,
+    "ai_calls": 9
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-11-28",
+   "started_at": "2026-11-28T06:04:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 120,
+    "analyzed": 3,
+    "found": 1,
+    "youtube_quota": 690,
+    "ai_calls": 6
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-11-29",
+   "started_at": "2026-11-29T06:04:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 133,
+    "analyzed": 5,
+    "found": 3,
+    "youtube_quota": 634,
+    "ai_calls": 12
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-11-30",
+   "started_at": "2026-11-30T06:05:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 62,
+    "analyzed": 3,
+    "found": 2,
+    "youtube_quota": 610,
+    "ai_calls": 9
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-01",
+   "started_at": "2026-12-01T06:07:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 67,
+    "analyzed": 1,
+    "found": 1,
+    "youtube_quota": 593,
+    "ai_calls": 6
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-02",
+   "started_at": "2026-12-02T06:06:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 110,
+    "analyzed": 2,
+    "found": 1,
+    "youtube_quota": 540,
+    "ai_calls": 6
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-03",
+   "started_at": "2026-12-03T06:08:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 95,
+    "analyzed": 2,
+    "found": 2,
+    "youtube_quota": 630,
+    "ai_calls": 9
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-04",
+   "started_at": "2026-12-04T06:04:00+09:00",
+   "status": "no_candidates",
+   "stats": {
+    "channels_checked": 113,
+    "analyzed": 1,
+    "found": 0,
+    "youtube_quota": 694,
+    "ai_calls": 3
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-05",
+   "started_at": "2026-12-05T06:03:00+09:00",
+   "status": "no_candidates",
+   "stats": {
+    "channels_checked": 79,
+    "analyzed": 0,
+    "found": 0,
+    "youtube_quota": 565,
+    "ai_calls": 3
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-06",
+   "started_at": "2026-12-06T06:03:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 61,
+    "analyzed": 4,
+    "found": 3,
+    "youtube_quota": 670,
+    "ai_calls": 12
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-07",
+   "started_at": "2026-12-07T06:00:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 78,
+    "analyzed": 3,
+    "found": 2,
+    "youtube_quota": 656,
+    "ai_calls": 9
+   },
+   "found": [],
+   "error": null
+  },
+  {
+   "date": "2026-12-08",
+   "started_at": "2026-12-08T06:05:00+09:00",
+   "status": "found",
+   "stats": {
+    "channels_checked": 76,
+    "analyzed": 5,
+    "found": 3,
+    "youtube_quota": 651,
+    "ai_calls": 12
+   },
+   "found": [],
+   "error": null
+  }
+ ]
+}
