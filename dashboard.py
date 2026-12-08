@@ -118,6 +118,8 @@ def load_reviews(_store, cache_key: str) -> dict:
 RUN_BUTTONS = [  # (command, button label, what it costs)
     ("discover", "🔎 인플루언서 탐색 실행", "YouTube 할당량 약 1,500~1,800 · AI 분석 최대 20명"),
     ("mentions", "📣 브랜드 언급 실행", "YouTube 할당량 약 850 · AI 확인 최대 20건"),
+    ("check-mentions", "🤖 'AI 확인 안 함' 언급 확인",
+     "검색 없이 이미 찾은 언급 중 AI 확인이 빠진 것만 확인 · YouTube 할당량 거의 안 씀 · AI 확인 최대 50건"),
 ]
 RUN_STATUS = {"queued": "⏳ 대기 중", "in_progress": "🏃 실행 중", "success": "✅ 완료",
               "failure": "❌ 실패", "cancelled": "⏹️ 취소됨"}

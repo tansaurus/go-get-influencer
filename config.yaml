@@ -68,7 +68,8 @@ mentions:                    # 브랜드 언급 모니터링 (python -m influenc
   official_channel_ids: []          # 브랜드 공식 채널 (제외). 채널명에 브랜드명이 있으면 자동 제외
   known_sponsored_channel_ids: []   # 우리가 협찬한 채널 → '우리 협찬 채널'로 표시
   ai_check: true             # 새 언급 영상마다 AI가 진짜 우리 브랜드인지·제품·감정 확인 (저렴한 짧은 호출)
-  max_ai_checks_per_run: 20
+  max_ai_checks_per_run: 20  # 넘친 영상은 'AI 확인 안 함'으로 저장 → 다음 실행의 남는 한도로 확인
+  max_backfill_per_run: 50   # check-mentions 명령 1회에 확인할 최대 개수 (검색 없이 AI 확인만)
   comments_per_video: 30
   refresh_stats_days: 30     # 최근 30일 언급 영상은 실행할 때마다 조회수 갱신 (할당량 거의 안 씀)
 

@@ -2,11 +2,13 @@
 import argparse
 import sys
 
-from .pipeline import Context, discover, group, mentions, morning_check, reclassify, shorten, sync_sheet
+from .pipeline import (Context, check_mentions, discover, group, mentions, morning_check, reclassify, shorten,
+                       sync_sheet)
 
 COMMANDS = {
     "discover": discover,          # 06:00: search -> filter -> AI -> report if found
     "mentions": mentions,          # brand-mention videos, paid vs. organic -> Slack digest
+    "check-mentions": check_mentions,  # AI check for saved mentions that were over the per-run cap
     "morning-check": morning_check,  # 09:00: report 'none found' or failure
     "group": group,                # vibe step 2 -> taxonomy_draft.yaml
     "reclassify": reclassify,      # vibe step 4 with taxonomy.yaml

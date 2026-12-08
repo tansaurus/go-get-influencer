@@ -286,6 +286,58 @@ def organic_channel_ids(store: Store) -> dict[str, int]:
     return dict(out)
 
 
+def _check_mention(ctx: Context, v: dict, cfg: dict):
+    """AI check of one video. dict = AI result, False = not our brand, None = refused (keep, unchecked)."""
+    comments = ctx.yt.get_comments(v["id"], cfg["comments_per_video"])
+    try:
+        check = ctx.ai.check_mention(v, cfg["brand_terms"], ctx.products, comments)
+    except AIRefusal:
+        return None
+    if not check.about_brand:
+        return False
+    known = {p["id"] for p in ctx.products}
+    ai = check.model_dump()
+    ai["product_ids"] = [p for p in check.product_ids if p in known]
+    return ai
+
+
+def _backfill_mentions(ctx: Context, budget: int, skip: set[str] = frozenset()) -> dict:
+    """AI-check stored mentions that were over the per-run cap, most viewed first."""
+    store, cfg = ctx.store, ctx.cfg["mentions"]
+    pending = sorted((m for m in store.data["mentions"].values() if not m.get("ai") and m["video_id"] not in skip),
+                     key=lambda m: m.get("views", 0), reverse=True)
+    if budget <= 0 or not pending:
+        return {"ai_backfilled": 0, "ai_unchecked_left": len(pending)}
+    batch = pending[:budget]
+    videos = ctx.yt.get_videos([m["video_id"] for m in batch])  # description/tags are not stored
+    checked = removed = 0
+    for m in batch:
+        v = videos.get(m["video_id"])
+        if v is None:  # deleted or private now
+            continue
+        ai = _check_mention(ctx, v, cfg)
+        if ai is False:
+            del store.data["mentions"][m["video_id"]]
+            store.data["mention_seen"][m["video_id"]] = {"date": today_kst(), "result": "not_brand"}
+            removed += 1
+        elif ai:
+            m["ai"] = ai
+            checked += 1
+    store.save()
+    left = sum(1 for m in store.data["mentions"].values() if not m.get("ai"))
+    return {"ai_backfilled": checked, "ai_backfill_removed": removed, "ai_unchecked_left": left}
+
+
+def check_mentions(ctx: Context) -> int:
+    """Only the AI check for saved mentions that have none yet (no search: almost no YouTube quota)."""
+    cfg = ctx.cfg["mentions"]
+    out = _backfill_mentions(ctx, cfg.get("max_backfill_per_run", 50))
+    out.update(_ai_stats(ctx), youtube_quota=ctx.yt.quota_used)
+    print(f"check-mentions: {out}")
+    _sync_sheet(ctx, None, "mentions")
+    return 0
+
+
 def mentions(ctx: Context) -> int:
     """Find videos that mention our brands; label paid vs. organic; report to Slack."""
     cfg, store = ctx.cfg["mentions"], ctx.store
@@ -339,19 +391,12 @@ def mentions(ctx: Context) -> int:
                 "paid_placement": v["paid_placement"], "found_at": now_kst_iso(), "ai": None,
             }
             if cfg.get("ai_check") and i < cfg["max_ai_checks_per_run"]:
-                comments = ctx.yt.get_comments(v["id"], cfg["comments_per_video"])
-                try:
-                    check = ctx.ai.check_mention(v, cfg["brand_terms"], ctx.products, comments)
-                except AIRefusal:
-                    check = None
-                if check is not None:
-                    if not check.about_brand:
-                        stats["rejected"]["AI: 우리 브랜드와 무관"] += 1
-                        new_seen[v["id"]] = "not_brand"
-                        continue
-                    known = {p["id"] for p in ctx.products}
-                    rec["ai"] = check.model_dump()
-                    rec["ai"]["product_ids"] = [p for p in check.product_ids if p in known]
+                ai = _check_mention(ctx, v, cfg)
+                if ai is False:
+                    stats["rejected"]["AI: 우리 브랜드와 무관"] += 1
+                    new_seen[v["id"]] = "not_brand"
+                    continue
+                rec["ai"] = ai
             new_seen[v["id"]] = "mention"
             found.append(rec)
 
@@ -360,6 +405,12 @@ def mentions(ctx: Context) -> int:
             store.data["mention_seen"][vid] = {"date": today_kst(), "result": result}
         for rec in found:
             store.data["mentions"][rec["video_id"]] = rec
+
+        # leftover AI budget goes to mentions saved earlier without an AI check (over the cap)
+        if cfg.get("ai_check"):
+            used = min(len(candidates), cfg["max_ai_checks_per_run"])
+            stats.update(_backfill_mentions(ctx, cfg["max_ai_checks_per_run"] - used,
+                                            skip={r["video_id"] for r in found}))
 
         # refresh view counts of recent mentions (1 quota unit per 50 videos)
         cutoff = (datetime.now(timezone.utc) - timedelta(days=cfg["refresh_stats_days"])).isoformat()

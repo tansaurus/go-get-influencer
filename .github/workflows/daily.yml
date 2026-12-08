@@ -14,7 +14,7 @@ on:
       command:
         description: "실행할 작업 (mentions = 브랜드 언급 모니터링)"
         type: choice
-        options: [discover, mentions, sync-sheet, morning-check, group, reclassify, shorten]
+        options: [discover, mentions, check-mentions, sync-sheet, morning-check, group, reclassify, shorten]
         default: discover
 
 permissions:
