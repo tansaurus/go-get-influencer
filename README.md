@@ -152,6 +152,20 @@ Slack 보고와 별개로, 지금까지 찾은 인플루언서를 한눈에 보�
 - 메모는 수식으로 실행되지 않고 글자 그대로 저장됩니다.
 - 연결에 실패하면 사이드바에 원인이 표시되고, 그동안은 로컬 파일에 저장됩니다.
 
+### 대시보드에서 바로 실행하기
+사이드바의 **🔎 인플루언서 탐색 실행 / 📣 브랜드 언급 실행** 버튼은 GitHub Actions의 Run workflow와 같습니다.
+누르면 비용 안내가 나오고, **실행**을 한 번 더 눌러야 시작됩니다. 실행 중에는 버튼이 잠깁니다.
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens → Generate new token**
+   - Repository access: **Only select repositories** → 이 저장소만
+   - Permissions → Repository permissions → **Actions: Read and write** (다른 권한은 주지 않음)
+   - 만료일을 짧게 두고, 만료되면 새로 만들어 교체합니다.
+2. Streamlit 앱 **Settings → Secrets**에 한 줄 추가 (토큰은 여기에만, 저장소·채팅에 붙여 넣지 않음):
+   ```toml
+   github_token = "github_pat_..."
+   ```
+3. 대시보드를 볼 수 있는 사람은 누구나 실행할 수 있으니, 앱 공유 설정(**Share → 초대한 사람만**)을 확인하세요.
+
 ## 시작 전에 채울 것
 - `products.yaml`: 공식 사이트의 공개 정보로 제품표를 채웁니다. 매칭 품질은 이 표에 달려 있습니다.
 - `config.yaml`: 검색 키워드, 구독자 범위, 메일 서명.

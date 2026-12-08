@@ -113,6 +113,66 @@ def load_reviews(_store, cache_key: str) -> dict:
     return _store.load()
 
 
+# ---- run the agent from here (GitHub Actions) -------------------------------
+
+RUN_BUTTONS = [  # (command, button label, what it costs)
+    ("discover", "🔎 인플루언서 탐색 실행", "YouTube 할당량 약 1,500~1,800 · AI 분석 최대 20명"),
+    ("mentions", "📣 브랜드 언급 실행", "YouTube 할당량 약 850 · AI 확인 최대 20건"),
+]
+RUN_STATUS = {"queued": "⏳ 대기 중", "in_progress": "🏃 실행 중", "success": "✅ 완료",
+              "failure": "❌ 실패", "cancelled": "⏹️ 취소됨"}
+
+
+def actions_client():
+    from actions_runner import DEFAULT_REPO, ActionsClient
+    token = _secret("github_token") or os.environ.get("GITHUB_DISPATCH_TOKEN")
+    if not token:
+        return None
+    return ActionsClient(str(token), str(_secret("github_repo") or DEFAULT_REPO))
+
+
+@st.cache_data(ttl=15, show_spinner=False)
+def recent_runs(_client, key: int) -> list:
+    return _client.recent_runs(5)
+
+
+def run_panel() -> None:
+    st.caption("실행 (GitHub Actions)")
+    client = actions_client()
+    if client is None:
+        st.caption("버튼을 쓰려면 Streamlit Secrets에 `github_token`을 넣어 주세요 (README 참고).")
+        return
+    try:
+        runs = recent_runs(client, st.session_state.get("runs_key", 0))
+    except Exception as e:
+        st.error(f"실행 기록을 불러오지 못했습니다: {e}")
+        return
+    busy = next((r for r in runs if r.active), None)
+    if busy:
+        st.info(f"{RUN_STATUS.get(busy.status, busy.status)}: **{busy.command}**  \n"
+                "끝날 때까지 새 실행은 막아 둡니다 (보통 3~10분).", icon="⏳")
+    for cmd, label, cost in RUN_BUTTONS:
+        with st.popover(label, disabled=busy is not None, width="stretch"):
+            st.caption(cost)
+            st.caption("결과는 Slack으로 오고, 끝난 뒤 '새로고침'을 누르면 이 화면에도 반영됩니다.")
+            if st.button("실행", key=f"run_{cmd}", type="primary"):
+                try:
+                    client.dispatch(cmd)
+                except Exception as e:
+                    st.error(f"실행하지 못했습니다: {e}")
+                else:
+                    st.session_state["runs_key"] = st.session_state.get("runs_key", 0) + 1
+                    st.toast(f"{label.split(' ', 1)[1]}을 시작했습니다.", icon="🚀")
+                    st.rerun()
+    if runs:
+        with st.expander("최근 실행"):
+            for r in runs:
+                when = (datetime.fromisoformat(r.created_at.replace("Z", "+00:00")).astimezone(KST)
+                        .strftime("%m/%d %H:%M"))
+                state = RUN_STATUS.get(r.conclusion or r.status, r.conclusion or r.status)
+                st.markdown(f"{state} · [{r.command}]({r.url}) · {when}")
+
+
 def current_user_email() -> str:
     try:
         return st.user.get("email") or ""
@@ -539,6 +599,8 @@ with st.sidebar:
     if st.button("새로고침"):
         st.cache_data.clear()
         st.rerun()
+    st.divider()
+    run_panel()
 
     store, store_error = get_store(demo, mentions=mentions_mode)
     st.divider()

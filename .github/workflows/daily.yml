@@ -1,4 +1,6 @@
 name: influencer-agent
+# 실행 목록·대시보드에서 어떤 작업인지 보이도록 (예: "influencer-agent: discover")
+run-name: "influencer-agent: ${{ inputs.command || 'scheduled' }}"
 
 on:
   # 테스트 단계: 자동 실행 꺼 둠. Actions 탭 → Run workflow 버튼으로만 실행.
