@@ -28,6 +28,9 @@ class Store:
         self.data.setdefault("influencers", {})     # channel_id -> record (AI-analysed only)
         self.data.setdefault("subscriber_history", {})  # channel_id -> [[date, subs], ...]
         self.data.setdefault("runs", [])            # newest last
+        self.data.setdefault("mentions", {})        # video_id -> brand-mention record
+        self.data.setdefault("mention_seen", {})    # video_id -> date (incl. rejected, so they're not re-checked)
+        self.data.setdefault("mention_runs", [])    # newest last
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -59,6 +62,13 @@ class Store:
                "stats": {}, "found": [], "error": None}
         self.data["runs"].append(run)
         self.data["runs"] = self.data["runs"][-60:]
+        return run
+
+    def start_mention_run(self) -> dict:
+        run = {"date": today_kst(), "started_at": now_kst_iso(), "status": "running",
+               "stats": {}, "found": [], "error": None}
+        self.data["mention_runs"].append(run)
+        self.data["mention_runs"] = self.data["mention_runs"][-90:]
         return run
 
     def run_for(self, date: str) -> dict | None:

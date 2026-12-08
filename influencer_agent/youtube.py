@@ -115,6 +115,60 @@ class YouTubeClient:
         videos.sort(key=lambda v: v["published_at"], reverse=True)
         return videos
 
+    # ---- brand mentions ----------------------------------------------------
+    def search_video_ids(
+        self,
+        keyword: str,
+        published_after: str,
+        max_results: int = 50,
+        relevance_language: str | None = None,
+        region_code: str | None = None,
+    ) -> list[str]:
+        """Newest videos matching the keyword (order=date so nothing recent is buried)."""
+        params = dict(part="snippet", q=keyword, type="video", order="date",
+                      publishedAfter=published_after, maxResults=min(max_results, 50))
+        if relevance_language:
+            params["relevanceLanguage"] = relevance_language
+        if region_code:
+            params["regionCode"] = region_code
+        data = self._get("search", 100, **params)
+        return [it["id"]["videoId"] for it in data.get("items", []) if it.get("id", {}).get("videoId")]
+
+    _paid_part_ok = True  # flips off if the API ever rejects the paidProductPlacementDetails part
+
+    def get_videos(self, video_ids: list[str]) -> dict[str, dict]:
+        """Video details. paid_placement is YouTube's own 'includes paid promotion' flag
+        (True/False), or None when the API does not return it."""
+        out: dict[str, dict] = {}
+        for i in range(0, len(video_ids), 50):
+            batch = ",".join(video_ids[i : i + 50])
+            parts = "snippet,statistics" + (",paidProductPlacementDetails" if self._paid_part_ok else "")
+            try:
+                data = self._get("videos", 1, part=parts, id=batch)
+            except YouTubeError as e:
+                if not self._paid_part_ok or "paidProductPlacement" not in str(e) and e.reason != "invalidPart":
+                    raise
+                self._paid_part_ok = False
+                data = self._get("videos", 1, part="snippet,statistics", id=batch)
+            for item in data.get("items", []):
+                sn, st = item["snippet"], item.get("statistics", {})
+                paid = item.get("paidProductPlacementDetails", {}).get("hasPaidProductPlacement")
+                out[item["id"]] = {
+                    "id": item["id"],
+                    "title": sn.get("title", ""),
+                    "description": sn.get("description", ""),
+                    "tags": sn.get("tags", []),
+                    "channel_id": sn.get("channelId", ""),
+                    "channel": sn.get("channelTitle", ""),
+                    "published_at": sn.get("publishedAt", ""),
+                    "language": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "",
+                    "views": int(st.get("viewCount", 0)),
+                    "likes": int(st.get("likeCount", 0)),
+                    "comments": int(st.get("commentCount", 0)),
+                    "paid_placement": paid,
+                }
+        return out
+
     def get_comments(self, video_id: str, n: int = 50) -> list[str]:
         """Comment text only. Author names/ids are deliberately not kept."""
         try:

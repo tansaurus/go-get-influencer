@@ -94,6 +94,47 @@ def main():
                       "ai_calls": (found + 1) * 3 if status != "failed" else 0},
             "found": [], "error": "YouTubeError: search HTTP 403: quotaExceeded" if status == "failed" else None,
         })
+    # brand mentions (fictional)
+    titles = ["(데모) 겨울 보습템 정리 | 밀크터치 크림 3주 후기", "(Demo) Milk Touch primer try-on",
+              "(데모) 올리브영 하울 10가지", "(Demo) Glass skin base with milktouch", "(デモ) ミルクタッチ リップ比較",
+              "(데모) 출근 5분 메이크업", "(Demo) My honest drugstore favorites", "(데모) 트러블 피부 진정 루틴"]
+    kinds = ["자발적 언급 (추정)", "광고 표기 있음", "우리 협찬 채널"]
+    types = ["단독 리뷰", "하울·구매품", "루틴 속 사용", "여러 제품 비교", "짧은 언급"]
+    pids = [p for row in PEOPLE for p in row[8]]
+    state["mentions"], state["mention_seen"], state["mention_runs"] = {}, {}, []
+    for j in range(22):
+        title, country, subs = PEOPLE[j % len(PEOPLE)][:3]
+        cid = f"UC_DEMO_{j % len(PEOPLE):02d}" if j % 3 else f"UC_DEMO_FAN_{j:02d}"
+        kind = random.choices(kinds, [0.55, 0.3, 0.15])[0]
+        pub = now - timedelta(days=random.randint(0, 28), hours=random.randint(0, 23))
+        subs_ = subs if j % 3 else random.randint(2_000, 40_000)
+        vid = f"DEMO_VID_{j:02d}"
+        state["mentions"][vid] = {
+            "video_id": vid, "title": titles[j % len(titles)], "url": "", "channel_id": cid,
+            "channel": title if j % 3 else f"Demo · Fan Channel {j}", "subscribers": subs_,
+            "tier": "나노" if subs_ < 10_000 else "마이크로" if subs_ < 100_000 else "매크로" if subs_ < 1_000_000 else "메가",
+            "country": country, "published_at": pub.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "views": random.randint(800, 120_000), "likes": random.randint(30, 4000), "comments": random.randint(2, 300),
+            "matched_terms": ["밀크터치"], "sponsorship": kind,
+            "disclosure": ["#광고"] if kind == "광고 표기 있음" else [], "paid_placement": kind != "자발적 언급 (추정)",
+            "found_at": pub.isoformat(timespec="seconds"),
+            "ai": {"about_brand": True, "product_ids": random.sample(pids, k=random.choice([1, 1, 2])),
+                   "other_products": [], "mention_type": random.choice(types),
+                   "sentiment": random.choices(["긍정", "중립", "혼합", "부정"], [0.6, 0.2, 0.12, 0.08])[0],
+                   "summary": "(데모) 발림성과 촉촉함을 칭찬하고 가격 대비 만족스럽다고 이야기함",
+                   "audience_reaction": "(데모) 어디서 사는지 묻는 댓글이 많음",
+                   "sponsorship_evidence": "#광고" if kind == "광고 표기 있음" else "표시 없음"},
+        }
+    for d in range(14, -1, -1):
+        date = (now - timedelta(days=d)).strftime("%Y-%m-%d")
+        found = random.randint(0, 4)
+        state["mention_runs"].append({
+            "date": date, "started_at": f"{date}T05:3{random.randint(0, 9)}:00+09:00",
+            "status": "found" if found else "no_candidates",
+            "stats": {"videos_checked": random.randint(20, 60), "found": found, "organic": found // 2,
+                      "youtube_quota": random.randint(400, 420), "ai_calls": found},
+            "found": [], "error": None})
+
     out = ROOT / "data/demo_state.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

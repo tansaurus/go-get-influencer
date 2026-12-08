@@ -68,6 +68,58 @@ class Slack:
                   "후보가 없는 것이 아니라 실행 문제이니 확인이 필요합니다.")
 
 
+    # ---- brand mentions ---------------------------------------------------
+    def new_mentions(self, records: list[dict], stats: dict, products_by_id: dict) -> None:
+        organic = [r for r in records if r["sponsorship"].startswith("자발적")]
+        header = f"📣 브랜드 언급 영상 {len(records)}건 (광고 표기 없는 자발적 언급 {len(organic)}건)"
+        blocks = [{"type": "header", "text": {"type": "plain_text", "text": _trunc(header, 150)}}]
+        icon = {"자발적 언급 (추정)": "🌱", "광고 표기 있음": "💰", "우리 협찬 채널": "🤝"}
+        # organic first, then by views; Slack allows 50 blocks per message
+        ordered = sorted(records, key=lambda r: (not r["sponsorship"].startswith("자발적"), -r["views"]))
+        for r in ordered[:40]:
+            ai = r.get("ai") or {}
+            prods = [products_by_id.get(p, {}).get("name", p) for p in ai.get("product_ids", [])]
+            prods += ai.get("other_products", [])
+            subs = f"{r['subscribers']:,}명" if r.get("subscribers") is not None else "구독자 비공개"
+            line = (f"{icon.get(r['sponsorship'], '•')} *<{r['url']}|{r['title'][:80]}>*\n"
+                    f"{r['channel']} ({r['tier']}, {subs}) · 조회수 {r['views']:,} · *{r['sponsorship']}*")
+            if r["disclosure"]:
+                line += f" ({', '.join(r['disclosure'][:2])})"
+            if ai:
+                line += f"\n{ai.get('sentiment', '')} · {ai.get('mention_type', '')}"
+                if prods:
+                    line += f" · 제품: {', '.join(prods[:4])}"
+                line += f"\n{ai.get('summary', '')}"
+            else:
+                line += "\n(AI 확인 안 함: 실행당 한도 초과 또는 거절)"
+            blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": _trunc(line)}})
+        if len(ordered) > 40:
+            blocks.append({"type": "context", "elements": [
+                {"type": "mrkdwn", "text": f"외 {len(ordered) - 40}건은 대시보드에서 확인하세요."}]})
+        blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": _trunc(format_mention_stats(stats))}]})
+        self.post(header, blocks)
+
+    def no_mentions(self, date: str, stats: dict) -> None:
+        self.post(f"🔕 [{date}] 새 브랜드 언급 영상이 없습니다.\n{format_mention_stats(stats)}")
+
+    def mention_failure(self, date: str, detail: str) -> None:
+        self.post(f"🚨 [{date}] 브랜드 언급 모니터링이 정상적으로 끝나지 않았습니다.\n원인: {detail}\n"
+                  "언급이 없는 것이 아니라 실행 문제이니 확인이 필요합니다.")
+
+
+def format_mention_stats(stats: dict) -> str:
+    lines = [f"새로 확인한 영상 {stats.get('videos_checked', 0)}개 → 브랜드 언급 {stats.get('found', 0)}건"
+             f" (자발적 {stats.get('organic', 0)}건)"]
+    rejected = stats.get("rejected", {})
+    if rejected:
+        lines.append("제외: " + ", ".join(f"{k} {v}개" for k, v in sorted(rejected.items(), key=lambda kv: -kv[1])))
+    if "youtube_quota" in stats:
+        lines.append(f"YouTube 할당량 사용 {stats['youtube_quota']} / 10,000")
+    if stats.get("ai_calls"):
+        lines.append(f"AI 호출 {stats['ai_calls']}회")
+    return "\n".join(lines)
+
+
 def format_stats(stats: dict) -> str:
     if not stats:
         return "(통계 없음)"

@@ -85,6 +85,22 @@ def sponsored_ratio(videos: list[dict]) -> float:
     return hits / len(videos)
 
 
+def disclosure_hits(text: str) -> list[str]:
+    """Ad/sponsorship disclosure phrases found in the text (e.g. '#광고', '제품 제공')."""
+    hits = []
+    for p in SPONSOR_PATTERNS:
+        m = re.search(p, text or "", re.IGNORECASE)
+        if m and m.group(0) not in hits:
+            hits.append(m.group(0))
+    return hits
+
+
+def matched_terms(video: dict, terms: list[str]) -> list[str]:
+    """Brand terms that appear in the title, description or tags (case-insensitive)."""
+    text = (video["title"] + "\n" + video["description"] + "\n" + " ".join(video.get("tags", []))).lower()
+    return [t for t in terms if t.lower() in text]
+
+
 def public_emails(text: str) -> list[str]:
     """Emails the creator published in their own channel description."""
     return sorted(set(EMAIL_RE.findall(text or "")))

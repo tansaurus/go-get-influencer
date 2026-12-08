@@ -3,8 +3,9 @@
 - SheetReviewStore: a Google Sheet tab shared by the whole team (survives app redeploys).
 - LocalReviewStore: a JSON file on the machine running the app (fallback, and for demo data).
 
-Sheet layout (tab "reviews", header row created automatically):
-  channel_id | channel | status | memo | updated_by | updated_at
+Sheet layout (header row created automatically):
+  tab "reviews":          channel_id | channel | status | memo | updated_by | updated_at
+  tab "mention_reviews":  video_id   | video   | status | memo | updated_by | updated_at
 """
 from __future__ import annotations
 
@@ -13,13 +14,16 @@ from pathlib import Path
 
 HEADER = ["channel_id", "channel", "status", "memo", "updated_by", "updated_at"]
 TAB = "reviews"
+MENTION_HEADER = ["video_id", "video", "status", "memo", "updated_by", "updated_at"]
+MENTION_TAB = "mention_reviews"
 
 
 class LocalReviewStore:
     kind = "local"
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, name_field: str = "channel"):
         self.path = Path(path)
+        self.name_field = name_field
 
     def load(self) -> dict[str, dict]:
         if not self.path.exists():
@@ -28,7 +32,7 @@ class LocalReviewStore:
 
     def save(self, cid: str, channel: str, status: str, memo: str, updated_by: str, updated_at: str) -> None:
         data = self.load()
-        data[cid] = {"channel": channel, "status": status, "memo": memo,
+        data[cid] = {self.name_field: channel, "status": status, "memo": memo,
                      "updated_by": updated_by, "updated_at": updated_at}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -37,31 +41,34 @@ class LocalReviewStore:
 class SheetReviewStore:
     kind = "sheet"
 
-    def __init__(self, worksheet):
+    def __init__(self, worksheet, header: list[str] = HEADER):
         self.ws = worksheet
+        self.header = header
         if not self.ws.get_all_values():
-            self.ws.update([HEADER], "A1", raw=True)
+            self.ws.update([header], "A1", raw=True)
 
     @classmethod
-    def connect(cls, service_account_info: dict, sheet: str) -> "SheetReviewStore":
+    def connect(cls, service_account_info: dict, sheet: str, tab: str = TAB,
+                header: list[str] = HEADER) -> "SheetReviewStore":
         import gspread
 
         gc = gspread.service_account_from_dict(service_account_info)
         sh = gc.open_by_url(sheet) if sheet.startswith("http") else gc.open_by_key(sheet)
         try:
-            ws = sh.worksheet(TAB)
+            ws = sh.worksheet(tab)
         except gspread.exceptions.WorksheetNotFound:
-            ws = sh.add_worksheet(title=TAB, rows=500, cols=len(HEADER))
-        return cls(ws)
+            ws = sh.add_worksheet(title=tab, rows=500, cols=len(header))
+        return cls(ws, header)
 
     def load(self) -> dict[str, dict]:
         rows = self.ws.get_all_values()
         out: dict[str, dict] = {}
         for row in rows[1:]:
-            row = row + [""] * (len(HEADER) - len(row))
-            rec = dict(zip(HEADER, row))
-            if rec["channel_id"]:
-                out[rec.pop("channel_id")] = rec
+            row = row + [""] * (len(self.header) - len(row))
+            rec = dict(zip(self.header, row))
+            key = rec.pop(self.header[0])
+            if key:
+                out[key] = rec
         return out
 
     def save(self, cid: str, channel: str, status: str, memo: str, updated_by: str, updated_at: str) -> None:

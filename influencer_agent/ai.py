@@ -81,6 +81,18 @@ class MatchResult(BaseModel):
     email: EmailDraft
 
 
+class MentionCheck(BaseModel):
+    about_brand: bool = Field(description="영상이 실제로 우리 브랜드(제품)를 다루면 true. 이름만 겹치는 다른 것이면 false")
+    product_ids: list[str] = Field(description="언급된 우리 제품의 id (our_products 목록에 있는 것만, 확실한 것만)")
+    other_products: list[str] = Field(description="목록에 없지만 언급된 우리 브랜드 제품명")
+    mention_type: str = Field(description="단독 리뷰 / 여러 제품 비교 / 하울·구매품 / 루틴 속 사용 / 짧은 언급 / 기타 중 하나")
+    sentiment: str = Field(description="우리 제품에 대한 태도: 긍정 / 중립 / 부정 / 혼합 중 하나")
+    summary: str = Field(description="우리 제품을 어떻게 이야기하는지 1~2문장")
+    audience_reaction: str = Field(description="댓글에서 우리 제품에 대한 반응 1문장, 관련 댓글이 없으면 '관련 댓글 없음'")
+    sponsorship_evidence: str = Field(
+        description="제목·설명에 광고·협찬·제품 제공 표시가 있으면 그 문구를 인용, 없으면 '표시 없음'")
+
+
 # ---- client -----------------------------------------------------------------
 
 class Analyzer:
@@ -190,3 +202,31 @@ class Analyzer:
 - 보상 조건·금액은 약속하지 말고 '[조건 협의]'로 남기세요.
 - 이 메일은 담당자가 검토 후 직접 발송합니다."""
         return self._parse(prompt, MatchResult)
+
+    # brand-mention check (one cheap call per new mention video)
+    def check_mention(self, video: dict, brand_terms: list[str], products: list[dict],
+                      comments: list[str]) -> MentionCheck:
+        catalog = [{"id": p["id"], "brand": p["brand"], "name": p["name"], "name_en": p.get("name_en", "")}
+                   for p in products]
+        comment_lines = "\n".join(f"- {c[:300]}" for c in comments)
+        prompt = f"""우리 브랜드({', '.join(brand_terms)})가 언급된 것으로 보이는 유튜브 영상입니다.
+
+<video>
+채널: {video['channel']}
+제목: {video['title']}
+설명: {video['description'][:2500]}
+태그: {', '.join(video.get('tags', [])[:30])}
+</video>
+
+<viewer_comments>
+{comment_lines or '(댓글 없음)'}
+</viewer_comments>
+
+<our_products>
+{json.dumps(catalog, ensure_ascii=False)}
+</our_products>
+
+1) 이 영상이 실제로 우리 브랜드 제품을 다루는지 판단하세요 (이름만 비슷한 다른 것인지 구분).
+2) 어떤 제품을 어떤 방식·태도로 이야기하는지 정리하세요. 영상 속 음성은 볼 수 없으니 제목·설명·댓글 근거만 쓰세요.
+3) 광고·협찬·제품 제공 표시가 있는지 문구를 그대로 인용하세요."""
+        return self._parse(prompt, MentionCheck, max_tokens=4000)

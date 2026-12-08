@@ -102,7 +102,9 @@ def discover(ctx: Context) -> int:
                            ).strftime("%Y-%m-%dT%H:%M:%SZ")
 
         # 1) search (100 quota units each)
-        candidate_ids: list[str] = []
+        # channels that already mentioned us without an ad label go first (warm leads)
+        fans = organic_channel_ids(store)
+        candidate_ids: list[str] = list(fans)
         for q in s["queries"]:
             for cid in ctx.yt.search_channel_ids(q["keyword"], published_after, s["max_results_per_query"],
                                                  q.get("language"), q.get("region")):
@@ -133,7 +135,7 @@ def discover(ctx: Context) -> int:
             survivors.append((ch, videos))
 
         # rank by engagement and cap paid AI calls per run
-        survivors.sort(key=lambda cv: metrics.engagement_rate(cv[1]), reverse=True)
+        survivors.sort(key=lambda cv: (cv[0]["id"] in fans, metrics.engagement_rate(cv[1])), reverse=True)
         over = survivors[a["max_ai_analyses_per_run"]:]
         survivors = survivors[: a["max_ai_analyses_per_run"]]
         if over:
@@ -164,6 +166,7 @@ def discover(ctx: Context) -> int:
                 "sponsored_ratio": metrics.sponsored_ratio(videos),
                 "public_emails": metrics.public_emails(ch["description"]),
                 "recent_titles": [v["title"] for v in videos[:5]],
+                "organic_mentions": fans.get(ch["id"], 0),
                 "analyzed_at": now_kst_iso(),
                 **analysis.model_dump(),
             }
@@ -222,6 +225,153 @@ def morning_check(ctx: Context) -> int:
     else:
         print(f"morning-check: already reported {len(run['found'])} candidate(s) at {run.get('reported_at')}")
     return 0
+
+
+# ---- brand mentions ---------------------------------------------------------
+
+ORGANIC = "자발적 언급 (추정)"
+DISCLOSED = "광고 표기 있음"
+OURS = "우리 협찬 채널"
+
+
+def sponsorship_label(video: dict, cfg: dict) -> tuple[str, list[str]]:
+    """Free, rule-based: our sponsor list > YouTube's paid-promotion flag > disclosure text."""
+    hits = metrics.disclosure_hits(video["title"] + "\n" + video["description"])
+    if video["paid_placement"]:
+        hits = ["유튜브 '유료 광고 포함' 표시"] + hits
+    if video["channel_id"] in set(cfg.get("known_sponsored_channel_ids") or []):
+        return OURS, hits
+    return (DISCLOSED if hits else ORGANIC), hits
+
+
+def _is_official(video: dict, cfg: dict) -> bool:
+    if video["channel_id"] in set(cfg.get("official_channel_ids") or []):
+        return True
+    name = video["channel"].lower().replace(" ", "")
+    return any(t.lower().replace(" ", "") in name for t in cfg["brand_terms"])
+
+
+def organic_channel_ids(store: Store) -> dict[str, int]:
+    """Channels that mentioned us without an ad label -> number of such videos."""
+    out: Counter = Counter()
+    for m in store.data["mentions"].values():
+        if m["sponsorship"] == ORGANIC and (m.get("ai") or {}).get("about_brand", True):
+            out[m["channel_id"]] += 1
+    return dict(out)
+
+
+def mentions(ctx: Context) -> int:
+    """Find videos that mention our brands; label paid vs. organic; report to Slack."""
+    cfg, store = ctx.cfg["mentions"], ctx.store
+    run = store.start_mention_run()
+    store.save()
+    stats = {"videos_checked": 0, "found": 0, "organic": 0, "rejected": Counter()}
+    try:
+        published_after = (datetime.now(timezone.utc) - timedelta(days=cfg["lookback_days"])
+                           ).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ids: list[str] = []
+        for q in cfg["queries"]:
+            for vid in ctx.yt.search_video_ids(q["keyword"], published_after, cfg["max_results_per_query"],
+                                               q.get("language"), q.get("region")):
+                if vid not in ids:
+                    ids.append(vid)
+        new_ids = [v for v in ids if v not in store.data["mention_seen"]]
+        if len(ids) > len(new_ids):
+            stats["rejected"]["이미 확인한 영상"] += len(ids) - len(new_ids)
+        videos = ctx.yt.get_videos(new_ids)
+
+        candidates, new_seen = [], {}
+        for v in videos.values():
+            stats["videos_checked"] += 1
+            terms = metrics.matched_terms(v, cfg["brand_terms"])
+            if not terms:
+                reason = "제목·설명에 브랜드명 없음"
+            elif _is_official(v, cfg):
+                reason = "브랜드 공식 채널"
+            else:
+                reason = None
+            if reason:
+                stats["rejected"][reason] += 1
+                new_seen[v["id"]] = reason
+                continue
+            v["matched_terms"] = terms
+            candidates.append(v)
+
+        channels = ctx.yt.get_channels(sorted({v["channel_id"] for v in candidates}))
+        candidates.sort(key=lambda v: v["views"], reverse=True)
+        found = []
+        for i, v in enumerate(candidates):
+            ch = channels.get(v["channel_id"], {})
+            label, evidence = sponsorship_label(v, cfg)
+            rec = {
+                "video_id": v["id"], "title": v["title"], "url": f"https://www.youtube.com/watch?v={v['id']}",
+                "channel_id": v["channel_id"], "channel": v["channel"],
+                "subscribers": ch.get("subscribers"), "tier": metrics.tier(ch.get("subscribers")),
+                "country": ch.get("country", ""), "published_at": v["published_at"],
+                "views": v["views"], "likes": v["likes"], "comments": v["comments"],
+                "matched_terms": v["matched_terms"], "sponsorship": label, "disclosure": evidence,
+                "paid_placement": v["paid_placement"], "found_at": now_kst_iso(), "ai": None,
+            }
+            if cfg.get("ai_check") and i < cfg["max_ai_checks_per_run"]:
+                comments = ctx.yt.get_comments(v["id"], cfg["comments_per_video"])
+                try:
+                    check = ctx.ai.check_mention(v, cfg["brand_terms"], ctx.products, comments)
+                except AIRefusal:
+                    check = None
+                if check is not None:
+                    if not check.about_brand:
+                        stats["rejected"]["AI: 우리 브랜드와 무관"] += 1
+                        new_seen[v["id"]] = "not_brand"
+                        continue
+                    known = {p["id"] for p in ctx.products}
+                    rec["ai"] = check.model_dump()
+                    rec["ai"]["product_ids"] = [p for p in check.product_ids if p in known]
+            new_seen[v["id"]] = "mention"
+            found.append(rec)
+
+        # write only after every paid step succeeded, so a failed run is simply retried next time
+        for vid, result in new_seen.items():
+            store.data["mention_seen"][vid] = {"date": today_kst(), "result": result}
+        for rec in found:
+            store.data["mentions"][rec["video_id"]] = rec
+
+        # refresh view counts of recent mentions (1 quota unit per 50 videos)
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=cfg["refresh_stats_days"])).isoformat()
+        recent = [m["video_id"] for m in store.data["mentions"].values()
+                  if m["published_at"] >= cutoff[:19] and m["video_id"] not in {r["video_id"] for r in found}]
+        for vid, fresh in ctx.yt.get_videos(recent).items():
+            store.data["mentions"][vid].update(views=fresh["views"], likes=fresh["likes"],
+                                               comments=fresh["comments"], stats_updated_at=now_kst_iso())
+
+        stats["found"] = len(found)
+        stats["organic"] = sum(1 for r in found if r["sponsorship"] == ORGANIC)
+        stats["youtube_quota"] = ctx.yt.quota_used
+        stats.update(_ai_stats(ctx))
+        stats["rejected"] = dict(stats["rejected"])
+        run.update(status="found" if found else "no_candidates", stats=stats,
+                   found=[r["video_id"] for r in found], finished_at=now_kst_iso())
+        store.save()
+        if found:
+            ctx.slack.new_mentions(found, stats, {p["id"]: p for p in ctx.products})
+        else:
+            ctx.slack.no_mentions(run["date"], stats)
+        run["reported_at"] = now_kst_iso()
+        store.save()
+        print(f"mentions: {run['status']} | {stats}")
+        return 0
+    except Exception as e:
+        stats["rejected"] = dict(stats["rejected"])
+        stats.update(_ai_stats(ctx))
+        if ctx._yt is not None:
+            stats["youtube_quota"] = ctx.yt.quota_used
+        run.update(status="failed", stats=stats, error=f"{type(e).__name__}: {e}", finished_at=now_kst_iso())
+        store.save()
+        traceback.print_exc()
+        try:  # no 09:00 check for this job, so say it right away
+            ctx.slack.mention_failure(run["date"], run["error"])
+        except Exception:
+            traceback.print_exc()
+        return 1
 
 
 # ---- vibe steps 2 and 4 ----------------------------------------------------

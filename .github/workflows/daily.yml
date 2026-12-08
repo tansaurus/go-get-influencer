@@ -2,16 +2,17 @@ name: influencer-agent
 
 on:
   # 테스트 단계: 자동 실행 꺼 둠. Actions 탭 → Run workflow 버튼으로만 실행.
-  # 운영으로 바꿀 때 아래 세 줄의 주석(#)을 지우면 매일 06:00 탐색 / 09:00 점검이 다시 켜짐.
+  # 운영으로 바꿀 때 아래 네 줄의 주석(#)을 지우면 매일 05:30 언급 확인 / 06:00 탐색 / 09:00 점검이 켜짐.
   # schedule:
+  #   - cron: "30 20 * * *"  # 05:30 KST  -> mentions (먼저 돌아야 자발적 언급 채널이 탐색 후보에 들어감)
   #   - cron: "0 21 * * *"   # 06:00 KST  -> discover
   #   - cron: "0 0 * * *"    # 09:00 KST  -> morning-check
   workflow_dispatch:
     inputs:
       command:
-        description: "실행할 작업"
+        description: "실행할 작업 (mentions = 브랜드 언급 모니터링)"
         type: choice
-        options: [discover, morning-check, group, reclassify]
+        options: [discover, mentions, morning-check, group, reclassify]
         default: discover
 
 permissions:
@@ -40,6 +41,8 @@ jobs:
             echo "name=${{ inputs.command }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 21 * * *" ]; then
             echo "name=discover" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 20 * * *" ]; then
+            echo "name=mentions" >> "$GITHUB_OUTPUT"
           else
             echo "name=morning-check" >> "$GITHUB_OUTPUT"
           fi

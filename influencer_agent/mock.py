@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from .ai import (EmailDraft, GroupingResult, InfluencerAnalysis, MatchResult, ProductPick,
+from .ai import (EmailDraft, GroupingResult, InfluencerAnalysis, MatchResult, MentionCheck, ProductPick,
                  ProposedGroup, ReviewedProduct, VibeLabel)
 
 _NOW = datetime.now(timezone.utc)
@@ -51,6 +51,33 @@ class MockYouTube:
                          "views": v, "likes": int(v * 0.04), "comments": int(v * 0.004)})
         return vids
 
+    # brand mentions: (id, channel_id, channel, title, description, paid flag)
+    _MENTIONS = [
+        ("vid_organic", "UC_mock_mom", "Mock Mom", "겨울 보습템 정리 | 밀크터치 크림 3주 써 봄",
+         "내돈내산으로 산 밀크터치 크림 후기입니다.", False),
+        ("vid_ad", "UC_mock_glow", "Mock Glow", "Milk Touch primer try-on",
+         "#ad Thanks to milktouch for sending this.", None),
+        ("vid_paid", "UC_mock_calm", "Mock Calm", "Night routine ft. milktouch", "My routine.", True),
+        ("vid_official", "UC_mock_brand", "밀크터치 MILKTOUCH", "밀크터치 신제품 소개", "공식 채널", False),
+        ("vid_unrelated", "UC_mock_game", "Mock Game", "Boss fight guide", "nothing here", False),
+        ("vid_bread", "UC_mock_bake", "Mock Bakery", "Milk touch bread recipe", "soft milk touch bread", False),
+    ]
+
+    def search_video_ids(self, keyword, published_after, max_results=50, lang=None, region=None):
+        self.quota_used += 100
+        return [m[0] for m in self._MENTIONS]
+
+    def get_videos(self, ids):
+        self.quota_used += 1
+        out = {}
+        for i, (vid, cid, ch, title, desc, paid) in enumerate(self._MENTIONS):
+            if vid in ids:
+                out[vid] = {"id": vid, "title": title, "description": desc, "tags": [], "channel_id": cid,
+                            "channel": ch, "published_at": (_NOW - timedelta(days=i % 3)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            "language": "", "views": 1000 * (6 - i), "likes": 50, "comments": 5,
+                            "paid_placement": paid}
+        return out
+
     def get_comments(self, video_id, n=50):
         self.quota_used += 1
         return ["My skin is so dry in winter, what do you use?", "Love this calm vibe",
@@ -89,6 +116,15 @@ class MockAnalyzer:
     def classify(self, description, taxonomy):
         self._count()
         return VibeLabel(label=taxonomy["groups"][0]["name"], confidence=0.6, reason="(mock)")
+
+    def check_mention(self, video, brand_terms, products, comments):
+        self._count()
+        bread = "bread" in video["title"].lower()
+        return MentionCheck(
+            about_brand=not bread, product_ids=[] if bread else [products[0]["id"], "not_a_real_id"],
+            other_products=[], mention_type="단독 리뷰", sentiment="긍정",
+            summary=f"(mock) {video['channel']}이(가) 제품 사용감을 소개함", audience_reaction="(mock) 구매 문의 댓글",
+            sponsorship_evidence="표시 없음")
 
     def match_and_draft(self, record, products, sender):
         self._count()

@@ -16,13 +16,19 @@ import pandas as pd
 import streamlit as st
 import yaml
 
-from review_store import LocalReviewStore, SheetReviewStore
+from review_store import MENTION_HEADER, MENTION_TAB, TAB, LocalReviewStore, SheetReviewStore
 
 ROOT = Path(__file__).parent
 STATE = ROOT / os.environ.get("STATE_PATH", "data/state.json")
 DEMO_STATE = ROOT / "data/demo_state.json"
 LOCAL_REVIEW = ROOT / "data/review.json"
 DEMO_REVIEW = ROOT / "data/demo_review.json"
+LOCAL_MENTION_REVIEW = ROOT / "data/mention_review.json"
+DEMO_MENTION_REVIEW = ROOT / "data/demo_mention_review.json"
+MENTION_STATUSES = ["신규", "확인함", "감사 연락 예정", "연락함", "협업 제안", "무관·제외"]
+SPONSOR_ORDER = ["자발적 언급 (추정)", "광고 표기 있음", "우리 협찬 채널"]
+SPONSOR_TEXT = {"자발적 언급 (추정)": "🌱 자발적 언급 (추정)", "광고 표기 있음": "💰 광고 표기 있음",
+                "우리 협찬 채널": "🤝 우리 협찬 채널"}
 KST = timezone(timedelta(hours=9))
 
 BLUE = "#257de0"     # single-series mark color (reference palette slot 1)
@@ -81,20 +87,24 @@ def sheet_config() -> tuple[dict | None, str | None]:
 
 
 @st.cache_resource(show_spinner="구글시트에 연결하는 중…")
-def connect_sheet(sheet: str, _info: dict) -> SheetReviewStore:
+def connect_sheet(sheet: str, tab: str, _info: dict) -> SheetReviewStore:
+    if tab == MENTION_TAB:
+        return SheetReviewStore.connect(_info, sheet, MENTION_TAB, MENTION_HEADER)
     return SheetReviewStore.connect(_info, sheet)
 
 
-def get_store(demo: bool):
+def get_store(demo: bool, mentions: bool = False):
+    local = LocalReviewStore(DEMO_MENTION_REVIEW if demo else LOCAL_MENTION_REVIEW, "video") if mentions \
+        else LocalReviewStore(DEMO_REVIEW if demo else LOCAL_REVIEW)
     if demo:  # demo reviews never go to the team's sheet
-        return LocalReviewStore(DEMO_REVIEW), None
+        return local, None
     info, sheet = sheet_config()
     if not sheet:
-        return LocalReviewStore(LOCAL_REVIEW), None
+        return local, None
     try:
-        return connect_sheet(sheet, info), None
+        return connect_sheet(sheet, MENTION_TAB if mentions else TAB, info), None
     except Exception as e:
-        return LocalReviewStore(LOCAL_REVIEW), f"구글시트 연결 실패: {type(e).__name__}: {e}"
+        return local, f"구글시트 연결 실패: {type(e).__name__}: {e}"
 
 
 @st.cache_data(ttl=30, show_spinner=False)  # short TTL: picks up teammates' edits, stays under Sheets read quota
@@ -155,7 +165,7 @@ def hbar(counts: list[tuple[str, int]], title: str, unit: str = "인플루언서
                     axis=alt.Axis(grid=False, labelLimit=280)),
             tooltip=[alt.Tooltip("항목:N"), alt.Tooltip(f"{unit}:Q")],
         )
-        .properties(height=60 + 26 * len(df))
+        .properties(height=alt.Step(28))  # fixed row height, so short lists don't get squashed
     )
     st.altair_chart(chart, width="stretch")
 
@@ -217,6 +227,10 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
     m[4].metric("협찬 표시 비율", f"{rec.get('sponsored_ratio', 0):.0%}")
 
     st.markdown(" ".join(f"`#{k}`" for k in rec.get("keywords", [])) or "키워드 없음")
+    fan = sum(1 for m in state.get("mentions", {}).values()
+              if m["channel_id"] == cid and m["sponsorship"] == "자발적 언급 (추정)")
+    if fan:
+        st.success(f"광고 표기 없이 우리 브랜드를 언급한 영상이 {fan}건 있는 채널입니다 (브랜드 언급 화면 참고).", icon="🌱")
 
     left, right = st.columns([3, 2])
     with left:
@@ -286,10 +300,237 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
             st.caption(f"마지막 수정 {rv['updated_at'][:16].replace('T', ' ')}{who}")
 
 
+# ---- brand mentions page ------------------------------------------------------
+
+def daily_bar(dates: pd.Series, title: str):
+    """Mentions per publish day over the selected window (single series, no legend)."""
+    if dates.empty:
+        st.caption(f"{title}: 데이터 없음")
+        return
+    counts = dates.value_counts()
+    days = pd.date_range(min(dates), max(dates), freq="D")
+    df = pd.DataFrame({"날짜": days, "언급 영상": [int(counts.get(d.strftime("%Y-%m-%d"), 0)) for d in days]})
+    chart = (
+        alt.Chart(df, title=title)
+        .mark_bar(color=BLUE, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
+        .encode(
+            x=alt.X("날짜:T", title=None, axis=alt.Axis(format="%m/%d", grid=False, labelAngle=0)),
+            y=alt.Y("언급 영상:Q", title=None, axis=_axis(tickMinStep=1, format="d")),
+            tooltip=[alt.Tooltip("날짜:T", format="%Y-%m-%d"), alt.Tooltip("언급 영상:Q")],
+        )
+        .properties(height=220)
+    )
+    st.altair_chart(chart, width="stretch")
+
+
+def mention_frame(state: dict, review: dict, products: dict) -> pd.DataFrame:
+    rows = []
+    for vid, m in state.get("mentions", {}).items():
+        ai = m.get("ai") or {}
+        prods = [products.get(p, {}).get("name", p) for p in ai.get("product_ids", [])] + ai.get("other_products", [])
+        rows.append({
+            "id": vid,
+            "영상": m["title"],
+            "채널": m["channel"],
+            "channel_id": m["channel_id"],
+            "규모": m.get("tier", "비공개"),
+            "구독자": m.get("subscribers") or 0,
+            "조회수": m.get("views", 0),
+            "구분": m["sponsorship"],
+            "감정": ai.get("sentiment") or "AI 확인 안 함",
+            "유형": ai.get("mention_type") or "-",
+            "제품": prods,
+            "게시일": (m.get("published_at") or "")[:10],
+            "확인일": (m.get("found_at") or "")[:10],
+            "상태": review.get(vid, {}).get("status", "신규"),
+            "분석된 인플루언서": m["channel_id"] in state.get("influencers", {}),
+        })
+    return pd.DataFrame(rows)
+
+
+def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict, demo: bool, store):
+    ai = m.get("ai") or {}
+    st.subheader(m["title"])
+    st.markdown(("데모 데이터라 영상 링크가 없습니다." if demo else f"[유튜브에서 영상 보기]({m['url']})")
+                + f"  ·  게시 {m.get('published_at', '')[:10]}  ·  채널 **{m['channel']}**")
+    c = st.columns(4)
+    c[0].metric("조회수", f"{m.get('views', 0):,}")
+    c[1].metric("좋아요", f"{m.get('likes', 0):,}")
+    c[2].metric("채널 규모", f"{m.get('tier', '비공개')}")
+    c[3].metric("구독자", f"{m['subscribers']:,}" if m.get("subscribers") is not None else "비공개")
+
+    left, right = st.columns([3, 2])
+    with left:
+        st.markdown(f"**협찬 구분: {SPONSOR_TEXT.get(m['sponsorship'], m['sponsorship'])}**")
+        if m.get("disclosure"):
+            st.caption("근거: " + ", ".join(m["disclosure"]))
+        else:
+            st.caption("제목·설명에 광고 표시가 없고 유튜브 '유료 광고 포함' 표시도 없습니다. "
+                       "영상 속 음성 고지는 확인할 수 없으니 필요하면 직접 확인하세요.")
+        if ai:
+            st.markdown(f"**AI 요약** ({ai.get('sentiment', '')} · {ai.get('mention_type', '')})")
+            st.write(ai.get("summary", ""))
+            st.markdown(f"**시청자 반응:** {ai.get('audience_reaction', '')}")
+            prods = [products.get(p, {}).get("name", p) for p in ai.get("product_ids", [])] + ai.get("other_products", [])
+            st.markdown("**언급된 제품:** " + (", ".join(prods) or "특정 안 됨"))
+            if ai.get("sponsorship_evidence") and ai["sponsorship_evidence"] != "표시 없음":
+                st.caption(f"AI가 찾은 협찬 관련 문구: {ai['sponsorship_evidence']}")
+        else:
+            st.caption("AI 확인을 하지 않은 영상입니다 (실행당 한도 초과 등).")
+        st.caption("검색에 걸린 브랜드명: " + ", ".join(m.get("matched_terms", [])))
+        others = [o for k, o in state.get("mentions", {}).items() if o["channel_id"] == m["channel_id"] and k != vid]
+        if others:
+            st.markdown(f"**이 채널의 다른 언급 {len(others)}건**")
+            for o in sorted(others, key=lambda o: o.get("published_at", ""), reverse=True)[:5]:
+                st.markdown(f"- {o.get('published_at', '')[:10]} {o['title']} ({o['sponsorship']})")
+        if m["channel_id"] in state.get("influencers", {}):
+            st.info("이 채널은 인플루언서 탐색에서도 분석됐습니다. 왼쪽 '화면'에서 인플루언서 탐색을 열어 보세요.", icon="🔗")
+
+    with right:
+        st.markdown("**대응 상태**")
+        rv = review.get(vid, {})
+        cur = rv.get("status") if rv.get("status") in MENTION_STATUSES else "신규"
+        with st.form(f"mreview_{vid}"):
+            status = st.selectbox("상태", MENTION_STATUSES, index=MENTION_STATUSES.index(cur))
+            memo = st.text_area("메모", rv.get("memo", ""), placeholder="예: 감사 DM 보냄, 다음 신제품 시딩 후보")
+            author = st.text_input("작성자", current_user_email() or st.session_state.get("author", ""),
+                                   placeholder="이름 또는 이메일")
+            if st.form_submit_button("저장"):
+                st.session_state["author"] = author
+                try:
+                    store.save(vid, m["title"][:100], status, memo, author,
+                               datetime.now(KST).isoformat(timespec="seconds"))
+                except Exception as e:
+                    st.error(f"저장하지 못했습니다: {type(e).__name__}: {e}")
+                else:
+                    load_reviews.clear()
+                    st.toast("저장했습니다.", icon="✅")
+                    st.rerun()
+        if rv.get("updated_at"):
+            who = f" · {rv['updated_by']}" if rv.get("updated_by") else ""
+            st.caption(f"마지막 수정 {rv['updated_at'][:16].replace('T', ' ')}{who}")
+
+
+def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
+    st.title("브랜드 언급 모니터링")
+    st.caption("유튜브에서 우리 브랜드를 언급한 영상을 찾아, 광고 표시가 없는 자발적 언급과 협찬 영상을 나눠 봅니다.")
+    if demo:
+        st.warning("가상의 데모 데이터입니다. 실제 영상이 아닙니다.", icon="🧪")
+    df = mention_frame(state, review, products)
+    if df.empty:
+        st.info("아직 찾은 언급 영상이 없습니다. GitHub Actions에서 mentions 작업을 실행하면 여기에 쌓입니다.")
+        return
+
+    f = st.columns([2, 2, 2, 2, 2])
+    period = f[0].selectbox("게시일", ["최근 7일", "최근 30일", "전체"], index=1)
+    sel_kind = f[1].multiselect("협찬 구분", SPONSOR_ORDER)
+    sel_sent = f[2].multiselect("감정", sorted(df["감정"].unique()))
+    sel_prod = f[3].multiselect("제품", sorted({p for lst in df["제품"] for p in lst}))
+    sel_status = f[4].multiselect("대응 상태", MENTION_STATUSES)
+    query = st.text_input("검색", placeholder="영상 제목, 채널명")
+
+    view = df.copy()
+    if period != "전체":
+        days = 7 if period == "최근 7일" else 30
+        view = view[view["게시일"] >= (datetime.now(KST) - timedelta(days=days)).strftime("%Y-%m-%d")]
+    if sel_kind:
+        view = view[view["구분"].isin(sel_kind)]
+    if sel_sent:
+        view = view[view["감정"].isin(sel_sent)]
+    if sel_prod:
+        view = view[view["제품"].apply(lambda ps: any(p in ps for p in sel_prod))]
+    if sel_status:
+        view = view[view["상태"].isin(sel_status)]
+    if query:
+        q = query.strip().lower()
+        view = view[view["영상"].str.lower().str.contains(q, regex=False) | view["채널"].str.lower().str.contains(q, regex=False)]
+    st.caption(f"전체 {len(df)}건 중 {len(view)}건 표시")
+
+    t_over, t_videos, t_channels, t_runs = st.tabs(["개요", "언급 영상", "언급한 채널", "실행 기록"])
+    organic = view[view["구분"] == SPONSOR_ORDER[0]]
+    with t_over:
+        checked = view[view["감정"] != "AI 확인 안 함"]
+        k = st.columns(4)
+        k[0].metric("언급 영상", f"{len(view)}건")
+        k[1].metric("자발적 언급 (추정)", f"{len(organic)}건")
+        k[2].metric("언급 영상 총 조회수", f"{int(view['조회수'].sum()):,}")
+        k[3].metric("긍정 비율", f"{(checked['감정'] == '긍정').mean():.0%}" if len(checked) else "-",
+                    help="AI가 확인한 영상 중 우리 제품을 긍정적으로 이야기한 비율")
+        runs = state.get("mention_runs", [])
+        if runs:
+            last = runs[-1]
+            icon, label = RUN_STATUS.get(last["status"], ("❔", last["status"]))
+            label = {"found": "새 언급을 찾아 Slack에 보고함", "no_candidates": "새 언급 없음"}.get(last["status"], label)
+            st.markdown(f"**마지막 확인** {last.get('started_at', last['date'])[:16].replace('T', ' ')} · {icon} {label}")
+            if last.get("error"):
+                st.error(last["error"])
+        daily_bar(view["게시일"], "게시일별 언급 영상 수")
+        c1, c2 = st.columns(2)
+        with c1:
+            hbar([(k_, int(v)) for k_, v in view["구분"].value_counts().items()], "협찬 구분", unit="영상 수")
+            hbar(Counter(view["감정"]).most_common(), "우리 제품에 대한 태도", unit="영상 수")
+        with c2:
+            hbar(count_lists(view["제품"]), "언급된 제품", unit="영상 수")
+            hbar(Counter(view["유형"]).most_common(), "언급 방식", unit="영상 수")
+
+    with t_videos:
+        table = view[["게시일", "영상", "채널", "규모", "조회수", "구분", "감정", "제품", "상태"]].copy()
+        table["구분"] = table["구분"].map(lambda s: SPONSOR_TEXT.get(s, s))
+        ordered = view.sort_values("게시일", ascending=False)
+        table = table.loc[ordered.index]
+        event = st.dataframe(
+            table, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+            column_config={"조회수": st.column_config.NumberColumn(format="localized"),
+                           "영상": st.column_config.TextColumn(width="large"),
+                           "제품": st.column_config.ListColumn(width="medium")},
+        )
+        if event.selection.rows:
+            vid = ordered.iloc[event.selection.rows[0]]["id"]
+            st.divider()
+            mention_detail(vid, state["mentions"][vid], state, review, products, demo, store)
+        else:
+            st.caption("표에서 행을 선택하면 AI 요약과 대응 상태 입력란이 아래에 나타납니다.")
+
+    with t_channels:
+        st.caption("협찬 표시 없이 우리 브랜드를 언급한 채널입니다. 시딩·협업 1순위 후보로 볼 수 있어요. "
+                   "이 채널들은 인플루언서 탐색 실행 때 우선 분석됩니다.")
+        if organic.empty:
+            st.caption("해당 기간에 자발적 언급 채널이 없습니다.")
+        else:
+            ch = (organic.groupby(["channel_id", "채널"], as_index=False)
+                  .agg(언급_영상=("id", "count"), 조회수_합계=("조회수", "sum"), 최근_게시일=("게시일", "max"),
+                       규모=("규모", "first"), 구독자=("구독자", "max"), 분석됨=("분석된 인플루언서", "max"))
+                  .sort_values(["언급_영상", "조회수_합계"], ascending=False))
+            ch["분석됨"] = ch["분석됨"].map(lambda x: "✅ 인플루언서 분석 있음" if x else "")
+            st.dataframe(ch.drop(columns="channel_id").rename(columns={
+                "언급_영상": "자발적 언급 영상", "조회수_합계": "조회수 합계", "최근_게시일": "최근 언급"}),
+                hide_index=True, width="stretch",
+                column_config={"조회수 합계": st.column_config.NumberColumn(format="localized"),
+                               "구독자": st.column_config.NumberColumn(format="localized")})
+
+    with t_runs:
+        runs = state.get("mention_runs", [])
+        if not runs:
+            st.caption("실행 기록 없음")
+        else:
+            st.dataframe(pd.DataFrame([{
+                "날짜": r["date"],
+                "결과": " ".join(RUN_STATUS.get(r["status"], ("", r["status"]))),
+                "확인한 영상": r.get("stats", {}).get("videos_checked", 0),
+                "언급": r.get("stats", {}).get("found", 0),
+                "자발적": r.get("stats", {}).get("organic", 0),
+                "YouTube 할당량": r.get("stats", {}).get("youtube_quota", 0),
+                "AI 호출": r.get("stats", {}).get("ai_calls", 0),
+                "오류": r.get("error") or "",
+            } for r in reversed(runs)]), hide_index=True, width="stretch")
+
+
 # ---- page -------------------------------------------------------------------
 
 with st.sidebar:
-    st.header("🔎 인플루언서 탐색")
+    mode = st.radio("화면", ["인플루언서 탐색", "브랜드 언급"], horizontal=True)
+    mentions_mode = mode == "브랜드 언급"
+    st.header("📣 브랜드 언급" if mentions_mode else "🔎 인플루언서 탐색")
     has_real = STATE.exists()
     demo = st.toggle("데모 데이터 보기", value=not has_real,
                      help="실제 탐색 결과가 없을 때 화면 구성을 확인하는 가상 데이터입니다.")
@@ -297,7 +538,7 @@ with st.sidebar:
         st.cache_data.clear()
         st.rerun()
 
-    store, store_error = get_store(demo)
+    store, store_error = get_store(demo, mentions=mentions_mode)
     st.divider()
     st.caption("검토 상태·메모 저장 위치")
     if store.kind == "sheet":
@@ -310,7 +551,7 @@ with st.sidebar:
         st.error(store_error)
 
     # one-time move of reviews saved before the sheet was connected
-    if store.kind == "sheet" and LOCAL_REVIEW.exists():
+    if store.kind == "sheet" and not mentions_mode and LOCAL_REVIEW.exists():
         local = LocalReviewStore(LOCAL_REVIEW).load()
         if local and st.button(f"로컬 기록 {len(local)}건을 시트로 옮기기"):
             existing = store.load()
@@ -327,11 +568,15 @@ with st.sidebar:
 state_path = DEMO_STATE if demo else STATE
 state = read_json(state_path, {"influencers": {}, "runs": [], "subscriber_history": {}})
 try:
-    review = load_reviews(store, f"{store.kind}:{getattr(store, 'path', '')}")
+    review = load_reviews(store, f"{store.kind}:{getattr(store, 'path', '')}:{mode}")
 except Exception as e:
     st.error(f"검토 기록을 불러오지 못했습니다: {type(e).__name__}: {e}")
     review = {}
 products = load_products((ROOT / "products.yaml").stat().st_mtime)
+
+if mentions_mode:
+    mention_page(state, review, products, demo, store)
+    st.stop()
 
 st.title("인플루언서 탐색 대시보드")
 if demo:
