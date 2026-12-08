@@ -7,14 +7,27 @@ ai:
 
 search:
   published_within_days: 7  # 최근 N일 안에 올라온 영상 기준으로 채널 탐색
-  max_results_per_query: 25
-  # 검색 1회 = 할당량 100 (하루 10,000 무료). 쿼리 수 x 1회 실행/일 기준으로 넉넉함
+  # [2026-12-08 데이터 수집용으로 넓힘] 평소 값: max_results_per_query 25, 검색어 위 5개만
+  # 검색 1회 = 할당량 100 (하루 10,000 무료). 결과 수를 50으로 늘려도 할당량은 같음
+  # 지금 설정은 실행 1회에 약 1,500~1,800 → 하루 1~2회까지만
+  max_results_per_query: 50
   queries:
     - {keyword: "k-beauty skincare routine", language: en, region: US}
     - {keyword: "korean skincare review", language: en, region: US}
     - {keyword: "toner pad review", language: en, region: US}
     - {keyword: "韓国コスメ レビュー", language: ja, region: JP}
     - {keyword: "韓国スキンケア", language: ja, region: JP}
+    # 추가: 한국어 + 세 브랜드 제품과 맞는 주제 (모공·탄력·PDRN·패드·선케어·올리브영)
+    - {keyword: "스킨케어 루틴", language: ko, region: KR}
+    - {keyword: "모공 관리 루틴", language: ko, region: KR}
+    - {keyword: "올리브영 추천템", language: ko, region: KR}
+    - {keyword: "토너패드 추천", language: ko, region: KR}
+    - {keyword: "PDRN 앰플 후기", language: ko, region: KR}
+    - {keyword: "pore care routine", language: en, region: US}
+    - {keyword: "korean sunscreen review", language: en, region: US}
+    - {keyword: "olive young haul", language: en, region: US}
+    - {keyword: "毛穴ケア 韓国コスメ", language: ja, region: JP}
+    - {keyword: "オリーブヤング 購入品", language: ja, region: JP}
 
 filters:                     # AI를 부르기 전 무료 필터
   min_subscribers: 5000
@@ -26,13 +39,14 @@ filters:                     # AI를 부르기 전 무료 필터
   recheck_after_days: 15     # 필터에서 떨어진 채널을 다시 볼 때까지 기다리는 기간
   beauty_keywords: [skincare, skin care, makeup, beauty, serum, toner, cream, sunscreen,
                     moisturizer, cleanser, k-beauty, kbeauty, スキンケア, コスメ, 化粧水, 美容液,
-                    스킨케어, 화장품, 토너, 세럼, 크림, 선크림]
+                    스킨케어, 화장품, 토너, 세럼, 크림, 선크림,
+                    ampoule, toner pad, 앰플, 패드, 모공, 메이크업, 쿠션, 올리브영, 毛穴, 美容]
 
 analysis:
   recent_videos: 15
   videos_for_comments: 5     # 댓글을 가져올 최근 영상 수
   comments_per_video: 40
-  max_ai_analyses_per_run: 5 # 실행 1회당 AI 분석 상한 (비용 상한)
+  max_ai_analyses_per_run: 20 # 실행 1회당 AI 분석 상한 (비용 상한). [2026-12-08 수집용] 평소 값 5
 
 mentions:                    # 브랜드 언급 모니터링 (python -m influencer_agent mentions)
   lookback_days: 3           # 최근 N일 영상 검색 (며칠 걸러 실행해도 놓치지 않게 겹치게 둠)
