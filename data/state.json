@@ -2768,10 +2768,10 @@
     }
    ],
    "content_language": "ja",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "팬덤·인물 중심",
+   "vibe_confidence": 0.9,
+   "vibe_reason": "키스마이후트투 멤버인 아이돌이 진행하며 스태프와의 케미, 먹방·브이로그·여행 등 라이프스타일 콘텐츠가 섞여 있어 뷰티는 일부일 뿐 인물 매력 기반의 엔터테인먼트 성격이 강합니다. 시청층은 일본 여성 팬덤이고 댓글도 정보보다 인물과 일상에 대한 반응이 많습니다. 채널 소개는 '근거 있는 정보'를 내세우지만 전문가 자격이나 성분 분석, 직접 테스트를 근거로 한 설명은 서술에서 확인되지 않아 전문가·성분 신뢰형으로 보기에는 근거가 부족합니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -2893,10 +2893,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.88,
+   "vibe_reason": "숏폼 중심이고 밈, 유행 음악, 여행 브이로그를 섞은 가볍고 공감 가는 톤이며 댓글에서 10대 초중반 시청자가 두드러진다는 점이 트렌드 숏폼의 정의와 일치합니다. 바디케어, 향 관리, 여행 파우치 같은 실용 정보도 다루지만 포맷과 시청층의 특징이 더 뚜렷합니다. 협찬 영상과 프로모션 코드가 일부 있지만 판매가 주목적이라는 근거는 부족해 브랜드·스토어 운영으로 보기 어렵습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3041,10 +3041,10 @@
     }
    ],
    "content_language": "ja",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "색조 검증형",
+   "vibe_confidence": 0.88,
+   "vibe_reason": "프로 퍼스널컬러 진단사가 신제품 색조를 전색 스와치와 가격 정보로 검증하고, 블루베·이에베 등 퍼스널컬러별 추천을 제시한다는 점이 색조 검증형 정의(스와치, 퍼스널컬러, 피부톤별 매칭)에 가장 잘 맞는다. 숏폼 포맷과 10~20대 타깃은 트렌드 숏폼과 일부 겹치지만 챌린지·밈 같은 요소는 없고 실용적 검증이 중심이다. 시청자 댓글 근거는 제공되지 않아 반응 면은 확인하지 못했다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3270,10 +3270,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "루틴·팁 큐레이션",
+   "vibe_confidence": 0.88,
+   "vibe_reason": "영어로 진행하지만 기준표상 '언어 무관'에 해당합니다. 모닝/나이트/겨울 장벽 케어 루틴과 이중세안 Do/Don't, 5분 메이크업 같은 짧은 팁을 번호 목록으로 간결하게 전달하는 실용 정보형 채널입니다. 시청층이 10대~20대 초반으로 보이지만 챌린지·밈·감성 연출 같은 트렌드 숏폼 특징은 서술에 없어 트렌드 숏폼으로 보기엔 근거가 부족합니다. 전문가 자격이나 성분 분석, 직접 테스트에 대한 언급도 없습니다. 일부 광고 및 브랜드 협업이 있으나 판매가 주목적인 스토어 운영형은 아닙니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3423,10 +3423,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "성숙 피부·안티에이징",
+   "vibe_confidence": 0.82,
+   "vibe_reason": "35세 이후 안티에이징 스킨케어가 중심이고 30대 중후반 이상 여성을 타깃으로 하며, 'Is It Worth It?' 프레임으로 가성비와 효과를 따져 소개합니다. 할인코드 안내가 많아 구매 전환 성격이 있으나 채널 운영 주체가 브랜드나 스토어라는 근거는 없습니다. 패션·육아 영상은 부수적인 라이프스타일 요소로 보입니다. 다만 시청자 댓글 자료가 없어 연령대 반응은 확인하지 못했습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3547,10 +3547,10 @@
     }
    ],
    "content_language": "ko",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "팬덤·인물 중심",
+   "vibe_confidence": 0.88,
+   "vibe_reason": "아이브 멤버 가을의 개인 채널로, 목욕템·홈에스테틱·집밥·독서 등 라이프스타일 콘텐츠가 중심입니다. 팬덤(다이브·폴링이) 충성도가 높고 댓글 대부분이 팬 애정 표현이라 인물 자체의 매력이 핵심이며 뷰티는 라이프스타일의 일부로 다뤄집니다. 취향 큐레이션 톤은 있지만 루틴·팁 전달이 주목적은 아니어서 '루틴·팁 큐레이션'보다 '팬덤·인물 중심'이 더 적합합니다. 다만 일반 뷰티 소비자 반응 근거는 제한적입니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3659,10 +3659,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.82,
+   "vibe_reason": "'Day N' 시리즈와 글로우업 챌린지, 해시태그 중심의 가벼운 숏폼 포맷이 두드러지고, 댓글로 보아 10대 초반~10대 시청층이 두터워 정의와 부합합니다. 루틴·팁 큐레이션 요소도 일부 있으나 챌린지·시리즈 형식과 시청층 특성이 더 뚜렷합니다. 다만 채널 소개가 한 줄뿐이라 운영 의도나 전문성 근거는 부족해 확신도를 다소 낮췄습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3791,10 +3791,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.86,
+   "vibe_reason": "쇼츠 중심으로 챌린지, GRWM, 언박싱, 착용 테스트 같은 가볍고 친근한 '절친' 톤의 포맷을 쓰고, 댓글 시청층이 10~20대 여성 팬으로 보여 트렌드 숏폼 정의에 부합한다. 착용 테스트가 있어 색조 검증형과 겹칠 수 있으나 스와치나 피부톤별 매칭 같은 검증 근거는 서술에 없다. 협찬이 잦지만 브랜드가 직접 운영하는 채널은 아니다. 댓글 반응이 부자연스럽다는 근거도 없어 진정성 확인 필요로 보지 않는다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -3933,11 +3933,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.6,
+   "vibe_reason": "해외 10대~20대 초반 여성 팬덤층을 주 타깃으로 하며, 케이팝 아이돌 소재와 '한국인 베프' 콘셉트를 활용한 가볍고 친근한 숏폼 포맷이 중심입니다. 팁 공유 요소는 있으나 '루틴·팁 큐레이션'보다 트렌디한 소재와 팬덤 호기심 기반의 소통이 더 두드러집니다. 다만 건강 정보의 근거 부족을 지적하는 댓글이 있어 신뢰성 측면의 보완 검토가 필요하고, 서술만으로는 영상 포맷의 세부 내용을 확인하기 어려워 확신도는 중간 수준입니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -4080,10 +4080,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "색조 검증형",
+   "vibe_confidence": 0.9,
+   "vibe_reason": "반쪽 얼굴 비교 테스트와 8시간 웨어 테스트로 색조 제품을 실사용 검증하는 채널입니다. 댓글에서는 어두운 피부톤 기준의 쉐이드 매칭이 주요 관심사로 나타나 피부톤별 매칭 정의에도 부합합니다. 톤이 친근하고 가볍지만 핵심 포맷은 비교·검증이라 트렌드 숏폼보다 색조 검증형이 더 적합합니다. 시청층의 정확한 연령대는 근거가 부족해 판단하지 않았습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -4188,10 +4188,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "루틴·팁 큐레이션",
+   "vibe_confidence": 0.85,
+   "vibe_reason": "올리브영 어워즈 결과, 시즌 추천, 매장 방문 등 실용 정보를 밝고 친근한 톤으로 전달하는 영어권 채널이며, 구매 가이드로 활용되는 포맷이 정의의 '올리브영 추천, 제품 목록, 언어 무관'에 부합한다. 전문가·성분 분석이나 판매 목적의 근거는 서술에 없다. 다만 설명란이 비어 있어 협찬 여부와 시청자 반응은 확인할 수 없다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -4305,10 +4305,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "성숙 피부·안티에이징",
+   "vibe_confidence": 0.93,
+   "vibe_reason": "60대 후반 진행자가 성숙한 피부 관점에서 스킨케어와 K뷰티를 직접 써보고 평가하며, 타깃이 50대 이상 여성이라 '30대 후반~60대 이상 성숙 피부 시청자 대상' 정의에 부합합니다. 실험형 비교 영상이 있어 일부 전문가·성분 신뢰형 요소도 보이지만, 전문 자격이나 성분 분석에 대한 근거는 서술에 없고 핵심 정체성은 성숙 피부 시청층입니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -4453,10 +4453,10 @@
     }
    ],
    "content_language": "ko",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.82,
+   "vibe_reason": "샤워 루틴을 컬러·향기·컨셉 시리즈로 엮고 공간·소품 연출에 공을 들이는 감성 연출 중심 채널입니다. 댓글 말투와 학업 언급으로 10대 초중반 팬층이 두드러지는 것으로 보이며, 댓글에 일일이 답하는 친근한 소통 톤도 정의와 맞습니다. 다만 정확한 연령 통계는 확인되지 않아 확신도는 다소 낮췄습니다. 루틴을 다루지만 실용 정보 전달보다 컨셉 연출이 핵심이라 루틴·팁 큐레이션으로 보지 않았습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -4633,11 +4633,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "루틴·팁 큐레이션",
+   "vibe_confidence": 0.55,
+   "vibe_reason": "소프트글램·데일리 메이크업과 레이어링 팁을 숏폼과 초보자용 튜토리얼로 간결하게 전달하는 실용 정보 중심 채널로 보입니다. 딥톤 시청자를 겨냥한다는 점에서 색조 검증형과 일부 겹칩니다. 다만 서술에 스와치, 웨어 테스트, 피부톤별 매칭 같은 검증 방식이 구체적으로 나오지 않아 색조 검증형으로 단정하기는 어렵습니다. 트렌드 숏폼으로 볼 근거(챌린지, 밈, 10대 중심 시청층)도 부족합니다. 설명이 짧아 확신도는 중간 정도로 두었습니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -4763,11 +4763,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "전문가·성분 신뢰형",
+   "vibe_confidence": 0.6,
+   "vibe_reason": "선케어 제품을 착용 테스트와 순위 매기기로 직접 검증하고 솔직하게 설명하는 점이 '직접 테스트를 근거로 신뢰감 있게 설명'하는 정의에 가장 가깝습니다. 운영자는 의사나 약사 같은 전문 자격자가 아니라 투병 경험자이고 톤도 친근해서 확신도는 낮췄습니다. 협찬과 증정 표시가 있지만 판매가 주목적이라는 근거는 없어 브랜드·스토어 운영형은 아닙니다. 루틴·팁 큐레이션형도 검토했으나 테스트와 순위 중심이라 부합도가 낮습니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -4900,11 +4900,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "전문가·성분 신뢰형",
+   "vibe_confidence": 0.6,
+   "vibe_reason": "성분·포뮬러 기반의 솔직한 리뷰와 바이럴 제품에 대한 비판적 시각, 'YES, NO, MAYBE' 랭킹으로 차분하고 신뢰감 있게 설명하는 점이 정의에 가장 부합합니다. 다만 의사·약사 등 전문 자격은 확인되지 않았습니다. 쇼츠 위주의 짧은 팁 포맷은 '루틴·팁 큐레이션'과 겹치고, 시청층이 10대부터 60대까지 다양해 특정 연령대 중심 분류는 어렵습니다. 비판적 분석 톤이 두드러져 성분 신뢰형으로 판단했지만 근거가 다소 부족해 확신도는 중간 수준입니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -5050,10 +5050,10 @@
     }
    ],
    "content_language": "ru",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "전문가·성분 신뢰형",
+   "vibe_confidence": 0.8,
+   "vibe_reason": "성분과 제형 설명에 집중하고 직접 써본 경험과 비교를 근거로 차분하게 정보를 전달한다는 점이 '성분·제형 분석, 직접 테스트 기반의 신뢰감 있는 설명' 정의와 가장 잘 맞는다. 어필레이트 링크가 붙은 어드벤트 캘린더 언박싱이 많지만 브랜드나 스토어가 직접 운영하는 채널은 아니므로 브랜드·스토어 운영형은 아니다. 의사나 약사 같은 공식 전문 자격은 서술에 나오지 않아 확신도를 다소 낮췄다. 소개란의 '광고 미판매' 문구는 진정성을 뒷받침하는 정보가 아니라 채널 측 주장일 뿐이다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -5174,11 +5174,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.55,
+   "vibe_reason": "영어권 대상 숏폼 채널로 신제품·트렌드 소개를 밝고 이모지 가득한 톤으로 전달하고, 밈·일상 영상이 섞여 있어 가볍고 트렌디한 포맷이라는 정의에 가장 가깝습니다. 다만 시청층 연령대를 확인할 근거가 없습니다. 댓글이 적고 반응이 엇갈려 시청자 성향도 단정하기 어렵습니다. 제품 홍보형 콘텐츠가 많아 루틴·팁 큐레이션이나 브랜드 운영형과 겹칠 여지도 있어 확신도는 중간 수준입니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -5264,10 +5264,10 @@
    ],
    "reviewed_products": [],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "브랜드·스토어 운영",
+   "vibe_confidence": 0.72,
+   "vibe_reason": "소개문과 할인·무료배송 링크로 제품 판매가 주목적인 브랜드 운영 채널로 보입니다. 같은 영상을 제목과 해시태그만 바꿔 반복 업로드하는 점은 '진정성 확인 필요'의 근거가 될 수 있습니다. 그러나 댓글이 없어 부자연스러운 반응은 확인되지 않았고, 판매 목적이라는 정의가 더 직접적으로 들어맞아 이 분류를 택했습니다. 조회수가 13~116회로 낮아 영향력 판단 근거는 부족합니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -5381,10 +5381,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.93,
+   "vibe_reason": "10대 크리에이터가 kawaii 감성으로 GRWM, ASMR, 언박싱 등 가볍고 트렌디한 숏폼 포맷을 중심으로 소통하며, 댓글 시청층도 10대 초중반이라 정의에 부합합니다. 협찬·할인코드 영상이 일부 있으나 채널 전체 성격을 바꿀 만한 근거는 부족해 브랜드·스토어 운영으로 보기 어렵습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -5510,11 +5510,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "전문가·성분 신뢰형",
+   "vibe_confidence": 0.55,
+   "vibe_reason": "성분과 여드름 안전 여부를 짚고 직설적으로 걸러내는 정보형 톤이며, 시청자도 신뢰를 보입니다. 다만 의사·약사 같은 전문 자격이나 직접 테스트의 근거는 서술에 없습니다. 올리브영 추천과 루틴 요청이 있어 '루틴·팁 큐레이션'과도 겹치므로 확신도는 중간 수준입니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -5641,10 +5641,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "전문가·성분 신뢰형",
+   "vibe_confidence": 0.8,
+   "vibe_reason": "한국 약사라는 전문성을 내세워 스킨케어 성분과 제품을 직설적으로 설명하고, 'No ad' 표기와 'Buy By My Money' 솔직 리뷰 시리즈로 신뢰감을 강조합니다. 숏폼 팁 나열형 구성은 '루틴·팁 큐레이션'과도 겹치지만, 약사의 전문성과 성분 분석이 핵심 차별점이어서 전문가·성분 신뢰형이 더 적합합니다. 댓글에 10대 시청자가 보이긴 하나 근거가 일부뿐이라 '트렌드 숏폼'으로 보기는 어렵습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -5751,10 +5751,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "전문가·성분 신뢰형",
+   "vibe_confidence": 0.93,
+   "vibe_reason": "보드 인증 피부과 전문의(조교수)가 의학적 근거에 기반해 트레티노인, 아젤라산 같은 성분과 시술을 차분하게 설명하는 교육 목적 채널이라 전문성과 성분 분석 중심 정의에 부합합니다. 숏폼 위주이고 블랙프라이데이 추천 같은 제품 큐레이션도 병행하지만 이는 부차적입니다. 시청자 연령대나 댓글 반응 근거는 부족하지만 분류에는 큰 영향이 없습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -5861,10 +5861,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "루틴·팁 큐레이션",
+   "vibe_confidence": 0.8,
+   "vibe_reason": "영어 숏폼으로 블랙헤드, 모공, 트러블 같은 구체적인 고민을 짧게 짚고 간단한 루틴과 DIY 팁을 전하는 실용 정보 중심 채널이라 '루틴·팁 큐레이션' 정의(언어 무관)에 가장 가깝습니다. 한국 이름 짓기 같은 트렌드 영상이 있지만 보조 요소로 보여 '트렌드 숏폼'으로 보기에는 근거가 부족합니다. 전문가 자격이나 성분 분석 언급도 없습니다. 다만 스킨케어 영상과 트렌드 영상의 조회수 격차가 커서, 실제 뷰티 영향력은 별도로 확인해야 합니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -5987,11 +5987,11 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "루틴·팁 큐레이션",
+   "vibe_confidence": 0.6,
+   "vibe_reason": "숏폼 위주로 올리브영 인기템, 선크림, 토너패드 등 실사용 리뷰와 트러블 피부 팁을 간결하게 전달하는 점이 루틴·팁 큐레이션 정의(언어 무관)에 가장 가깝습니다. 아젤라인산, 레티놀, PDRN 같은 성분 정보도 언급되지만 의사·약사 등 전문가 자격이나 직접 테스트·분석을 근거로 한다는 서술은 없어 전문가·성분 신뢰형으로 보기는 어렵습니다. '진짜 리뷰'라는 댓글 반응은 신뢰 신호이나, 커미션 수익 언급이 있어 협찬·제휴 영향 여부는 추가 확인이 필요합니다. 지역 타깃은 정보가 없어 판단하지 않았습니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -6088,10 +6088,10 @@
     }
    ],
    "content_language": "ja",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "트렌드 숏폼",
+   "vibe_confidence": 0.88,
+   "vibe_reason": "일본 10대 중심 시청층, 핑크·블루 감성 편집, 생활음(ASMR식) 쇼츠 위주 포맷, 한국식 생활음 재현과 해시태그 활용 등이 '10대~20대 초반 시청층, 감성 연출, 가볍고 트렌디한 포맷'이라는 정의와 부합합니다. 성분·효능 리뷰가 거의 없어 전문가·성분 신뢰형과는 거리가 있고, 정보 전달이 목적이 아니라 루틴·팁 큐레이션에도 해당하지 않습니다. 다만 서술문만으로는 실제 조회수나 댓글 내용을 확인할 수 없어 확신도를 최고로 두지는 않았습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -6184,10 +6184,10 @@
    ],
    "reviewed_products": [],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "진정성 확인 필요",
+   "vibe_confidence": 0.92,
+   "vibe_reason": "전 영상이 동일한 광고 문구를 반복하는 템플릿형 구성이고, #syntheticperformer 해시태그와 'AI인가요?', 'So fake' 같은 댓글 반응으로 AI 생성 인물로 의심됩니다. 실제 영향력과 진정성의 근거가 약해 이 분류가 가장 적합합니다. 중장년층 겨냥이나 리테일러 소개 톤은 부수적인 특징이라 '성숙 피부·안티에이징'이나 '루틴·팁 큐레이션'으로 보기에는 근거가 부족합니다. 채널 소개와 영상 설명이 없어 전문성이나 국가는 판단할 수 없습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -6343,10 +6343,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "브랜드·스토어 운영",
+   "vibe_confidence": 0.95,
+   "vibe_reason": "영국 기반 K-뷰티·J-뷰티 전문 판매 스토어가 직접 운영하는 브랜드 채널로, 베스트셀러 모음, 제품 비교, 팝업·언박싱 등 커머스 연계 콘텐츠가 중심이며 제품 홍보 성격이 강하다고 서술되어 있습니다. 시청자 참여도가 높고 톤이 발랄하지만, 개인 인플루언서가 아닌 판매 목적의 스토어 채널이라는 점에서 브랜드·스토어 운영 정의에 가장 부합합니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
@@ -6496,11 +6496,11 @@
     }
    ],
    "content_language": "ml",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
-   "needs_review": false,
+   "vibe_label": "색조 검증형",
+   "vibe_confidence": 0.55,
+   "vibe_reason": "립 제품 스와치와 바이럴 제품 테스트, 솔직한 사용 후기가 중심이고 중간~짙은 피부톤(dusky) 기준으로 후기를 제공해 피부톤별 실사용 검증 성격이 가장 강합니다. 숏폼이고 타깃이 10~20대여서 트렌드 숏폼과 일부 겹치지만, 챌린지·밈·GRWM 같은 트렌디한 포맷 근거는 서술에 없습니다. 가성비 중심의 요청 제품 리뷰는 루틴·팁 큐레이션과도 겹치나, 스와치와 테스트가 핵심이라 색조 검증형으로 분류했습니다. 다만 서술만으로는 색조 비중이 얼마나 되는지 알 수 없어 확신도를 낮췄습니다.",
+   "taxonomy_version": "v1",
+   "needs_review": true,
    "match": {
     "picks": [
      {
@@ -6648,10 +6648,10 @@
     }
    ],
    "content_language": "en",
-   "vibe_label": "미분류 (기준표 없음)",
-   "vibe_confidence": null,
-   "vibe_reason": "",
-   "taxonomy_version": null,
+   "vibe_label": "성숙 피부·안티에이징",
+   "vibe_confidence": 0.8,
+   "vibe_reason": "서술상 주 타깃이 30~50대 이상의 성숙 피부 시청자이고, 코스트코·울타·세포라 등 접근하기 쉬운 유통 채널의 가성비 제품으로 루틴을 소개합니다. 에스테티션이라는 전문성도 있으나 성분 분석이나 테스트가 중심이라는 근거는 없어 '전문가·성분 신뢰형'보다 성숙 피부 대상 안티에이징·가성비 루틴 정의에 더 부합합니다. 광고 표기와 제휴 의혹 댓글은 협찬 투명성 문제일 뿐, 반복 영상이나 AI 생성 의심 같은 진정성 부족 근거는 서술에 없어 '진정성 확인 필요'로 분류하지 않았습니다.",
+   "taxonomy_version": "v1",
    "needs_review": false,
    "match": {
     "picks": [
