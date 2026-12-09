@@ -30,13 +30,14 @@ def credentials() -> tuple[dict | None, str | None]:
 
 
 def _reviews(sh, tab: str) -> dict[str, list[str]]:
-    """key -> [status, memo, updated_by, updated_at] from the dashboard's review tab, if it exists."""
+    """key -> [status, memo, updated_by, updated_at, products] from the dashboard's review tab, if it
+    exists (products: hand-entered product names, mention tab only)."""
     import gspread
     try:
         rows = sh.worksheet(tab).get_all_values()
     except gspread.exceptions.WorksheetNotFound:
         return {}
-    return {r[0]: (r[2:6] + [""] * 4)[:4] for r in rows[1:] if r and r[0]}
+    return {r[0]: (r[2:7] + [""] * 5)[:5] for r in rows[1:] if r and r[0]}
 
 
 def influencer_rows(state: dict, products: dict, reviews: dict) -> list[list]:
@@ -78,7 +79,9 @@ def mention_rows(state: dict, products: dict, reviews: dict) -> list[list]:
     for m in recs:
         ai = m.get("ai") or {}
         prods, originals = pn.mention_products(ai, products, pn.mention_brand(m))
-        rv = reviews.get(m["video_id"], ["신규", "", "", ""])
+        rv = reviews.get(m["video_id"], ["신규", "", "", "", ""])
+        if len(rv) > 4 and rv[4].strip():  # a marketer entered the products by hand: that wins
+            prods = [p.strip() for p in rv[4].split(",") if p.strip()]
         rows.append([
             (m.get("published_at") or "")[:10], m["title"], m["url"], m["channel"], m.get("tier", ""),
             m.get("subscribers") if m.get("subscribers") is not None else "", m.get("views", 0),

@@ -1,8 +1,8 @@
 [theme]
 base = "light"
-primaryColor = "#257de0"
-backgroundColor = "#f4f6fa"          # light gray page, white cards (admin-dashboard look)
-secondaryBackgroundColor = "#ffffff" # sidebar and inputs
-textColor = "#1f2937"
+primaryColor = "#6b7d2a"             # muted olive
+backgroundColor = "#f3f4ee"          # grayish pastel page, white cards
+secondaryBackgroundColor = "#ffffff" # inputs
+textColor = "#1c1c1a"                # near-black
 baseRadius = "0.75rem"
-borderColor = "#e5e8ef"
+borderColor = "#e1e3d6"

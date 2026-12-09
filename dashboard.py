@@ -35,10 +35,14 @@ SPONSOR_TEXT = {"자발적 언급 (추정)": "🌱 자발적 언급 (추정)", "
                 "우리 협찬 채널": "🤝 우리 협찬 채널"}
 SPONSOR_SHORT = {"자발적 언급 (추정)": "자발적", "광고 표기 있음": "광고 표기", "우리 협찬 채널": "우리 협찬"}
 KST = timezone(timedelta(hours=9))
+MENTION_EXPORT_TAB = "브랜드 언급 목록"  # influencer_agent.sheets.MENTION_TAB: the run's export table
+SHOW_DEMO_TOGGLE = False  # demo data kept in code, switch hidden on the team page
 
-BLUE = "#257de0"     # single-series mark color (reference palette slot 1)
-GRID = "#e7e7e7"
+BLUE = cb.PALETTE[0]  # single-series mark color (olive, palette slot 1)
+GRID = cb.GRID
 TIER_ORDER = ["나노", "마이크로", "매크로", "메가"]
+TIER_RANGE = cb.TIER_RANGE  # 나노 -> "1만 명 미만" ...
+TIER_HELP = " · ".join(f"{t} {TIER_RANGE[t]}" for t in TIER_ORDER) + " (구독자 기준)"
 TREND_TEXT = {"상승": "▲ 상승", "정체": "– 정체", "하락": "▼ 하락", "판단 불가": "· 판단 불가"}
 STATUSES = ["신규", "연락 예정", "연락함", "협업 중", "보류", "제외"]
 RUN_STATUS = {
@@ -50,21 +54,25 @@ RUN_STATUS = {
 
 st.set_page_config(page_title="인플루언서 탐색 대시보드", page_icon="🔎", layout="wide")
 st.html("""<style>
-  /* admin-dashboard look: light gray page, white rounded cards with a soft shadow */
-  .block-container {padding-top: 3.2rem; max-width: 1500px;}
-  h1 {font-size: 1.9rem !important; font-weight: 800 !important; letter-spacing: -.02em;}
+  /* white / black / muted olive, grayish pastel; compact so the dashboard fits one screen at 100% zoom */
+  header[data-testid="stHeader"] {height: 2.4rem; background: transparent;}
+  .block-container {padding: 2.2rem 1.6rem 1rem; max-width: 1600px;}
+  .block-container [data-testid="stVerticalBlock"] {gap: .55rem;}
+  h1 {font-size: 1.45rem !important; font-weight: 800 !important; letter-spacing: -.02em; padding: 0 !important;
+      color: #1c1c1a;}
   [data-testid="stMetric"], [class*="st-key-card"] {
-    background: #ffffff; border: 1px solid #eceff4 !important; border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.05);
+    background: #ffffff; border: 1px solid #e4e5dc !important; border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(40,44,20,.04), 0 4px 14px rgba(40,44,20,.05);
   }
-  [data-testid="stMetric"] {padding: 1rem 1.2rem;}
-  [data-testid="stMetricLabel"] p {color: #6b7280; font-size: .85rem; font-weight: 600;}
-  [data-testid="stMetricValue"] {font-size: 1.75rem; font-weight: 800; color: #111827;}
-  [class*="st-key-card"] [data-testid="stMarkdownContainer"] p strong {font-size: .98rem; color: #111827;}
-  /* tabs as a quieter nav bar */
+  [data-testid="stMetric"] {padding: .3rem .95rem;}
+  [data-testid="stMetricLabel"] p {color: #74766a; font-size: .8rem; font-weight: 600;}
+  [data-testid="stMetricValue"] {font-size: 1.25rem; font-weight: 800; color: #1c1c1a;}
+  [class*="st-key-card"] {padding: .7rem .9rem !important;}
+  [class*="st-key-card"] [data-testid="stMarkdownContainer"] p strong {font-size: .92rem; color: #1c1c1a;}
   [data-baseweb="tab-list"] {gap: .4rem;}
+  [data-baseweb="tab"] {height: 2.2rem;}
   [data-baseweb="tab"] p {font-weight: 600;}
-  [data-testid="stSidebar"] {border-right: 1px solid #eceff4;}
+  [data-testid="stSidebar"] {background: #e9ecdf; border-right: 1px solid #dde1cf;}
   [data-testid="stPills"] button {font-size: .85rem;}
 </style>""")
 
@@ -210,6 +218,7 @@ def live_progress(client) -> None:
         # finished: show the result once, then reload everything so new data and unlocked buttons appear
         last = runs[0] if runs else None
         st.session_state["dispatched_at"] = 0
+        st.session_state["await_data"] = (time.time(), _data_stamp())  # the new data lands 1-2 min later
         st.session_state["runs_key"] = st.session_state.get("runs_key", 0) + 1
         if last is not None:
             st.session_state["finished_msg"] = (last.conclusion, last.command, last.url)
@@ -229,6 +238,28 @@ def live_progress(client) -> None:
     st.caption(f"[GitHub에서 자세히 보기]({run.url}) · 끝나면 화면이 자동으로 새로고침됩니다")
 
 
+def _data_stamp() -> tuple:
+    return tuple(p.stat().st_mtime if p.exists() else 0 for p in (STATE, LOCAL_REVIEW, LOCAL_MENTION_REVIEW))
+
+
+@st.fragment(run_every=10)
+def await_new_data() -> None:
+    """After a run finishes, its results are committed to the repo and reach this server a minute or two
+    later. Watch the data files for up to 5 minutes and reload the page by itself when they change."""
+    started, stamp = st.session_state.get("await_data") or (0, None)
+    if not started:
+        return
+    if _data_stamp() != stamp:
+        st.session_state["await_data"] = None
+        st.cache_data.clear()
+        st.toast("새 결과를 반영했습니다.", icon="🔄")
+        st.rerun()
+    elif time.time() - started > 300:
+        st.session_state["await_data"] = None
+    else:
+        st.caption("⏳ 새 결과가 도착하면 화면이 자동으로 바뀝니다.")
+
+
 def run_panel() -> None:
     st.caption("실행 (GitHub Actions)")
     client = actions_client()
@@ -244,18 +275,19 @@ def run_panel() -> None:
     if done:
         concl, cmd, url = done
         if concl == "success":
-            st.success(f"**{cmd}** 실행이 끝났습니다. 결과는 Slack에 왔고, 이 화면에는 1~2분 안에 반영됩니다 "
-                       "(안 보이면 '새로고침').", icon="✅")
+            st.success(f"**{cmd}** 실행이 끝났습니다. 결과는 Slack에 왔고, 이 화면에는 1~2분 안에 "
+                       "자동으로 반영됩니다.", icon="✅")
         else:
             st.error(f"**{cmd}** 실행이 {ACTION_STATUS.get(concl, concl)} 상태로 끝났습니다. [로그 보기]({url})")
     busy = next((r for r in runs if r.active), None)
     starting = time.time() - st.session_state.get("dispatched_at", 0) < 90  # GitHub lists a new run after a few s
     if busy or starting:
         live_progress(client)
+    await_new_data()
     for cmd, label, cost in RUN_BUTTONS:
         with st.popover(label, disabled=bool(busy or starting), width="stretch"):
             st.caption(cost)
-            st.caption("결과는 Slack으로 오고, 끝난 뒤 '새로고침'을 누르면 이 화면에도 반영됩니다.")
+            st.caption("결과는 Slack으로 오고, 끝나면 이 화면도 자동으로 새로고침됩니다.")
             if st.button("실행", key=f"run_{cmd}", type="primary"):
                 try:
                     client.dispatch(cmd)
@@ -314,12 +346,13 @@ def _axis(**kw):
     return alt.Axis(gridColor=GRID, domainColor="#c2c2c2", tickColor="#c2c2c2", **kw)
 
 
-TREND_COLORS = (["상승", "정체", "하락", "판단 불가"], [BLUE, "#00b894", "#f47230", "#a3a3a3"])
-# diverging: positive (blue) -> neutral gray -> negative (orange); unchecked is a pale gray
+# rising = olive, falling = plum (pair passes CVD all-pairs), flat / unknown = neutral grays
+TREND_COLORS = (["상승", "정체", "하락", "판단 불가"], [BLUE, "#a19f8e", "#8f5aa0", "#d9d9cf"])
+# diverging: positive (olive) -> neutral gray -> negative (plum); unchecked is a pale gray
 SENTIMENT_COLORS = (["긍정", "혼합", "중립", "부정", "AI 확인 안 함"],
-                    [BLUE, "#8fbcef", "#b5b5b5", "#f47230", "#e3e3e3"])
+                    [BLUE, "#b6bf8c", "#b5b4a8", "#8f5aa0", "#e6e6de"])
 FIXED_COLORS = {"추세": TREND_COLORS, "감정": SENTIMENT_COLORS}
-CARD_HEIGHT = 380
+CARD_HEIGHT = 232  # two rows of cards + header fit a 1536x730 viewport (1080p laptop at 125%)
 
 # column -> (kind, fixed order). kind: cat | date | list (one row holds several) | num
 INF_FIELDS = {
@@ -372,14 +405,14 @@ MEN_DEFAULT = ["게시일별 언급", "브랜드별 언급", "브랜드별 태�
 
 
 def dashboard_grid(df: pd.DataFrame, fields: dict, unit: str, label: str, presets: dict,
-                   default: list[str], key: str, list_cols: list[str], list_config: dict) -> dict:
+                   default: list[str], key: str, list_cols: list[str], list_config: dict, gear) -> dict:
     """All chosen charts on one screen (3 per row). Clicking a mark shows the matching rows above
-    the grid; the same filter is returned so other tabs can apply it."""
+    the grid; the same filter is returned so other tabs can apply it. `gear` is the slot (a column
+    in the KPI row) for the chart picker, so it costs no extra line."""
     pins = cb.pinned(f"{key}_pins")
     gen = st.session_state.get(f"{key}_gen", 0)  # bump to clear every chart's selection
-    head = st.columns([5, 1.3])
-    head[0].caption("막대·점·칸을 클릭하면 해당 인플루언서/영상만 아래에 보입니다. 빈 곳을 클릭하면 해제.")
-    with head[1].popover("⚙️ 그래프 고르기", width="stretch"):
+    with gear.popover("⚙️ 그래프 고르기", width="stretch",
+                      help="막대·점·칸을 클릭하면 해당 인플루언서/영상만 위에 표로 보입니다. 빈 곳을 클릭하면 해제."):
         picked = st.pills("기본 그래프", list(presets), selection_mode="multi", default=default,
                           key=f"{key}_picked")
         st.caption("원하는 그래프가 없으면 '직접 만들기' 탭에서 만들어 추가하세요.")
@@ -395,8 +428,7 @@ def dashboard_grid(df: pd.DataFrame, fields: dict, unit: str, label: str, preset
         ckey = f"{key}_{gen}_{name}_{pin_idx}"
         with cols[i % 3].container(border=True, height=CARD_HEIGHT, key=f"card_{key}_{i}_{gen}"):
             h = st.columns([6, 1])
-            h[0].markdown(f"**{name}**")
-            h[0].caption(desc)
+            h[0].markdown(f"**{name}**", help=desc)  # description in the ? tooltip: saves a line per card
             if pin_idx is not None and h[1].button("✕", key=f"rm_{ckey}", help="대시보드에서 빼기"):
                 cb.save_pinned(f"{key}_pins", [p for j, p in enumerate(pins) if j != pin_idx])
                 st.rerun()
@@ -432,6 +464,29 @@ def dashboard_grid(df: pd.DataFrame, fields: dict, unit: str, label: str, preset
     return active[1] if active else {}
 
 
+def page_header(title: str, demo: bool, run_line: str, help: str | None = None) -> None:
+    """One-line title; the last-run status goes to the sidebar so the charts get the vertical space."""
+    st.title(title + ("  :orange-badge[🧪 데모 데이터]" if demo else ""), help=help)
+    if run_line:
+        st.sidebar.divider()
+        st.sidebar.markdown(f"<div style='color:#5d6052;font-size:.8rem'>{run_line}</div>",
+                            unsafe_allow_html=True)
+
+
+def last_run_line(runs: list[dict], mentions: bool) -> str:
+    if not runs:
+        return ""
+    last = runs[-1]
+    icon, label = RUN_STATUS.get(last["status"], ("❔", last["status"]))
+    when = last.get("started_at", last["date"])[:16].replace("T", " ")
+    s = last.get("stats", {})
+    if mentions:
+        label = {"found": "새 언급을 찾아 Slack에 보고함", "no_candidates": "새 언급 없음"}.get(last["status"], label)
+        return f"마지막 확인 {when} · {icon} {label}"
+    return (f"마지막 탐색 {when} · {icon} {label}<br>검토 {s.get('channels_checked', 0)}개 → "
+            f"AI 분석 {s.get('analyzed', 0)}개 → 신규 후보 {s.get('found', 0)}명")
+
+
 def subscriber_line(history: list[list]):
     pts = [(d, s) for d, s in history if s is not None]
     if len(pts) < 2:
@@ -459,6 +514,12 @@ def count_lists(series: pd.Series, top: int = 15) -> list[tuple[str, int]]:
 
 # ---- detail -----------------------------------------------------------------
 
+@st.dialog("인플루언서 상세", width="large")
+def detail_dialog(cid: str, state: dict, review: dict, products: dict, demo: bool, store):
+    """Same detail as the list tab, opened from a keyword card."""
+    detail(cid, state["influencers"][cid], state, review, products, demo, store)
+
+
 def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo: bool, store):
     st.subheader(rec["title"])
     link = f"https://www.youtube.com/channel/{cid}"
@@ -466,7 +527,8 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
                 + f"  ·  {rec.get('country') or '국가 미상'}  ·  분석일 {(rec.get('analyzed_at') or '')[:10]}")
 
     m = st.columns(5)
-    m[0].metric("규모", rec["tier"])
+    m[0].metric("규모", rec["tier"], delta=TIER_RANGE.get(rec["tier"]), delta_color="off",
+                delta_arrow="off", help=TIER_HELP)
     m[1].metric("구독자", f"{rec.get('subscribers') or 0:,}")
     m[2].metric("추세", TREND_TEXT.get(rec.get("trend"), rec.get("trend")))
     m[3].metric("참여율", f"{rec.get('engagement_rate', 0):.1%}")
@@ -549,11 +611,17 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
 
 # ---- brand mentions page ------------------------------------------------------
 
+def manual_products(review: dict, vid: str) -> list[str]:
+    """Products a marketer entered for this video (they win over the agent's text matching)."""
+    raw = (review.get(vid) or {}).get("products") or ""
+    return [p.strip() for p in raw.split(",") if p.strip()]
+
+
 def mention_frame(state: dict, review: dict, products: dict) -> pd.DataFrame:
     rows = []
     for vid, m in state.get("mentions", {}).items():
         ai = m.get("ai") or {}
-        prods, _ = pn.mention_products(ai, products, pn.mention_brand(m))
+        prods = manual_products(review, vid) or pn.mention_products(ai, products, pn.mention_brand(m))[0]
         rows.append({
             "id": vid,
             "영상": m["title"],
@@ -585,7 +653,8 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
     c = st.columns(4)
     c[0].metric("조회수", f"{m.get('views', 0):,}")
     c[1].metric("좋아요", f"{m.get('likes', 0):,}")
-    c[2].metric("채널 규모", f"{m.get('tier', '비공개')}")
+    c[2].metric("채널 규모", f"{m.get('tier', '비공개')}", delta=TIER_RANGE.get(m.get("tier", "비공개")),
+                delta_color="off", delta_arrow="off", help=TIER_HELP)
     c[3].metric("구독자", f"{m['subscribers']:,}" if m.get("subscribers") is not None else "비공개")
 
     left, right = st.columns([3, 2])
@@ -601,7 +670,9 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
             st.markdown(tf.md(tf.mention_points(ai)))
             st.markdown(f"**시청자 반응:** {ai.get('audience_reaction', '')}")
             prods, originals = pn.mention_products(ai, products, pn.mention_brand(m))
-            st.markdown("**언급된 제품:** " + (", ".join(prods) or "특정 안 됨"))
+            manual = manual_products(review, vid)
+            st.markdown("**언급된 제품:** " + (", ".join(manual) + " ✍️ 담당자 입력" if manual
+                                                else ", ".join(prods) or "특정 안 됨"))
             if originals:
                 st.caption("제품표에 없는 제품 (영상 속 표기): " + ", ".join(originals))
             if ai.get("sponsorship_evidence") and ai["sponsorship_evidence"] != "표시 없음":
@@ -621,21 +692,37 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
         st.markdown("**대응 상태**")
         rv = review.get(vid, {})
         cur = rv.get("status") if rv.get("status") in MENTION_STATUSES else "신규"
+        auto = pn.mention_products(ai, products, pn.mention_brand(m))[0]
+        manual = manual_products(review, vid)
+        options = list(dict.fromkeys([pn.catalog_name(p, products) for p in products]
+                                     + [f"{p['brand']} {p['name']} (목록 외)" for p in pn.OFF_CATALOG]
+                                     + auto + manual))
         with st.form(f"mreview_{vid}"):
             status = st.selectbox("상태", MENTION_STATUSES, index=MENTION_STATUSES.index(cur))
+            picked = st.multiselect(
+                "언급된 제품 (담당자 확인)", options, default=manual or auto, accept_new_options=True,
+                placeholder="영상을 보고 제품을 고르거나 직접 입력",
+                help="설명·태그·자막에 제품명이 없어 AI가 특정하지 못한 영상은 영상을 보고 여기서 고쳐 주세요. "
+                     "저장하면 대시보드 그래프와 구글시트('브랜드 언급 목록' 탭)에 바로 반영됩니다.")
             memo = st.text_area("메모", rv.get("memo", ""), placeholder="예: 감사 DM 보냄, 다음 신제품 시딩 후보")
             author = st.text_input("작성자", current_user_email() or st.session_state.get("author", ""),
                                    placeholder="이름 또는 이메일")
             if st.form_submit_button("저장"):
                 st.session_state["author"] = author
+                # keep the column empty while the marketer agrees with the agent, so later runs can still improve it
+                entered = "" if picked == auto else ", ".join(picked)
                 try:
                     store.save(vid, m["title"][:100], status, memo, author,
-                               datetime.now(KST).isoformat(timespec="seconds"))
+                               datetime.now(KST).isoformat(timespec="seconds"), products=entered)
+                    synced = (store.kind == "sheet" and picked != (manual or auto)
+                              and store.update_export_cell(MENTION_EXPORT_TAB, "video_id", vid, "언급된 제품",
+                                                           ", ".join(picked)))
                 except Exception as e:
                     st.error(f"저장하지 못했습니다: {type(e).__name__}: {e}")
                 else:
                     load_reviews.clear()
-                    st.toast("저장했습니다.", icon="✅")
+                    st.toast("저장했습니다." + (" 구글시트 '브랜드 언급 목록'에도 반영했습니다." if synced else ""),
+                             icon="✅")
                     st.rerun()
         if rv.get("updated_at"):
             who = f" · {rv['updated_by']}" if rv.get("updated_by") else ""
@@ -643,22 +730,24 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
 
 
 def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
-    st.title("브랜드 언급 모니터링")
-    st.caption("유튜브에서 우리 브랜드를 언급한 영상을 찾아, 광고 표시가 없는 자발적 언급과 협찬 영상을 나눠 봅니다.")
-    if demo:
-        st.warning("가상의 데모 데이터입니다. 실제 영상이 아닙니다.", icon="🧪")
+    page_header("브랜드 언급 모니터링", demo, last_run_line(state.get("mention_runs", []), True),
+                help="유튜브에서 우리 브랜드를 언급한 영상을 찾아, 광고 표시가 없는 자발적 언급과 협찬 영상을 나눠 봅니다.")
     df = mention_frame(state, review, products)
     if df.empty:
         st.info("아직 찾은 언급 영상이 없습니다. GitHub Actions에서 mentions 작업을 실행하면 여기에 쌓입니다.")
         return
 
-    f = st.columns([2, 2, 2, 2, 2])
-    period = f[0].selectbox("게시일", ["최근 7일", "최근 30일", "전체"], index=1)
-    sel_kind = f[1].multiselect("협찬 구분", SPONSOR_ORDER)
-    sel_sent = f[2].multiselect("감정", sorted(df["감정"].unique()))
-    sel_prod = f[3].multiselect("제품", sorted({p for lst in df["제품"] for p in lst}))
-    sel_status = f[4].multiselect("대응 상태", MENTION_STATUSES)
-    query = st.text_input("검색", placeholder="영상 제목, 채널명")
+    f = st.columns([1.1, 1.3, 1, 1.6, 1.2, 2.2], vertical_alignment="center")
+    period = f[0].selectbox("게시일", ["최근 7일", "최근 30일", "전체"], index=1, label_visibility="collapsed",
+                            format_func=lambda p: "게시일: " + p)
+    sel_kind = f[1].multiselect("협찬 구분", SPONSOR_ORDER, placeholder="협찬 구분", label_visibility="collapsed")
+    sel_sent = f[2].multiselect("감정", sorted(df["감정"].unique()), placeholder="감정",
+                                label_visibility="collapsed")
+    sel_prod = f[3].multiselect("제품", sorted({p for lst in df["제품"] for p in lst}), placeholder="제품",
+                                label_visibility="collapsed")
+    sel_status = f[4].multiselect("대응 상태", MENTION_STATUSES, placeholder="대응 상태",
+                                  label_visibility="collapsed")
+    query = f[5].text_input("검색", placeholder="🔍 영상 제목, 채널명", label_visibility="collapsed")
 
     view = df.copy()
     if period != "전체":
@@ -675,8 +764,6 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
     if query:
         q = query.strip().lower()
         view = view[view["영상"].str.lower().str.contains(q, regex=False) | view["채널"].str.lower().str.contains(q, regex=False)]
-    st.caption(f"전체 {len(df)}건 중 {len(view)}건 표시")
-
     t_over, t_videos, t_channels, t_build, t_runs = st.tabs(
         ["📊 대시보드", "언급 영상", "언급한 채널", "🛠️ 직접 만들기", "실행 기록"])
     organic = view[view["구분"] == SPONSOR_ORDER[0]]
@@ -684,24 +771,19 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
         cb.builder(view, MEN_FIELDS, "영상 수", "채널", FIXED_COLORS, "men_pins")
     with t_over:
         checked = view[view["감정"] != "AI 확인 안 함"]
-        k = st.columns(4)
-        k[0].metric("언급 영상", f"{len(view)}건")
+        k = st.columns([1, 1, 1, 1, 0.75], vertical_alignment="center")
+        k[0].metric("언급 영상" + (f" (전체 {len(df)}건 중)" if len(view) != len(df) else ""), f"{len(view)}건")
         k[1].metric("자발적 언급 (추정)", f"{len(organic)}건")
         k[2].metric("언급 영상 총 조회수", f"{int(view['조회수'].sum()):,}")
         k[3].metric("긍정 비율", f"{(checked['감정'] == '긍정').mean():.0%}" if len(checked) else "-",
                     help="AI가 확인한 영상 중 우리 제품을 긍정적으로 이야기한 비율")
         runs = state.get("mention_runs", [])
-        if runs:
-            last = runs[-1]
-            icon, label = RUN_STATUS.get(last["status"], ("❔", last["status"]))
-            label = {"found": "새 언급을 찾아 Slack에 보고함", "no_candidates": "새 언급 없음"}.get(last["status"], label)
-            st.caption(f"마지막 확인 {last.get('started_at', last['date'])[:16].replace('T', ' ')} · {icon} {label}")
-            if last.get("error"):
-                st.error(last["error"])
+        if runs and runs[-1].get("error"):
+            st.error(runs[-1]["error"])
         picked = dashboard_grid(view, MEN_FIELDS, "영상 수", "채널", MEN_PRESETS, MEN_DEFAULT, "men",
                                 ["게시일", "영상", "채널", "규모", "조회수", "협찬", "감정", "제품", "상태"],
                                 {"조회수": st.column_config.NumberColumn(format="localized"),
-                                 "제품": st.column_config.ListColumn()})
+                                 "제품": st.column_config.ListColumn()}, gear=k[4])
     if picked:
         view = cb.drill(view, MEN_FIELDS, picked)
         organic = view[view["구분"] == SPONSOR_ORDER[0]]
@@ -767,12 +849,11 @@ with st.sidebar:
     mode = st.radio("화면", ["인플루언서 탐색", "브랜드 언급"], horizontal=True)
     mentions_mode = mode == "브랜드 언급"
     st.header("📣 브랜드 언급" if mentions_mode else "🔎 인플루언서 탐색")
-    has_real = STATE.exists()
-    demo = st.toggle("데모 데이터 보기", value=not has_real,
-                     help="실제 탐색 결과가 없을 때 화면 구성을 확인하는 가상 데이터입니다.")
-    if st.button("새로고침"):
-        st.cache_data.clear()
-        st.rerun()
+    # demo data stays in the repo (data/demo_*.json) but the switch is hidden on the team page;
+    # set SHOW_DEMO_TOGGLE = True to bring it back for screenshots or a fresh deploy without data
+    demo = (st.toggle("데모 데이터 보기", value=not STATE.exists(),
+                      help="실제 탐색 결과가 없을 때 화면 구성을 확인하는 가상 데이터입니다.")
+            if SHOW_DEMO_TOGGLE else False)
     st.divider()
     run_panel()
 
@@ -816,27 +897,29 @@ if mentions_mode:
     mention_page(state, review, products, demo, store)
     st.stop()
 
-st.title("인플루언서 탐색 대시보드")
-if demo:
-    st.warning("가상의 데모 데이터입니다. 실제 채널이 아닙니다.", icon="🧪")
-elif not state["influencers"]:
+page_header("인플루언서 탐색 대시보드", demo, last_run_line(state.get("runs", []), False))
+if not state["influencers"]:
     st.info("아직 분석된 인플루언서가 없습니다. 탐색 에이전트가 실행되면 여기에 쌓입니다.")
 
 df = build_frame(state, review, products)
 if df.empty:
     st.stop()
 
-# filters: one row above everything
-f = st.columns([2, 2, 2, 2, 2])
-sel_tier = f[0].multiselect("규모", TIER_ORDER)
-sel_trend = f[1].multiselect("추세", ["상승", "정체", "하락", "판단 불가"])
-sel_vibe = f[2].multiselect("분위기", sorted(df["분위기"].unique()))
-sel_brand = f[3].multiselect("추천 브랜드", sorted({b for lst in df["추천 브랜드"] for b in lst}))
-sel_status = f[4].multiselect("검토 상태", STATUSES)
-g = st.columns([4, 2, 2])
-query = g[0].text_input("검색", placeholder="채널명, 키워드, 시청자 고민 (예: 모공, 차분함)")
-period = g[1].selectbox("분석일", ["전체", "최근 7일", "최근 30일"])
-only_review = g[2].checkbox("사람 확인 필요만", value=False)
+# filters: one compact row (labels live in the placeholders) so the charts fit on the first screen
+f = st.columns([1.2, 1, 1.3, 1.3, 1.1, 1.9, 1.1, 1.0], vertical_alignment="center")
+sel_tier = f[0].multiselect("규모", TIER_ORDER, placeholder="규모", label_visibility="collapsed",
+                            format_func=lambda t: f"{t} ({TIER_RANGE[t]})", help=TIER_HELP)
+sel_trend = f[1].multiselect("추세", ["상승", "정체", "하락", "판단 불가"], placeholder="추세",
+                             label_visibility="collapsed")
+sel_vibe = f[2].multiselect("분위기", sorted(df["분위기"].unique()), placeholder="분위기",
+                            label_visibility="collapsed")
+sel_brand = f[3].multiselect("추천 브랜드", sorted({b for lst in df["추천 브랜드"] for b in lst}),
+                             placeholder="추천 브랜드", label_visibility="collapsed")
+sel_status = f[4].multiselect("검토 상태", STATUSES, placeholder="검토 상태", label_visibility="collapsed")
+query = f[5].text_input("검색", placeholder="🔍 채널명·키워드·시청자 고민", label_visibility="collapsed")
+period = f[6].selectbox("분석일", ["전체", "최근 7일", "최근 30일"], label_visibility="collapsed",
+                        format_func=lambda p: "분석일: " + p)
+only_review = f[7].checkbox("확인 필요", value=False, help="AI 판단이 애매해 사람이 확인해야 하는 채널만")
 
 view = df.copy()
 if sel_tier:
@@ -860,8 +943,6 @@ if period != "전체":
 if only_review:
     view = view[view["확인 필요"]]
 
-st.caption(f"전체 {len(df)}명 중 {len(view)}명 표시")
-
 tab_over, tab_list, tab_kw, tab_build, tab_runs = st.tabs(
     ["📊 대시보드", "인플루언서 목록", "키워드로 보기", "🛠️ 직접 만들기", "실행 기록"])
 
@@ -870,28 +951,20 @@ with tab_build:
 
 with tab_over:
     week_ago = (datetime.now(KST) - timedelta(days=7)).strftime("%Y-%m-%d")
-    k = st.columns(4)
-    k[0].metric("분석한 인플루언서", f"{len(view)}명")
+    k = st.columns([1, 1, 1, 1, 0.75], vertical_alignment="center")
+    k[0].metric("인플루언서" + (f" (전체 {len(df)}명 중)" if len(view) != len(df) else ""), f"{len(view)}명")
     k[1].metric("최근 7일 신규", f"{int((view['분석일'] >= week_ago).sum())}명")
     k[2].metric("상승 추세", f"{int((view['추세'] == '상승').sum())}명")
     k[3].metric("사람 확인 필요", f"{int(view['확인 필요'].sum())}명")
-
     runs = state.get("runs", [])
-    if runs:
-        last = runs[-1]
-        icon, label = RUN_STATUS.get(last["status"], ("❔", last["status"]))
-        s = last.get("stats", {})
-        st.caption(f"마지막 탐색 {last.get('started_at', last['date'])[:16].replace('T', ' ')} · {icon} {label}"
-                   f" · 검토 {s.get('channels_checked', 0)}개 → AI 분석 {s.get('analyzed', 0)}개"
-                   f" → 신규 후보 {s.get('found', 0)}명")
-        if last.get("error"):
-            st.error(last["error"])
+    if runs and runs[-1].get("error"):
+        st.error(runs[-1]["error"])
 
     picked = dashboard_grid(view, INF_FIELDS, "인플루언서 수", "채널", INF_PRESETS, INF_DEFAULT, "inf",
                             ["채널", "규모", "구독자", "참여율", "분위기", "추천 제품", "검토 상태"],
                             {"구독자": st.column_config.NumberColumn(format="localized"),
                              "참여율": st.column_config.NumberColumn(format="%.1f%%"),
-                             "추천 제품": st.column_config.ListColumn()})
+                             "추천 제품": st.column_config.ListColumn()}, gear=k[4])
 if picked:
     view = cb.drill(view, INF_FIELDS, picked)
 
@@ -905,6 +978,7 @@ with tab_list:
     event = st.dataframe(
         table, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
         column_config={
+            "규모": st.column_config.TextColumn(help=TIER_HELP),
             "구독자": st.column_config.NumberColumn(format="localized"),
             "참여율": st.column_config.NumberColumn(format="%.1f%%"),
             "키워드": st.column_config.ListColumn(width="medium"),
@@ -925,11 +999,14 @@ with tab_kw:
                       top_kw, selection_mode="multi")
     subset = view if not picked else view[view["키워드"].apply(lambda ks: all(p in ks for p in picked))]
     st.caption(f"{len(subset)}명")
+    st.caption("카드의 채널 이름을 누르면 인플루언서 목록과 같은 상세 정보(추천 제품, 검토 상태, 메일 초안)가 열립니다.")
     cols = st.columns(3)
     for i, (_, r) in enumerate(subset.iterrows()):
         rec = state["influencers"][r["id"]]
         with cols[i % 3].container(border=True):
-            st.markdown(f"**{r['채널']}**  \n{r['규모']} · {r['구독자']:,}명 · {TREND_TEXT.get(r['추세'], r['추세'])}")
+            if st.button(f"**{r['채널']}** ↗", key=f"kw_open_{r['id']}", type="tertiary"):
+                detail_dialog(r["id"], state, review, products, demo, store)
+            st.markdown(f"{r['규모']} · {r['구독자']:,}명 · {TREND_TEXT.get(r['추세'], r['추세'])}")
             st.markdown(" ".join(f"`#{k}`" for k in r["키워드"]))
             st.caption(tf.md(tf.vibe_points(rec)[:2], prefix="· "))
             if r["추천 제품"]:

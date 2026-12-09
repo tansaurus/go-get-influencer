@@ -15,11 +15,18 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-# reference categorical palette, fixed order (never cycled); "기타" gets neutral gray
-PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-OTHER_GRAY = "#a3a3a3"
-GRID = "#e7e7e7"
-HEIGHT = 230
+# muted olive-led categorical palette, fixed order (never cycled); "기타" gets neutral gray.
+# Checked with the dataviz validator rules: lightness band, chroma >= 0.10, adjacent CVD dE >= 8,
+# normal-vision dE >= 15; the first three also pass all-pairs (scatter colors are capped at 3).
+PALETTE = ["#6b7d2a", "#3d76ad", "#d29a3a", "#8f5aa0", "#13917b", "#c46a3c", "#5b6fc4", "#b5505a"]
+OTHER_GRAY = "#b3b3a8"
+GRID = "#ebebe4"
+SEQ_RANGE = ["#eef1e2", "#4d5a1c"]  # one-hue olive ramp for heatmaps (light -> dark)
+HEIGHT = 150
+TIER_RANGE = {"나노": "1만 명 미만", "마이크로": "1만~10만 명", "매크로": "10만~100만 명",
+              "메가": "100만 명 이상", "비공개": "구독자 비공개"}
+# axis label with the subscriber range on a second, smaller line (used wherever 규모 is an axis)
+TIER_LABEL = "[datum.label, " + json.dumps(TIER_RANGE, ensure_ascii=False) + "[datum.label] || \"\"]"
 SEL = "pick"
 TYPES = ["가로 막대", "세로 막대", "선", "100% 막대", "히트맵", "점 (산점도)"]
 TYPE_HELP = {
@@ -34,6 +41,10 @@ TYPE_HELP = {
 
 def _axis(**kw):
     return alt.Axis(gridColor=GRID, domainColor="#c2c2c2", tickColor="#c2c2c2", **kw)
+
+
+def _tier_expr(field: str | None):
+    return TIER_LABEL if field == "규모" else alt.Undefined
 
 
 def _fold(s: pd.Series, keep: int) -> pd.Series:
@@ -128,7 +139,7 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         cols = [c for c in {x, y, color, label} if c]
         chart = (alt.Chart(d[cols], title=title)
                  .mark_circle(size=90, stroke="white", strokeWidth=2, **({} if color else {"color": PALETTE[0]}))
-                 .encode(**enc).add_params(sel).properties(height=HEIGHT + 30))
+                 .encode(**enc).add_params(sel).properties(height=HEIGHT + 10))
         return chart, [label]
 
     if t == "히트맵":
@@ -140,17 +151,19 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         peak = float(agg[v].max()) or 1.0
         sel = alt.selection_point(name=SEL, fields=[x, y], on="click")
         base = alt.Chart(agg, title=title).encode(
-            x=alt.X(f"{x}:N", sort=xs, title=None, axis=alt.Axis(labelAngle=-35, orient="top", labelLimit=70, labelOverlap=False, labelFontSize=10)),
-            y=alt.Y(f"{y}:N", sort=ys, title=None, axis=alt.Axis(labelLimit=120)),
+            x=alt.X(f"{x}:N", sort=xs, title=None, axis=alt.Axis(
+                labelAngle=0 if x == "규모" else -35, orient="top", labelLimit=70, labelOverlap=False,
+                labelFontSize=10, labelExpr=_tier_expr(x))),
+            y=alt.Y(f"{y}:N", sort=ys, title=None, axis=alt.Axis(labelLimit=120, labelExpr=_tier_expr(y))),
         )
         rect = base.mark_rect(cornerRadius=4, stroke="white", strokeWidth=2).encode(
-            color=alt.Color(f"{v}:Q", scale=alt.Scale(scheme="blues", domain=[0, peak]), legend=None),
+            color=alt.Color(f"{v}:Q", scale=alt.Scale(range=SEQ_RANGE, domain=[0, peak]), legend=None),
             opacity=alt.condition(sel, alt.value(1.0), alt.value(0.3)),
             tooltip=[x, y, alt.Tooltip(f"{v}:Q", format=fmt), "해당"]).add_params(sel)
         text = base.mark_text(fontSize=12).encode(
             text=alt.Text(f"{v}:Q", format=",.1f" if "평균" in v else "~s"),
             color=alt.condition(f"datum['{v}'] > {peak / 2}", alt.value("white"), alt.value("#191919")))
-        return (rect + text).properties(height=alt.Step(28)), [x, y]
+        return (rect + text).properties(height=alt.Step(19)), [x, y]
 
     # bar / line / 100% bar: one axis of categories, one of numbers, optional color split
     if color and not (color in fixed_colors):
@@ -192,15 +205,15 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         date_axis = fields[x][0] == "date"
         enc = dict(x=alt.X(f"{x}:N", sort=xs, title=None, scale=alt.Scale(paddingInner=0.3),
                            axis=alt.Axis(labelAngle=0, labelLimit=80, grid=False, labelOverlap=True,
-                                         labelExpr="slice(datum.label, 5)" if date_axis else alt.Undefined)),
+                                         labelExpr="slice(datum.label, 5)" if date_axis else _tier_expr(x))),
                    y=alt.Y(f"{v}:Q", title=None, stack=stack, axis=num_axis))
         height = HEIGHT
         rounded = {"cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4}
     else:  # 가로 막대, 100% 막대
         enc = dict(y=alt.Y(f"{x}:N", sort=xs, title=None, scale=alt.Scale(paddingInner=0.3),
-                           axis=alt.Axis(labelLimit=180, grid=False)),
+                           axis=alt.Axis(labelLimit=180, grid=False, labelExpr=_tier_expr(x))),
                    x=alt.X(f"{v}:Q", title=None, stack=stack, axis=num_axis))
-        height = alt.Step(24)
+        height = alt.Step(17)
         rounded = {"cornerRadiusEnd": 4}
     mark = alt.Chart(agg, title=title).mark_bar(
         **({"stroke": "white", "strokeWidth": 2} if color else rounded), cursor="pointer")
