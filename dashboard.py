@@ -380,6 +380,7 @@ SENTIMENT_COLORS = (["긍정", "혼합", "중립", "부정", "AI 확인 안 함"
 FIXED_COLORS = {"추세": TREND_COLORS, "감정": SENTIMENT_COLORS}
 CARD_HEIGHT = 232  # before the window size is known; size_to_window() makes two rows fill the screen
 ABOVE_CARDS = 234  # px from the top of the page to the first card row, plus the bottom margin
+TABLE_TOP = 184  # px above a tab's table (filters, tabs, one caption line) plus the bottom margin
 WINDOW_HEIGHT = 730  # browser window height, once the viewport component has reported it
 
 
@@ -902,8 +903,10 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
         table["구분"] = table["구분"].map(lambda s: SPONSOR_TEXT.get(s, s))
         ordered = view.sort_values("게시일", ascending=False)
         table = table.loc[ordered.index]
+        st.caption("행을 클릭하면 AI 요약, 제품 입력, 대응 상태 입력란이 팝업 창으로 열립니다.")
         event = st.dataframe(
             table, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+            height=fill_height(TABLE_TOP + (60 if picked else 0), len(table)),
             column_config={"조회수": st.column_config.NumberColumn(format="localized"),
                            "영상": st.column_config.TextColumn(width="large"),
                            "제품": st.column_config.ListColumn(width="medium")},
@@ -911,7 +914,6 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
         vid = ordered.iloc[event.selection.rows[0]]["id"] if event.selection.rows else None
         if open_once("mentions", vid):
             mention_dialog(vid, state, review, products, demo, store)
-        st.caption("행을 클릭하면 AI 요약, 제품 입력, 대응 상태 입력란이 팝업 창으로 열립니다.")
 
     with t_channels:
         st.caption("협찬 표시 없이 우리 브랜드를 언급한 채널입니다. 시딩·협업 1순위 후보로 볼 수 있어요. "
@@ -926,7 +928,7 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
             ch["분석됨"] = ch["분석됨"].map(lambda x: "✅ 인플루언서 분석 있음" if x else "")
             ch_event = st.dataframe(ch.drop(columns="channel_id").rename(columns={
                 "언급_영상": "자발적 언급 영상", "조회수_합계": "조회수 합계", "최근_게시일": "최근 언급"}),
-                hide_index=True, width="stretch", height=fill_height(180, len(ch)),
+                hide_index=True, width="stretch", height=fill_height(TABLE_TOP, len(ch)),
                 on_select="rerun", selection_mode="single-row", key="mention_channels",
                 column_config={"조회수 합계": st.column_config.NumberColumn(format="localized"),
                                "구독자": st.column_config.NumberColumn(format="localized")})
@@ -1094,8 +1096,10 @@ with tab_list:
     table = view[["채널", "규모", "구독자", "추세", "참여율", "분위기", "키워드", "추천 제품", "검토 상태", "분석일"]].copy()
     table["추세"] = table["추세"].map(lambda t: TREND_TEXT.get(t, t))
     table["분위기"] = [v + (" ⚠️" if r else "") for v, r in zip(view["분위기"], view["확인 필요"])]
+    st.caption("행을 클릭하면 상세 정보, 추천 제품, 제안 메일 초안이 팝업 창으로 열립니다.")
     event = st.dataframe(
         table, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+        height=fill_height(TABLE_TOP + (60 if picked else 0), len(table)),
         column_config={
             "규모": st.column_config.TextColumn(help=TIER_HELP),
             "구독자": st.column_config.NumberColumn(format="localized"),
@@ -1108,7 +1112,6 @@ with tab_list:
     cid = view.iloc[rows[0]]["id"] if rows else None
     if open_once("list", cid):
         detail_dialog(cid, state, review, products, demo, store)
-    st.caption("행을 클릭하면 상세 정보, 추천 제품, 제안 메일 초안이 팝업 창으로 열립니다.")
 
 with tab_kw:
     top_kw = [k for k, _ in count_lists(view["키워드"], top=40)]
