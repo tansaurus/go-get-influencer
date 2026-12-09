@@ -50,12 +50,13 @@ def influencer_rows(state: dict, products: dict, reviews: dict) -> list[list]:
     for r in recs:
         m = r.get("match", {})
         picks = m.get("picks", [])
-        rv = reviews.get(r["id"], ["신규", "", "", ""])
+        rv = reviews.get(r["id"], ["신규", "", "", "", ""])
+        confirmed = rv[4].strip() if len(rv) > 4 else ""  # vibe a marketer confirmed: wins, flag cleared
         rows.append([
             (r.get("analyzed_at") or "")[:10], r["title"], f"https://www.youtube.com/channel/{r['id']}",
             r.get("country") or "", r.get("tier", ""), r.get("subscribers") or "", r.get("trend", ""),
             round(r.get("engagement_rate", 0) * 100, 1), round(r.get("sponsored_ratio", 0) * 100),
-            r.get("vibe_label", ""), "예" if r.get("needs_review") else "",
+            confirmed or r.get("vibe_label", ""), "예" if r.get("needs_review") and not confirmed else "",
             ", ".join(r.get("keywords", [])), ", ".join(r.get("audience_concerns", [])),
             ", ".join(f"{p['brand']} {p['product']}" + (" (협찬)" if p.get("sponsored") else "")
                       for p in r.get("reviewed_products", [])),

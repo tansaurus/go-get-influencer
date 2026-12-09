@@ -37,6 +37,7 @@ SPONSOR_TEXT = {"자발적 언급 (추정)": "🌱 자발적 언급 (추정)", "
 SPONSOR_SHORT = {"자발적 언급 (추정)": "자발적", "광고 표기 있음": "광고 표기", "우리 협찬 채널": "우리 협찬"}
 KST = timezone(timedelta(hours=9))
 MENTION_EXPORT_TAB = "브랜드 언급 목록"  # influencer_agent.sheets.MENTION_TAB: the run's export table
+INFLUENCER_EXPORT_TAB = "인플루언서 목록"  # influencer_agent.sheets.INFLUENCER_TAB
 SHOW_DEMO_TOGGLE = False  # demo data kept in code, switch hidden on the team page
 
 BLUE = cb.PALETTE[0]  # single-series mark color (olive, palette slot 1)
@@ -57,7 +58,7 @@ st.set_page_config(page_title="인플루언서 탐색 대시보드", page_icon="
 st.html("""<style>
   /* white / black / muted olive, grayish pastel; compact so the dashboard fits one screen at 100% zoom */
   header[data-testid="stHeader"] {height: 2.4rem; background: transparent;}
-  .block-container {padding: 2.2rem 1.6rem 1rem; max-width: 1600px;}
+  .block-container {padding: 2.6rem 1.6rem 1rem; max-width: 1600px;}
   .block-container [data-testid="stVerticalBlock"] {gap: .55rem;}
   h1 {font-size: 1.5rem !important; font-weight: 800 !important; letter-spacing: -.02em; color: #1c1c1a;
       padding: 0 0 .15rem !important; line-height: 1.4 !important;}  /* room for descenders: no clipped title */
@@ -90,6 +91,20 @@ def read_json(path: Path, default: dict) -> dict:
     if not path.exists():
         return default
     return _read_json(str(path), path.stat().st_mtime)
+
+
+def vibe_groups() -> list[str]:
+    """Vibe group names from taxonomy.yaml (the list a marketer picks from when confirming)."""
+    path = ROOT / "taxonomy.yaml"
+    if not path.exists():
+        return []
+    return _vibe_groups(str(path), path.stat().st_mtime)
+
+
+@st.cache_data
+def _vibe_groups(path: str, mtime: float) -> list[str]:
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return [g["name"] for g in data.get("groups") or [] if g.get("name")]
 
 
 @st.cache_data
@@ -330,8 +345,9 @@ def build_frame(state: dict, review: dict, products: dict) -> pd.DataFrame:
             "추세": r.get("trend", "판단 불가"),
             "참여율": round(r.get("engagement_rate", 0) * 100, 1),
             "협찬 비율": round(r.get("sponsored_ratio", 0) * 100),
-            "분위기": r.get("vibe_label", "미분류"),
-            "확인 필요": bool(r.get("needs_review")),
+            # a marketer's confirmed vibe wins over the AI's and clears the "사람 확인 필요" flag
+            "분위기": rv.get("vibe") or r.get("vibe_label", "미분류"),
+            "확인 필요": bool(r.get("needs_review")) and not rv.get("vibe"),
             "키워드": r.get("keywords", []),
             "시청자 고민": r.get("audience_concerns", []),
             "추천 제품": [products.get(p["product_id"], {}).get("name", p["product_id"]) for p in picks],
@@ -355,16 +371,24 @@ SENTIMENT_COLORS = (["긍정", "혼합", "중립", "부정", "AI 확인 안 함"
                     [BLUE, "#b6bf8c", "#b5b4a8", "#8f5aa0", "#e6e6de"])
 FIXED_COLORS = {"추세": TREND_COLORS, "감정": SENTIMENT_COLORS}
 CARD_HEIGHT = 232  # before the window size is known; size_to_window() makes two rows fill the screen
-ABOVE_CARDS = 265  # px from the top of the page to the first card row, plus the bottom margin
+ABOVE_CARDS = 234  # px from the top of the page to the first card row, plus the bottom margin
+WINDOW_HEIGHT = 730  # browser window height, once the viewport component has reported it
+
+
+def fill_height(above: int, rows: int) -> int:
+    """Table height that reaches the bottom of the window (`above` = px used above the table),
+    but no taller than its rows need (35px a row + header)."""
+    return max(200, min(WINDOW_HEIGHT - above, 38 + 35 * rows))
 _viewport = components.declare_component("viewport", path=str(ROOT / "components" / "viewport"))
 
 
 def size_to_window() -> None:
     """Read the browser window size (sent by a tiny component) and size the cards and charts to it:
     two rows of cards fill exactly one screen, whatever the monitor or zoom."""
-    global CARD_HEIGHT
+    global CARD_HEIGHT, WINDOW_HEIGHT
     vp = _viewport(key="viewport", default=None) or {}
     if vp.get("h"):
+        WINDOW_HEIGHT = vp["h"]
         CARD_HEIGHT = max(232, int((vp["h"] - ABOVE_CARDS) / 2))
     card_w = int((vp.get("w") or 1200) - 51 - 2 * 16) // 3 - 30  # main width - padding - gaps, minus card padding
     cb.fit(CARD_HEIGHT, card_w)
@@ -480,8 +504,10 @@ def dashboard_grid(df: pd.DataFrame, fields: dict, unit: str, label: str, preset
 
 
 def page_header(title: str, demo: bool, run_line: str, help: str | None = None) -> None:
-    """One-line title; the last-run status goes to the sidebar so the charts get the vertical space."""
-    st.title(title + ("  :orange-badge[🧪 데모 데이터]" if demo else ""), help=help)
+    """No page title (the sidebar already says which screen this is): the charts get the space.
+    The last-run status goes to the sidebar; `title` is kept for the browser tab only."""
+    if demo:
+        st.badge("🧪 데모 데이터 (가상)", color="orange")
     if run_line:
         st.sidebar.divider()
         st.sidebar.markdown(f"<div style='color:#5d6052;font-size:.8rem'>{run_line}</div>",
@@ -555,12 +581,18 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
     if fan:
         st.success(f"광고 표기 없이 우리 브랜드를 언급한 영상이 {fan}건 있는 채널입니다 (브랜드 언급 화면 참고).", icon="🌱")
 
-    left, right = st.columns([3, 2])
-    with left:
+    # row 1: who they are | what to offer | what we decided (the action sits at the top, not under the email)
+    c1, c2, c3 = st.columns([1.25, 1, 1])
+    with c1.container(border=True, key=f"card_d_vibe_{cid}"):
         conf = rec.get("vibe_confidence")
-        flag = "  ⚠️ 사람 확인 필요" if rec.get("needs_review") else ""
-        st.markdown(f"**분위기: {rec.get('vibe_label', '미분류')}**"
-                    + (f" (확신도 {conf:.0%})" if conf is not None else "") + flag)
+        confirmed = review.get(cid, {}).get("vibe")
+        if confirmed:
+            st.markdown(f"**분위기: {confirmed}** ✅ 담당자 확인"
+                        + (f"  ·  AI 판단은 {rec.get('vibe_label', '미분류')}" if confirmed != rec.get("vibe_label") else ""))
+        else:
+            flag = "  ⚠️ 사람 확인 필요 (오른쪽 '검토 상태'에서 분위기를 확인해 주세요)" if rec.get("needs_review") else ""
+            st.markdown(f"**분위기: {rec.get('vibe_label', '미분류')}**"
+                        + (f" (확신도 {conf:.0%})" if conf is not None else "") + flag)
         st.markdown(tf.md(tf.vibe_points(rec)))
         with st.expander("AI가 판단한 근거 보기"):
             for e in rec.get("vibe_evidence", []):
@@ -570,18 +602,8 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
         st.markdown("**시청자 반응**\n" + tf.md(tf.audience_points(rec)))
         st.markdown("**시청자 고민:** " + (", ".join(rec.get("audience_concerns", [])) or "-"))
 
-        prods = rec.get("reviewed_products", [])
-        st.markdown("**최근 리뷰한 제품**")
-        if prods:
-            st.dataframe(pd.DataFrame([{"브랜드": p["brand"], "제품": p["product"],
-                                        "협찬": "예" if p["sponsored"] else "", "영상": p["video_title"]}
-                                       for p in prods]), hide_index=True, width="stretch")
-        else:
-            st.caption("확인된 제품 없음")
-        subscriber_line(state.get("subscriber_history", {}).get(cid, []))
-
-    with right:
-        match = rec.get("match", {})
+    match = rec.get("match", {})
+    with c2.container(border=True, key=f"card_d_picks_{cid}"):
         st.markdown("**추천 제품**")
         for p in match.get("picks", []):
             prod = products.get(p["product_id"], {})
@@ -593,18 +615,24 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
         verdict, cautions = tf.fit(match)
         st.info(f"**적합도:** {verdict}" + ("\n\n" + tf.md(cautions) if cautions else ""), icon="💡")
 
-        email = match.get("email", {})
-        st.markdown(f"**제안 메일 초안** ({email.get('language', '?')}) — 검토 후 직접 발송하세요")
-        contact = ", ".join(rec.get("public_emails", [])) or "채널 소개에 공개 이메일 없음"
-        st.caption(f"연락처: {contact}")
-        st.code(email.get("subject", ""), language=None)
-        st.code(email.get("body", ""), language=None, wrap_lines=True)
-
+    with c3.container(border=True, key=f"card_d_review_{cid}"):
         st.markdown("**검토 상태**")
         rv = review.get(cid, {})
         cur = rv.get("status") if rv.get("status") in STATUSES else "신규"
+        ai_vibe = rec.get("vibe_label", "미분류")
+        confirmed = rv.get("vibe") or ""
+        ask_vibe = bool(rec.get("needs_review") or confirmed)  # only for channels the AI was unsure about
         with st.form(f"review_{cid}"):
             status = st.selectbox("상태", STATUSES, index=STATUSES.index(cur))
+            vibe = None
+            if ask_vibe:
+                groups = [g for g in dict.fromkeys(vibe_groups() + [ai_vibe, confirmed, "해당 없음"]) if g]
+                vibe = st.selectbox(
+                    "분위기 확인 ⚠️" if not confirmed else "분위기 (확인 완료)", groups,
+                    index=groups.index(confirmed or ai_vibe),
+                    help=f"AI 판단: {ai_vibe}" + (f" (확신도 {conf:.0%})" if conf is not None else "")
+                         + ". 맞으면 그대로, 틀리면 맞는 그룹으로 바꿔 저장하세요. 저장하면 '사람 확인 필요'에서 빠지고 "
+                           "대시보드·구글시트에 이 분위기로 반영됩니다.")
             memo = st.text_area("메모", rv.get("memo", ""), placeholder="예: 12/10 메일 발송, 답장 대기")
             author = st.text_input("작성자", current_user_email() or st.session_state.get("author", ""),
                                    placeholder="이름 또는 이메일")
@@ -612,16 +640,40 @@ def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo:
                 st.session_state["author"] = author
                 try:
                     store.save(cid, rec["title"], status, memo, author,
-                               datetime.now(KST).isoformat(timespec="seconds"))
+                               datetime.now(KST).isoformat(timespec="seconds"), extra=vibe)
+                    synced = (vibe is not None and store.kind == "sheet" and vibe != confirmed
+                              and store.update_export_cells(INFLUENCER_EXPORT_TAB, "channel_id", cid,
+                                                            {"분위기": vibe, "사람 확인 필요": ""}))
                 except Exception as e:
                     st.error(f"저장하지 못했습니다: {type(e).__name__}: {e}")
                 else:
                     load_reviews.clear()
-                    st.toast("저장했습니다.", icon="✅")
+                    st.toast("저장했습니다." + (" 구글시트 '인플루언서 목록'에도 반영했습니다." if synced else ""),
+                             icon="✅")
                     st.rerun()
         if rv.get("updated_at"):
             who = f" · {rv['updated_by']}" if rv.get("updated_by") else ""
             st.caption(f"마지막 수정 {rv['updated_at'][:16].replace('T', ' ')}{who}")
+
+    # row 2: the email to send | their history
+    e1, e2 = st.columns([1.25, 2])
+    with e1.container(border=True, key=f"card_d_email_{cid}"):
+        email = match.get("email", {})
+        st.markdown(f"**제안 메일 초안** ({email.get('language', '?')}) — 검토 후 직접 발송하세요")
+        contact = ", ".join(rec.get("public_emails", [])) or "채널 소개에 공개 이메일 없음"
+        st.caption(f"연락처: {contact}")
+        st.code(email.get("subject", ""), language=None)
+        st.code(email.get("body", ""), language=None, wrap_lines=True)
+    with e2.container(border=True, key=f"card_d_history_{cid}"):
+        prods = rec.get("reviewed_products", [])
+        st.markdown("**최근 리뷰한 제품**")
+        if prods:
+            st.dataframe(pd.DataFrame([{"브랜드": p["brand"], "제품": p["product"],
+                                        "협찬": "예" if p["sponsored"] else "", "영상": p["video_title"]}
+                                       for p in prods]), hide_index=True, width="stretch")
+        else:
+            st.caption("확인된 제품 없음")
+        subscriber_line(state.get("subscriber_history", {}).get(cid, []))
 
 
 # ---- brand mentions page ------------------------------------------------------
@@ -728,10 +780,10 @@ def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict,
                 entered = "" if picked == auto else ", ".join(picked)
                 try:
                     store.save(vid, m["title"][:100], status, memo, author,
-                               datetime.now(KST).isoformat(timespec="seconds"), products=entered)
+                               datetime.now(KST).isoformat(timespec="seconds"), extra=entered)
                     synced = (store.kind == "sheet" and picked != (manual or auto)
-                              and store.update_export_cell(MENTION_EXPORT_TAB, "video_id", vid, "언급된 제품",
-                                                           ", ".join(picked)))
+                              and store.update_export_cells(MENTION_EXPORT_TAB, "video_id", vid,
+                                                            {"언급된 제품": ", ".join(picked)}))
                 except Exception as e:
                     st.error(f"저장하지 못했습니다: {type(e).__name__}: {e}")
                 else:
@@ -837,7 +889,7 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
             ch["분석됨"] = ch["분석됨"].map(lambda x: "✅ 인플루언서 분석 있음" if x else "")
             st.dataframe(ch.drop(columns="channel_id").rename(columns={
                 "언급_영상": "자발적 언급 영상", "조회수_합계": "조회수 합계", "최근_게시일": "최근 언급"}),
-                hide_index=True, width="stretch",
+                hide_index=True, width="stretch", height=fill_height(180, len(ch)),
                 column_config={"조회수 합계": st.column_config.NumberColumn(format="localized"),
                                "구독자": st.column_config.NumberColumn(format="localized")})
 
