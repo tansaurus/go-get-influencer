@@ -1,3 +1,8 @@
 [theme]
+base = "light"
 primaryColor = "#257de0"
-baseRadius = "0.6rem"
+backgroundColor = "#f4f6fa"          # light gray page, white cards (admin-dashboard look)
+secondaryBackgroundColor = "#ffffff" # sidebar and inputs
+textColor = "#1f2937"
+baseRadius = "0.75rem"
+borderColor = "#e5e8ef"
