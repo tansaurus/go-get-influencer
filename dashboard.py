@@ -32,6 +32,7 @@ MENTION_STATUSES = ["신규", "확인함", "감사 연락 예정", "연락함", 
 SPONSOR_ORDER = ["자발적 언급 (추정)", "광고 표기 있음", "우리 협찬 채널"]
 SPONSOR_TEXT = {"자발적 언급 (추정)": "🌱 자발적 언급 (추정)", "광고 표기 있음": "💰 광고 표기 있음",
                 "우리 협찬 채널": "🤝 우리 협찬 채널"}
+SPONSOR_SHORT = {"자발적 언급 (추정)": "자발적", "광고 표기 있음": "광고 표기", "우리 협찬 채널": "우리 협찬"}
 KST = timezone(timedelta(hours=9))
 
 BLUE = "#257de0"     # single-series mark color (reference palette slot 1)
@@ -47,6 +48,14 @@ RUN_STATUS = {
 }
 
 st.set_page_config(page_title="인플루언서 탐색 대시보드", page_icon="🔎", layout="wide")
+st.html("""<style>
+  .block-container {padding-top: 2.2rem;}
+  /* KPI numbers as cards */
+  [data-testid="stMetric"] {border: 1px solid rgba(128,128,128,.25); border-radius: .6rem; padding: .7rem 1rem;}
+  [data-testid="stMetricValue"] {font-size: 1.6rem;}
+  /* chart picker buttons a little tighter */
+  [data-testid="stPills"] button {font-size: .85rem;}
+</style>""")
 
 
 # ---- data -------------------------------------------------------------------
@@ -121,8 +130,8 @@ RUN_BUTTONS = [  # (command, button label, what it costs)
     ("discover", "🔎 인플루언서 탐색 실행", "YouTube 할당량 약 1,500~2,000 · AI 분석 최대 5명"),
     ("mentions", "📣 브랜드 언급 실행", "YouTube 할당량 약 850 · AI 확인 최대 20건"),
 ]
-RUN_STATUS = {"queued": "⏳ 대기 중", "in_progress": "🏃 실행 중", "success": "✅ 완료",
-              "failure": "❌ 실패", "cancelled": "⏹️ 취소됨"}
+ACTION_STATUS = {"queued": "⏳ 대기 중", "in_progress": "🏃 실행 중", "success": "✅ 완료",
+                 "failure": "❌ 실패", "cancelled": "⏹️ 취소됨"}
 
 
 def _find_secret(name: str):
@@ -227,7 +236,7 @@ def run_panel() -> None:
             st.success(f"**{cmd}** 실행이 끝났습니다. 결과는 Slack에 왔고, 이 화면에는 1~2분 안에 반영됩니다 "
                        "(안 보이면 '새로고침').", icon="✅")
         else:
-            st.error(f"**{cmd}** 실행이 {RUN_STATUS.get(concl, concl)} 상태로 끝났습니다. [로그 보기]({url})")
+            st.error(f"**{cmd}** 실행이 {ACTION_STATUS.get(concl, concl)} 상태로 끝났습니다. [로그 보기]({url})")
     busy = next((r for r in runs if r.active), None)
     starting = time.time() - st.session_state.get("dispatched_at", 0) < 90  # GitHub lists a new run after a few s
     if busy or starting:
@@ -251,7 +260,7 @@ def run_panel() -> None:
             for r in runs:
                 when = (datetime.fromisoformat(r.created_at.replace("Z", "+00:00")).astimezone(KST)
                         .strftime("%m/%d %H:%M"))
-                state = RUN_STATUS.get(r.conclusion or r.status, r.conclusion or r.status)
+                state = ACTION_STATUS.get(r.conclusion or r.status, r.conclusion or r.status)
                 st.markdown(f"{state} · [{r.command}]({r.url}) · {when}")
 
 
@@ -294,39 +303,158 @@ def _axis(**kw):
     return alt.Axis(gridColor=GRID, domainColor="#c2c2c2", tickColor="#c2c2c2", **kw)
 
 
-def hbar(counts: list[tuple[str, int]], title: str, unit: str = "인플루언서 수"):
+def hbar(counts: list[tuple[str, int]], title: str, unit: str = "인플루언서 수", fmt: str = "d"):
     if not counts:
         st.caption(f"{title}: 데이터 없음")
         return
     df = pd.DataFrame(counts, columns=["항목", unit])
+    axis = _axis(tickMinStep=1, format=fmt) if fmt == "d" else _axis(format=fmt)
     chart = (
         alt.Chart(df, title=title)
         .mark_bar(color=BLUE, cornerRadiusEnd=4)
         .encode(
-            x=alt.X(f"{unit}:Q", title=unit, axis=_axis(tickMinStep=1, format="d")),
+            x=alt.X(f"{unit}:Q", title=unit, axis=axis),
             y=alt.Y("항목:N", sort="-x", title=None, scale=alt.Scale(paddingInner=0.35),
                     axis=alt.Axis(grid=False, labelLimit=280)),
-            tooltip=[alt.Tooltip("항목:N"), alt.Tooltip(f"{unit}:Q")],
+            tooltip=[alt.Tooltip("항목:N"), alt.Tooltip(f"{unit}:Q", format=",.1f" if fmt != "d" else ",d")],
         )
         .properties(height=alt.Step(28))  # fixed row height, so short lists don't get squashed
     )
     st.altair_chart(chart, width="stretch")
 
 
-def tier_bar(df: pd.DataFrame):
-    counts = df["규모"].value_counts()
-    data = pd.DataFrame({"규모": TIER_ORDER, "인플루언서 수": [int(counts.get(t, 0)) for t in TIER_ORDER]})
+def vbar(labels: list[str], values: list[int], title: str, unit: str):
+    """Counts over a fixed, meaningful order (tiers, review steps): every category shown, even zero."""
+    data = pd.DataFrame({"항목": labels, unit: values})
     chart = (
-        alt.Chart(data, title="규모별 인플루언서")
+        alt.Chart(data, title=title)
         .mark_bar(color=BLUE, cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=36)
         .encode(
-            x=alt.X("규모:N", sort=TIER_ORDER, title=None, axis=alt.Axis(labelAngle=0, grid=False)),
-            y=alt.Y("인플루언서 수:Q", axis=_axis(tickMinStep=1, format="d")),
-            tooltip=["규모", "인플루언서 수"],
+            x=alt.X("항목:N", sort=labels, title=None, axis=alt.Axis(labelAngle=0, grid=False)),
+            y=alt.Y(f"{unit}:Q", title=None, axis=_axis(tickMinStep=1, format=",d")),
+            tooltip=["항목", alt.Tooltip(f"{unit}:Q", format=",d")],
         )
-        .properties(height=220)
+        .properties(height=240)
     )
     st.altair_chart(chart, width="stretch")
+
+
+def tier_bar(df: pd.DataFrame):
+    counts = df["규모"].value_counts()
+    vbar(TIER_ORDER, [int(counts.get(t, 0)) for t in TIER_ORDER], "규모별 인플루언서", "인플루언서 수")
+
+
+# categorical slots 1-3 of the reference palette + neutral gray for "unknown"
+TREND_COLORS = (["상승", "정체", "하락", "판단 불가"], [BLUE, "#00b894", "#f47230", "#a3a3a3"])
+# diverging: positive (blue) -> neutral gray -> negative (orange); unchecked is a pale gray
+SENTIMENT_COLORS = (["긍정", "혼합", "중립", "부정", "AI 확인 안 함"],
+                    [BLUE, "#8fbcef", "#b5b5b5", "#f47230", "#e3e3e3"])
+
+
+def scatter_reach(view: pd.DataFrame):
+    d = view[view["구독자"] > 0]
+    if d.empty:
+        st.caption("구독자 × 참여율: 데이터 없음")
+        return
+    domain, colors = TREND_COLORS
+    chart = (
+        alt.Chart(d, title="구독자 × 참여율 (오른쪽 위일수록 크고 반응 좋은 채널)")
+        .mark_circle(size=110, opacity=0.9, stroke="white", strokeWidth=2)
+        .encode(
+            x=alt.X("구독자:Q", scale=alt.Scale(type="log"), axis=_axis(format="~s"), title="구독자 (로그)"),
+            y=alt.Y("참여율:Q", title="참여율 (%)", axis=_axis()),
+            color=alt.Color("추세:N", scale=alt.Scale(domain=domain, range=colors),
+                            legend=alt.Legend(orient="top", title=None)),
+            tooltip=["채널", "규모", alt.Tooltip("구독자:Q", format=","), alt.Tooltip("참여율:Q", format=".1f"),
+                     "추세", "분위기"],
+        )
+        .properties(height=300)
+    )
+    st.altair_chart(chart, width="stretch")
+
+
+def heatmap(d: pd.DataFrame, row: str, col: str, col_order: list[str], title: str, unit: str):
+    """Count of rows per (row, col) cell; one-hue sequential color, number printed in each cell."""
+    if d.empty:
+        st.caption(f"{title}: 데이터 없음")
+        return
+    counts = d.groupby([row, col]).size().reset_index(name=unit)
+    cols = [c for c in col_order if c in set(counts[col])] + sorted(set(counts[col]) - set(col_order))
+    base = alt.Chart(counts, title=title).encode(
+        x=alt.X(f"{col}:N", sort=cols, title=None, scale=alt.Scale(paddingInner=0),
+                axis=alt.Axis(labelAngle=0, orient="top", labelLimit=90)),
+        y=alt.Y(f"{row}:N", title=None, axis=alt.Axis(labelLimit=220)),
+    )
+    peak = max(int(counts[unit].max()), 1)
+    rect = base.mark_rect(cornerRadius=4, stroke="white", strokeWidth=2).encode(
+        color=alt.Color(f"{unit}:Q", scale=alt.Scale(scheme="blues", domain=[0, peak]), legend=None),
+        tooltip=[row, col, f"{unit}:Q"],
+    )
+    text = base.mark_text(fontSize=13).encode(
+        text=f"{unit}:Q",
+        color=alt.condition(f"datum['{unit}'] > {peak / 2}", alt.value("white"), alt.value("#191919")),
+    )
+    st.altair_chart((rect + text).properties(height=alt.Step(34), width=alt.Step(92)), width="content")
+
+
+def stacked_share(d: pd.DataFrame, row: str, part: str, colors: tuple[list, list], title: str):
+    """Share of each part within a row (100% bars), so rows of different size compare fairly."""
+    if d.empty:
+        st.caption(f"{title}: 데이터 없음")
+        return
+    counts = d.groupby([row, part]).size().reset_index(name="영상 수")
+    domain, rng = colors
+    chart = (
+        alt.Chart(counts, title=title)
+        .mark_bar(stroke="white", strokeWidth=2)
+        .encode(
+            x=alt.X("영상 수:Q", stack="normalize", title=None, axis=_axis(format="%")),
+            y=alt.Y(f"{row}:N", title=None, scale=alt.Scale(paddingInner=0.3), axis=alt.Axis(labelLimit=220)),
+            color=alt.Color(f"{part}:N", scale=alt.Scale(domain=domain, range=rng),
+                            legend=alt.Legend(orient="top", title=None)),
+            order=alt.Order("sort_key:Q"),
+            tooltip=[row, part, "영상 수:Q"],
+        )
+        .transform_calculate(sort_key=f"indexof({json.dumps(domain, ensure_ascii=False)}, datum['{part}'])")
+        .properties(height=alt.Step(34))
+    )
+    st.altair_chart(chart, width="stretch")
+
+
+def cumulative_line(dates: pd.Series, title: str, unit: str):
+    dates = dates[dates != ""]
+    if dates.nunique() < 2:
+        st.caption(f"{title}: 이틀 이상 기록이 쌓이면 나타납니다.")
+        return
+    per_day = dates.value_counts().sort_index()
+    df = pd.DataFrame({"날짜": pd.to_datetime(per_day.index), unit: per_day.cumsum().values})
+    chart = (
+        alt.Chart(df, title=title)
+        .mark_line(color=BLUE, strokeWidth=2, interpolate="step-after",
+                   point=alt.OverlayMarkDef(color=BLUE, size=64, filled=True))
+        .encode(
+            x=alt.X("날짜:T", title=None, axis=_axis(format="%m/%d")),
+            y=alt.Y(f"{unit}:Q", title=None, axis=_axis(tickMinStep=1, format="d")),
+            tooltip=[alt.Tooltip("날짜:T", format="%Y-%m-%d"), f"{unit}:Q"],
+        )
+        .properties(height=240)
+    )
+    st.altair_chart(chart, width="stretch")
+
+
+def chart_picker(charts: dict, default: list[str], key: str) -> None:
+    """Let the marketer pick which charts to see; picks are kept while the page is open."""
+    picked = st.pills("보고 싶은 그래프를 고르세요", list(charts), selection_mode="multi",
+                      default=default, key=key)
+    if not picked:
+        st.caption("위에서 그래프를 하나 이상 고르면 여기에 나타납니다.")
+        return
+    cols = st.columns(2)
+    for i, name in enumerate(picked):
+        desc, draw = charts[name]
+        with cols[i % 2].container(border=True):
+            st.caption(desc)
+            draw()
 
 
 def subscriber_line(history: list[list]):
@@ -453,14 +581,16 @@ def daily_bar(dates: pd.Series, title: str):
         return
     counts = dates.value_counts()
     days = pd.date_range(min(dates), max(dates), freq="D")
-    df = pd.DataFrame({"날짜": days, "언급 영상": [int(counts.get(d.strftime("%Y-%m-%d"), 0)) for d in days]})
+    labels = [d.strftime("%m/%d") for d in days]  # one band per day: even bars, one label per day
+    df = pd.DataFrame({"날짜": labels, "언급 영상": [int(counts.get(d.strftime("%Y-%m-%d"), 0)) for d in days]})
     chart = (
         alt.Chart(df, title=title)
         .mark_bar(color=BLUE, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
         .encode(
-            x=alt.X("날짜:T", title=None, axis=alt.Axis(format="%m/%d", grid=False, labelAngle=0)),
+            x=alt.X("날짜:O", sort=labels, title=None, scale=alt.Scale(paddingInner=0.3),
+                    axis=alt.Axis(grid=False, labelAngle=0, labelOverlap=True)),
             y=alt.Y("언급 영상:Q", title=None, axis=_axis(tickMinStep=1, format="d")),
-            tooltip=[alt.Tooltip("날짜:T", format="%Y-%m-%d"), alt.Tooltip("언급 영상:Q")],
+            tooltip=["날짜", alt.Tooltip("언급 영상:Q")],
         )
         .properties(height=220)
     )
@@ -477,6 +607,7 @@ def mention_frame(state: dict, review: dict, products: dict) -> pd.DataFrame:
             "영상": m["title"],
             "채널": m["channel"],
             "channel_id": m["channel_id"],
+            "브랜드": pn.mention_brand(m) or "여러 브랜드",
             "규모": m.get("tier", "비공개"),
             "구독자": m.get("subscribers") or 0,
             "조회수": m.get("views", 0),
@@ -490,6 +621,69 @@ def mention_frame(state: dict, review: dict, products: dict) -> pd.DataFrame:
             "분석된 인플루언서": m["channel_id"] in state.get("influencers", {}),
         })
     return pd.DataFrame(rows)
+
+
+def influencer_charts(view: pd.DataFrame) -> dict:
+    """name -> (what question it answers, draw function). Order here is the order of the buttons."""
+    eng = view.groupby("분위기")["참여율"].mean().sort_values(ascending=False)
+    status = view["검토 상태"].value_counts()
+    return {
+        "규모별": ("나노~메가 중 어느 규모가 많은지", lambda: tier_bar(view)),
+        "분위기별": ("분위기 그룹마다 몇 명인지", lambda: hbar(Counter(view["분위기"]).most_common(), "분위기별 인플루언서")),
+        "구독자 × 참여율": ("규모 대비 반응이 좋은 채널 찾기 · 점에 마우스를 올리면 채널명",
+                       lambda: scatter_reach(view)),
+        "분위기 × 규모": ("어느 분위기에 어느 규모 채널이 몰려 있는지 (숫자 = 인플루언서 수)",
+                      lambda: heatmap(view, "분위기", "규모", TIER_ORDER, "분위기 × 규모", "인플루언서 수")),
+        "분위기별 참여율": ("어느 분위기 채널이 시청자 반응이 좋은지 (평균)",
+                     lambda: hbar([(k, round(float(v), 1)) for k, v in eng.items()], "분위기별 평균 참여율",
+                                  unit="평균 참여율 (%)", fmt=".1f")),
+        "브랜드별 추천": ("어느 브랜드 제품이 몇 명에게 추천됐는지",
+                    lambda: hbar(count_lists(view["추천 브랜드"]), "브랜드별 추천 인플루언서")),
+        "많이 추천된 제품": ("어떤 제품이 자주 추천되는지",
+                     lambda: hbar(count_lists(view["추천 제품"], top=20), "많이 추천된 제품", unit="추천 횟수")),
+        "키워드": ("채널 콘텐츠에 자주 나오는 키워드 (상위 15)",
+                lambda: hbar(count_lists(view["키워드"]), "자주 나오는 키워드")),
+        "시청자 고민": ("댓글·영상에서 보이는 시청자 피부 고민 (상위 15)",
+                   lambda: hbar(count_lists(view["시청자 고민"]), "시청자 고민 키워드")),
+        "누적 인플루언서": ("분석한 인플루언서가 날짜별로 얼마나 쌓였는지",
+                     lambda: cumulative_line(view["분석일"], "누적 분석 인플루언서", "인플루언서 수")),
+        "검토 진행": ("검토 상태별 인원 (신규 → 연락 → 협업)",
+                  lambda: vbar(STATUSES, [int(status.get(s, 0)) for s in STATUSES], "검토 진행 상황", "인플루언서 수")),
+    }
+
+
+def mention_charts(view: pd.DataFrame) -> dict:
+    tiers = TIER_ORDER + ["비공개"]
+    views_by_tier = view.groupby("규모")["조회수"].sum()
+    top = view.nlargest(10, "조회수")
+    status = view["상태"].value_counts()
+    return {
+        "게시일별 언급": ("날짜별로 언급 영상이 몇 개 올라왔는지", lambda: daily_bar(view["게시일"], "게시일별 언급 영상 수")),
+        "브랜드별 언급": ("세 브랜드 중 어디가 많이 언급되는지",
+                    lambda: hbar(Counter(view["브랜드"]).most_common(), "브랜드별 언급 영상", unit="영상 수")),
+        "브랜드별 태도": ("브랜드마다 긍정·부정 비율 (막대 전체 = 100%)",
+                    lambda: stacked_share(view, "브랜드", "감정", SENTIMENT_COLORS, "브랜드별 태도 비율")),
+        "언급된 제품": ("어떤 제품이 영상에 많이 나오는지 (제품표 기준으로 통일)",
+                   lambda: hbar(count_lists(view["제품"]), "언급된 제품", unit="영상 수")),
+        "제품 × 협찬 구분": ("제품별로 자발적 언급과 광고가 얼마나 되는지",
+                       lambda: heatmap(view.explode("제품").dropna(subset=["제품"]).assign(구분=lambda d: d["구분"].map(SPONSOR_SHORT)),
+                                       "제품", "구분", list(SPONSOR_SHORT.values()),
+                                       "제품 × 협찬 구분", "영상 수")),
+        "협찬 구분": ("자발적 언급과 광고 영상의 비중",
+                  lambda: hbar([(k, int(v)) for k, v in view["구분"].value_counts().items()], "협찬 구분", unit="영상 수")),
+        "태도": ("우리 제품을 어떻게 이야기했는지",
+               lambda: hbar(Counter(view["감정"]).most_common(), "우리 제품에 대한 태도", unit="영상 수")),
+        "언급 방식": ("단독 리뷰인지, 여러 제품 중 하나인지 등",
+                  lambda: hbar(Counter(view["유형"]).most_common(), "언급 방식", unit="영상 수")),
+        "규모별 조회수": ("어느 규모 채널의 언급이 조회수를 많이 만들었는지",
+                    lambda: vbar(tiers, [int(views_by_tier.get(t, 0)) for t in tiers], "채널 규모별 조회수 합계", "조회수")),
+        "조회수 상위 영상": ("가장 많이 본 언급 영상 10개",
+                     lambda: hbar([(f"{r['채널']} · {r['영상'][:28]}", int(r["조회수"])) for _, r in top.iterrows()],
+                                  "조회수 상위 언급 영상", unit="조회수", fmt=",d")),
+        "대응 진행": ("대응 상태별 영상 수",
+                  lambda: vbar(MENTION_STATUSES, [int(status.get(s, 0)) for s in MENTION_STATUSES],
+                               "대응 진행 상황", "영상 수")),
+    }
 
 
 def mention_detail(vid: str, m: dict, state: dict, review: dict, products: dict, demo: bool, store):
@@ -610,14 +804,9 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
             st.markdown(f"**마지막 확인** {last.get('started_at', last['date'])[:16].replace('T', ' ')} · {icon} {label}")
             if last.get("error"):
                 st.error(last["error"])
-        daily_bar(view["게시일"], "게시일별 언급 영상 수")
-        c1, c2 = st.columns(2)
-        with c1:
-            hbar([(k_, int(v)) for k_, v in view["구분"].value_counts().items()], "협찬 구분", unit="영상 수")
-            hbar(Counter(view["감정"]).most_common(), "우리 제품에 대한 태도", unit="영상 수")
-        with c2:
-            hbar(count_lists(view["제품"]), "언급된 제품", unit="영상 수")
-            hbar(Counter(view["유형"]).most_common(), "언급 방식", unit="영상 수")
+        st.divider()
+        chart_picker(mention_charts(view), ["게시일별 언급", "브랜드별 언급", "브랜드별 태도", "언급된 제품"],
+                     key="mention_charts")
 
     with t_videos:
         table = view[["게시일", "영상", "채널", "규모", "조회수", "구분", "감정", "제품", "상태"]].copy()
@@ -793,14 +982,9 @@ with tab_over:
         if last.get("error"):
             st.error(last["error"])
 
-    c1, c2 = st.columns(2)
-    with c1:
-        tier_bar(view)
-        hbar(count_lists(view["키워드"]), "자주 나오는 키워드 (상위 15)")
-    with c2:
-        hbar(Counter(view["분위기"]).most_common(), "분위기별 인플루언서")
-        hbar(count_lists(view["시청자 고민"]), "시청자 고민 키워드 (상위 15)")
-    hbar(count_lists(view["추천 제품"], top=20), "많이 추천된 제품", unit="추천 횟수")
+    st.divider()
+    chart_picker(influencer_charts(view), ["분위기별", "구독자 × 참여율", "분위기 × 규모", "많이 추천된 제품"],
+                 key="influencer_charts")
 
 with tab_list:
     table = view[["채널", "규모", "구독자", "추세", "참여율", "분위기", "키워드", "추천 제품", "검토 상태", "분석일"]].copy()
