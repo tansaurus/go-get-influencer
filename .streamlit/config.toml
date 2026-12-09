@@ -6,3 +6,7 @@ secondaryBackgroundColor = "#ffffff" # inputs
 textColor = "#1c1c1a"                # near-black
 baseRadius = "0.75rem"
 borderColor = "#e1e3d6"
+# Pretendard: a Korean UI font made for screens (clear at small sizes); the dynamic-subset CSS only
+# downloads the glyphs a page uses. Falls back to the system font if the CDN is unreachable.
+font = "Pretendard Variable:https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css, sans-serif"
+baseFontSize = 15

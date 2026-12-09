@@ -22,7 +22,17 @@ PALETTE = ["#6b7d2a", "#3d76ad", "#d29a3a", "#8f5aa0", "#13917b", "#c46a3c", "#5
 OTHER_GRAY = "#b3b3a8"
 GRID = "#ebebe4"
 SEQ_RANGE = ["#eef1e2", "#4d5a1c"]  # one-hue olive ramp for heatmaps (light -> dark)
-HEIGHT = 150
+HEIGHT = 150       # plot height; fit() resizes it to the browser window
+LABEL_LIMIT = 180  # px of axis label before "..."; fit() widens it on wide screens
+FONT = "Pretendard Variable, Pretendard, -apple-system, 'Malgun Gothic', sans-serif"
+
+
+def fit(card_height: int, card_width: int) -> None:
+    """Size every chart to the card it sits in (cards follow the browser window)."""
+    global HEIGHT, LABEL_LIMIT
+    HEIGHT = max(150, card_height - 64)  # card minus title row and padding (Streamlit counts axes inside)
+    LABEL_LIMIT = max(150, int(card_width * 0.5))
+
 TIER_RANGE = {"나노": "1만 명 미만", "마이크로": "1만~10만 명", "매크로": "10만~100만 명",
               "메가": "100만 명 이상", "비공개": "구독자 비공개"}
 # axis label with the subscriber range on a second, smaller line (used wherever 규모 is an axis)
@@ -45,6 +55,36 @@ def _axis(**kw):
 
 def _tier_expr(field: str | None):
     return TIER_LABEL if field == "규모" else alt.Undefined
+
+
+def _text_px(s: str) -> float:
+    """Rough rendered width at the axis font: Hangul/kana/CJK are about twice as wide as Latin."""
+    return sum(11.5 if ord(ch) > 0x1100 else 6.6 for ch in s)
+
+
+def _split(label: str) -> list[str]:
+    """A long label on two lines, broken at the space that best fills the first line (no "..." cut)."""
+    if _text_px(label) <= LABEL_LIMIT:
+        return [label]
+    spaces = [i for i, ch in enumerate(label) if ch == " "]
+    fits = [i for i in spaces if _text_px(label[:i]) <= LABEL_LIMIT]
+    i = max(fits) if fits else (spaces[0] if spaces else len(label) // 2)
+    return [label[:i].strip(), label[i:].strip()]
+
+
+def _lines(labels) -> int:
+    return max((len(_split(str(v))) for v in labels), default=1)
+
+
+def _wrap_expr(field: str | None, labels):
+    """Vega labelExpr that shows long names on two lines (the data value itself is unchanged, so
+    clicking still filters by the full name)."""
+    if field == "규모":
+        return TIER_LABEL
+    wrapped = {str(v): parts for v in labels if len(parts := _split(str(v))) > 1}
+    if not wrapped:
+        return alt.Undefined
+    return f"{json.dumps(wrapped, ensure_ascii=False)}[datum.label] || datum.label"
 
 
 def _fold(s: pd.Series, keep: int) -> pd.Series:
@@ -139,7 +179,7 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         cols = [c for c in {x, y, color, label} if c]
         chart = (alt.Chart(d[cols], title=title)
                  .mark_circle(size=90, stroke="white", strokeWidth=2, **({} if color else {"color": PALETTE[0]}))
-                 .encode(**enc).add_params(sel).properties(height=HEIGHT + 10))
+                 .encode(**enc).add_params(sel).properties(height=HEIGHT))
         return chart, [label]
 
     if t == "히트맵":
@@ -152,9 +192,10 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         sel = alt.selection_point(name=SEL, fields=[x, y], on="click")
         base = alt.Chart(agg, title=title).encode(
             x=alt.X(f"{x}:N", sort=xs, title=None, axis=alt.Axis(
-                labelAngle=0 if x == "규모" else -35, orient="top", labelLimit=70, labelOverlap=False,
-                labelFontSize=10, labelExpr=_tier_expr(x))),
-            y=alt.Y(f"{y}:N", sort=ys, title=None, axis=alt.Axis(labelLimit=120, labelExpr=_tier_expr(y))),
+                # tier ranges would collide in narrow columns here: name only (the 규모별 chart shows ranges)
+                labelAngle=0 if x == "규모" else -35, orient="top", labelLimit=90, labelOverlap=False,
+                labelFontSize=10.5)),
+            y=alt.Y(f"{y}:N", sort=ys, title=None, axis=alt.Axis(labelLimit=min(LABEL_LIMIT, 140), labelExpr=_wrap_expr(y, ys))),
         )
         rect = base.mark_rect(cornerRadius=4, stroke="white", strokeWidth=2).encode(
             color=alt.Color(f"{v}:Q", scale=alt.Scale(range=SEQ_RANGE, domain=[0, peak]), legend=None),
@@ -163,7 +204,8 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         text = base.mark_text(fontSize=12).encode(
             text=alt.Text(f"{v}:Q", format=",.1f" if "평균" in v else "~s"),
             color=alt.condition(f"datum['{v}'] > {peak / 2}", alt.value("white"), alt.value("#191919")))
-        return (rect + text).properties(height=alt.Step(19)), [x, y]
+        # rows never thinner than 20px (labels would be dropped); past that the card scrolls
+        return (rect + text).properties(height=max(min(HEIGHT, 30 * len(ys) + 60), 20 * _lines(ys) * len(ys) + 60)), [x, y]
 
     # bar / line / 100% bar: one axis of categories, one of numbers, optional color split
     if color and not (color in fixed_colors):
@@ -211,9 +253,12 @@ def build(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str,
         rounded = {"cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4}
     else:  # 가로 막대, 100% 막대
         enc = dict(y=alt.Y(f"{x}:N", sort=xs, title=None, scale=alt.Scale(paddingInner=0.3),
-                           axis=alt.Axis(labelLimit=180, grid=False, labelExpr=_tier_expr(x))),
+                           axis=alt.Axis(labelLimit=LABEL_LIMIT, grid=False, labelExpr=_wrap_expr(x, xs))),
                    x=alt.X(f"{v}:Q", title=None, stack=stack, axis=num_axis))
-        height = alt.Step(17)
+        # fill the card, but never fatter than ~32px a bar (2-3 bars would look like blocks); names on two
+        # lines need taller rows, and then the card scrolls rather than cutting the names
+        n, lines = len(xs), _lines(xs)
+        height = max(min(HEIGHT, 34 * n + 80 + (50 if color else 0)), 15 * lines * n + 80 + (50 if color else 0))
         rounded = {"cornerRadiusEnd": 4}
     mark = alt.Chart(agg, title=title).mark_bar(
         **({"stroke": "white", "strokeWidth": 2} if color else rounded), cursor="pointer")
@@ -235,6 +280,7 @@ def render(spec: dict, df: pd.DataFrame, fields: dict, unit: str, label: str, fi
         st.caption("표시할 데이터가 없습니다.")
         return None
     chart, pick_fields = built
+    chart = chart.configure(font=FONT).configure_axis(labelFontSize=11.5, labelColor="#3a3b33")
     width = "stretch"
     if not key or not pick_fields:
         st.altair_chart(chart, width=width)

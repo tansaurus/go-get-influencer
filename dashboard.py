@@ -15,6 +15,7 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 import yaml
 
 import chart_builder as cb
@@ -58,8 +59,9 @@ st.html("""<style>
   header[data-testid="stHeader"] {height: 2.4rem; background: transparent;}
   .block-container {padding: 2.2rem 1.6rem 1rem; max-width: 1600px;}
   .block-container [data-testid="stVerticalBlock"] {gap: .55rem;}
-  h1 {font-size: 1.45rem !important; font-weight: 800 !important; letter-spacing: -.02em; padding: 0 !important;
-      color: #1c1c1a;}
+  h1 {font-size: 1.5rem !important; font-weight: 800 !important; letter-spacing: -.02em; color: #1c1c1a;
+      padding: 0 0 .15rem !important; line-height: 1.4 !important;}  /* room for descenders: no clipped title */
+  [data-testid="stHeading"], [data-testid="stHeading"] * {overflow: visible !important;}
   [data-testid="stMetric"], [class*="st-key-card"] {
     background: #ffffff; border: 1px solid #e4e5dc !important; border-radius: 14px;
     box-shadow: 0 1px 2px rgba(40,44,20,.04), 0 4px 14px rgba(40,44,20,.05);
@@ -352,7 +354,20 @@ TREND_COLORS = (["상승", "정체", "하락", "판단 불가"], [BLUE, "#a19f8e
 SENTIMENT_COLORS = (["긍정", "혼합", "중립", "부정", "AI 확인 안 함"],
                     [BLUE, "#b6bf8c", "#b5b4a8", "#8f5aa0", "#e6e6de"])
 FIXED_COLORS = {"추세": TREND_COLORS, "감정": SENTIMENT_COLORS}
-CARD_HEIGHT = 232  # two rows of cards + header fit a 1536x730 viewport (1080p laptop at 125%)
+CARD_HEIGHT = 232  # before the window size is known; size_to_window() makes two rows fill the screen
+ABOVE_CARDS = 265  # px from the top of the page to the first card row, plus the bottom margin
+_viewport = components.declare_component("viewport", path=str(ROOT / "components" / "viewport"))
+
+
+def size_to_window() -> None:
+    """Read the browser window size (sent by a tiny component) and size the cards and charts to it:
+    two rows of cards fill exactly one screen, whatever the monitor or zoom."""
+    global CARD_HEIGHT
+    vp = _viewport(key="viewport", default=None) or {}
+    if vp.get("h"):
+        CARD_HEIGHT = max(232, int((vp["h"] - ABOVE_CARDS) / 2))
+    card_w = int((vp.get("w") or 1200) - 51 - 2 * 16) // 3 - 30  # main width - padding - gaps, minus card padding
+    cb.fit(CARD_HEIGHT, card_w)
 
 # column -> (kind, fixed order). kind: cat | date | list (one row holds several) | num
 INF_FIELDS = {
@@ -854,6 +869,7 @@ with st.sidebar:
     demo = (st.toggle("데모 데이터 보기", value=not STATE.exists(),
                       help="실제 탐색 결과가 없을 때 화면 구성을 확인하는 가상 데이터입니다.")
             if SHOW_DEMO_TOGGLE else False)
+    size_to_window()  # invisible; sizes the chart cards to this browser window
     st.divider()
     run_panel()
 

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Tells the dashboard how big the browser window is, so the chart cards can fill exactly one screen.
+     No library: speaks Streamlit's component messages directly. Sends again (debounced) when the
+     window or the main area (sidebar opened/closed) changes size. -->
+<html><body style="margin:0"><script>
+function send(type, data) {
+  window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data || {}), "*");
+}
+var last = null, timer = null;
+function size() {
+  try {  // same origin as the app: read the real window and main column
+    var w = window.parent, main = w.document.querySelector('[data-testid="stMain"]');
+    return {h: w.innerHeight, w: main ? main.clientWidth : w.innerWidth};
+  } catch (e) {  // fallback if the browser keeps the frame apart
+    return {h: screen.availHeight - 140, w: screen.availWidth - 300};
+  }
+}
+function report() {
+  var s = size();
+  s.h = Math.round(s.h / 10) * 10; s.w = Math.round(s.w / 20) * 20;  // ignore tiny changes: no rerun storms
+  var key = JSON.stringify(s);
+  if (key === last) return;
+  last = key;
+  send("streamlit:setComponentValue", {value: s, dataType: "json"});
+}
+function later() { clearTimeout(timer); timer = setTimeout(report, 300); }
+window.addEventListener("message", function (e) {
+  if (e.data && e.data.type === "streamlit:render") later();
+});
+try {
+  window.parent.addEventListener("resize", later);
+  var main = window.parent.document.querySelector('[data-testid="stMain"]');
+  if (main && window.ResizeObserver) new ResizeObserver(later).observe(main);
+} catch (e) {}
+send("streamlit:componentReady", {apiVersion: 1});
+send("streamlit:setFrameHeight", {height: 0});
+</script></body></html>
