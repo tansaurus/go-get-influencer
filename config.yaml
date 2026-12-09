@@ -72,11 +72,11 @@ mentions:                    # 브랜드 언급 모니터링 (python -m influenc
   comments_per_video: 30
   refresh_stats_days: 30     # 최근 30일 언급 영상은 실행할 때마다 조회수 갱신 (할당량 거의 안 씀)
 
-sender:                      # 제안 메일 서명 (담당자가 채움)
+sender:                      # 제안 메일 서명: 팀이 함께 쓰는 초안이라 사람 정보는 빈칸으로 두고, 보내는 담당자가 채움
   company: 올리브인터내셔널
-  name: 오규리
-  title: AI 비즈니스 전략 인턴
-  email: kyuuri5o0@gmail.com
+  name: "[담당자 이름]"
+  title: "[담당자 직함]"
+  email: "[담당자 이메일]"
 
 paths:
   state: data/state.json

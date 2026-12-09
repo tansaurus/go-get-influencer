@@ -134,8 +134,16 @@ def sheet_config() -> tuple[dict | None, str | None]:
     return None, None
 
 
+def code_version() -> str:
+    """Changes whenever review_store.py changes. Part of the connection cache key: a cached store built
+    from an older review_store (e.g. before a git pull on Streamlit Cloud) would otherwise live on and
+    fail with errors like "save() got an unexpected keyword argument"."""
+    import review_store
+    return str(Path(review_store.__file__).stat().st_mtime_ns)
+
+
 @st.cache_resource(show_spinner="구글시트에 연결하는 중…")
-def connect_sheet(sheet: str, tab: str, _info: dict) -> SheetReviewStore:
+def connect_sheet(sheet: str, tab: str, _info: dict, version: str = "") -> SheetReviewStore:
     if tab == MENTION_TAB:
         return SheetReviewStore.connect(_info, sheet, MENTION_TAB, MENTION_HEADER)
     return SheetReviewStore.connect(_info, sheet)
@@ -150,7 +158,7 @@ def get_store(demo: bool, mentions: bool = False):
     if not sheet:
         return local, None
     try:
-        return connect_sheet(sheet, MENTION_TAB if mentions else TAB, info), None
+        return connect_sheet(sheet, MENTION_TAB if mentions else TAB, info, code_version()), None
     except Exception as e:
         return local, f"구글시트 연결 실패: {type(e).__name__}: {e}"
 
@@ -555,10 +563,41 @@ def count_lists(series: pd.Series, top: int = 15) -> list[tuple[str, int]]:
 
 # ---- detail -----------------------------------------------------------------
 
+def open_once(table: str, key: str | None) -> bool:
+    """True the first run a row is selected in `table`. Selections persist across reruns, so without this
+    the popup would pop up again after every filter change or save; a deselect re-arms it."""
+    slot = f"_opened_{table}"
+    if key is None:
+        st.session_state[slot] = None
+        return False
+    if st.session_state.get(slot) == key:
+        return False
+    st.session_state[slot] = key
+    return True
+
+
 @st.dialog("인플루언서 상세", width="large")
 def detail_dialog(cid: str, state: dict, review: dict, products: dict, demo: bool, store):
-    """Same detail as the list tab, opened from a keyword card."""
+    """The influencer detail as a popup: from the list tab, the keyword cards and the mention tabs."""
     detail(cid, state["influencers"][cid], state, review, products, demo, store)
+
+
+@st.dialog("언급 영상 상세", width="large")
+def mention_dialog(vid: str, state: dict, review: dict, products: dict, demo: bool, store):
+    mention_detail(vid, state["mentions"][vid], state, review, products, demo, store)
+
+
+@st.dialog("채널 상세", width="large")
+def channel_dialog(cid: str, name: str, videos: pd.DataFrame):
+    """A mentioning channel the influencer agent has not analysed yet: its mention videos."""
+    st.markdown(f"### {name}")
+    st.caption("아직 인플루언서 분석 전인 채널입니다. 다음 인플루언서 탐색 실행 때 우선 분석됩니다.")
+    st.markdown(f"[유튜브 채널 열기](https://www.youtube.com/channel/{cid})")
+    st.dataframe(videos[["게시일", "영상", "조회수", "감정", "제품"]].sort_values("게시일", ascending=False),
+                 hide_index=True, width="stretch",
+                 column_config={"조회수": st.column_config.NumberColumn(format="localized"),
+                                "영상": st.column_config.TextColumn(width="large"),
+                                "제품": st.column_config.ListColumn(width="medium")})
 
 
 def detail(cid: str, rec: dict, state: dict, review: dict, products: dict, demo: bool, store):
@@ -869,12 +908,10 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
                            "영상": st.column_config.TextColumn(width="large"),
                            "제품": st.column_config.ListColumn(width="medium")},
         )
-        if event.selection.rows:
-            vid = ordered.iloc[event.selection.rows[0]]["id"]
-            st.divider()
-            mention_detail(vid, state["mentions"][vid], state, review, products, demo, store)
-        else:
-            st.caption("표에서 행을 선택하면 AI 요약과 대응 상태 입력란이 아래에 나타납니다.")
+        vid = ordered.iloc[event.selection.rows[0]]["id"] if event.selection.rows else None
+        if open_once("mentions", vid):
+            mention_dialog(vid, state, review, products, demo, store)
+        st.caption("행을 클릭하면 AI 요약, 제품 입력, 대응 상태 입력란이 팝업 창으로 열립니다.")
 
     with t_channels:
         st.caption("협찬 표시 없이 우리 브랜드를 언급한 채널입니다. 시딩·협업 1순위 후보로 볼 수 있어요. "
@@ -887,11 +924,25 @@ def mention_page(state: dict, review: dict, products: dict, demo: bool, store):
                        규모=("규모", "first"), 구독자=("구독자", "max"), 분석됨=("분석된 인플루언서", "max"))
                   .sort_values(["언급_영상", "조회수_합계"], ascending=False))
             ch["분석됨"] = ch["분석됨"].map(lambda x: "✅ 인플루언서 분석 있음" if x else "")
-            st.dataframe(ch.drop(columns="channel_id").rename(columns={
+            ch_event = st.dataframe(ch.drop(columns="channel_id").rename(columns={
                 "언급_영상": "자발적 언급 영상", "조회수_합계": "조회수 합계", "최근_게시일": "최근 언급"}),
                 hide_index=True, width="stretch", height=fill_height(180, len(ch)),
+                on_select="rerun", selection_mode="single-row", key="mention_channels",
                 column_config={"조회수 합계": st.column_config.NumberColumn(format="localized"),
                                "구독자": st.column_config.NumberColumn(format="localized")})
+            sel = ch.iloc[ch_event.selection.rows[0]] if ch_event.selection.rows else None
+            if open_once("channels", None if sel is None else sel["channel_id"]):
+                if sel["channel_id"] in state.get("influencers", {}):
+                    # analysed channel: the full influencer detail, saved to the influencer review tab
+                    inf_store, _ = get_store(demo)
+                    try:
+                        inf_review = load_reviews(inf_store, f"{inf_store.kind}:{getattr(inf_store, 'path', '')}:"
+                                                             "인플루언서 탐색")
+                    except Exception:
+                        inf_review = {}
+                    detail_dialog(sel["channel_id"], state, inf_review, products, demo, inf_store)
+                else:
+                    channel_dialog(sel["channel_id"], sel["채널"], organic[organic["channel_id"] == sel["channel_id"]])
 
     with t_runs:
         runs = state.get("mention_runs", [])
@@ -1054,12 +1105,10 @@ with tab_list:
         },
     )
     rows = event.selection.rows
-    if rows:
-        cid = view.iloc[rows[0]]["id"]
-        st.divider()
-        detail(cid, state["influencers"][cid], state, review, products, demo, store)
-    else:
-        st.caption("표에서 행을 선택하면 상세 정보, 추천 제품, 제안 메일 초안이 아래에 나타납니다.")
+    cid = view.iloc[rows[0]]["id"] if rows else None
+    if open_once("list", cid):
+        detail_dialog(cid, state, review, products, demo, store)
+    st.caption("행을 클릭하면 상세 정보, 추천 제품, 제안 메일 초안이 팝업 창으로 열립니다.")
 
 with tab_kw:
     top_kw = [k for k, _ in count_lists(view["키워드"], top=40)]
